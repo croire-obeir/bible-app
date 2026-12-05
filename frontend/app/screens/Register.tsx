@@ -1,3 +1,4 @@
+import { Colors } from '@/constants/theme';
 import  {useState} from 'react';
 import {
   View, 
@@ -157,14 +158,17 @@ export default function RegisterScreen() {
           onChangeText={(text) => handleInputChange('confirmPassword', text)}/>
 
           <TouchableOpacity style={styles.button} onPress={handleUserRegistration}>
-            <LinearGradient colors={['#D4AF37', '#AA8418']} style={styles.gradient}>
+              <LinearGradient colors={[Colors.light.primary, Colors.light.primary]} style={styles.gradient}>
               <Text style={styles.btnText}>CRÉER MON COMPTE</Text>
             </LinearGradient> */}
         <SafeAreaView style={styles.content}>
           
           {/* Header avec bouton retour */}
-          <TouchableOpacity onPress={() => router.back()} style={{ alignSelf: 'flex-start' }}>
-                <Ionicons name="arrow-back" size={24} color="#0a2d55" />
+          <TouchableOpacity
+            onPress={() => router.canGoBack() ? router.back() : router.replace('/screens/AccountChoice')}
+            style={{ alignSelf: 'flex-start' }}
+          >
+                <Ionicons name="arrow-back" size={24} color={Colors.light.secondary} />
           </TouchableOpacity>
 
           <Text style={styles.brand}>CROIRE & OBÉIR</Text>
@@ -202,18 +206,18 @@ export default function RegisterScreen() {
             <CustomInput icon="checkmark-circle-outline" placeholder="Confirmer le mot de passe" isPassword value={confirmPassword} onChangeText={setConfirmPassword} /> */}
 
             {/* <TouchableOpacity style={styles.button} onPress={handleRegister}>
-              <LinearGradient colors={['#0a2d55', '#103b92']} style={styles.gradient}>
+              <LinearGradient colors={[Colors.light.primary, Colors.light.primary]} style={styles.gradient}>
                 <Text style={styles.btnText}>CRÉER MON COMPTE</Text>
               </LinearGradient>
             </TouchableOpacity> */}
 
             <TouchableOpacity style={styles.button} onPress={onRegisterPressed}>
-              <LinearGradient colors={['#D4AF37', '#AA8418']} style={styles.gradient}>
+              <LinearGradient colors={[Colors.light.primary, Colors.light.primary]} style={styles.gradient}>
                 <Text style={styles.btnText}>CRÉER MON COMPTE</Text>
               </LinearGradient>
             </TouchableOpacity>
 
-            <TouchableOpacity onPress={() => router.back()}>
+            <TouchableOpacity onPress={() => router.canGoBack() ? router.back() : router.replace('/screens/Login')}>
               <Text style={styles.link}>
                 Déjà un compte ? <Text style={styles.bold}>Se connecter</Text>
               </Text>
@@ -231,14 +235,14 @@ export default function RegisterScreen() {
 
 // ... (garder les mêmes styles)
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#fff' },
+  container: { flex: 1, backgroundColor: Colors.light.background },
   bg: { flex: 1 },
-  content: { flex: 1, padding: 26, backgroundColor: '#fff' },
-  brand: { textAlign: 'center', marginVertical: 20, fontFamily: 'serif', fontStyle: 'normal', color: '#0a2d55', fontWeight: 'bold', letterSpacing: 1 },
-  heading: { fontFamily: 'serif', color: '#0a2d55', fontSize: 26, fontWeight: '800', marginBottom: 30 },
+  content: { flex: 1, padding: 26, backgroundColor: Colors.light.background },
+  brand: { textAlign: 'center', marginVertical: 20, fontFamily: 'Newsreader', fontStyle: 'normal', color: Colors.light.secondary, fontWeight: 'bold', letterSpacing: 1 },
+  heading: { fontFamily: 'Newsreader', color: Colors.light.secondary, fontSize: 26, fontWeight: '800', marginBottom: 30 },
   button: { height: 52, borderRadius: 18, overflow: 'hidden', marginTop: 30 },
   gradient: { flex: 1, justifyContent: 'center', alignItems: 'center' },
-  btnText: { color: '#fff', fontWeight: 'bold' },
-  link: { marginTop: 25, textAlign: 'center', color: '#666' },
-  bold: { color: '#1565c0', fontWeight: 'bold' },
+  btnText: { color: Colors.light.onPrimary, fontWeight: 'bold' },
+  link: { marginTop: 25, textAlign: 'center', color: Colors.light.textSecondary, fontFamily: 'Manrope' },
+  bold: { color: Colors.light.primary, fontWeight: 'bold' },
 });

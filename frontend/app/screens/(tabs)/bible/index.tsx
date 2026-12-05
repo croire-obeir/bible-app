@@ -1,3 +1,4 @@
+import { Colors } from '@/constants/theme';
 import React, { useState, useEffect } from 'react';
 import { View, Text, StyleSheet, ImageBackground, ScrollView, TouchableOpacity, ActivityIndicator } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -117,24 +118,27 @@ export default function BibleScreen() {
 
   return (
     <View style={styles.container}>
-      <ImageBackground source={require('../../../../assets/enregistrement.png')} style={styles.bg} imageStyle={{ opacity: 0.05 }}>
+      <ImageBackground source={require('../../../../assets/enregistrement.png')} style={styles.bg} imageStyle={{ opacity: 0 }}>
 
         <Header
           leftIcon="globe-outline"
           leftOnPress={() => setDrawerVisible(true)}
           title={selectedVersion === 'LSG' ? 'LSG 1910' : selectedVersion === 'LA_SEMEUR' ? 'La Semeur' : selectedVersion}
+          titleColor={Colors.light.primary}
+          iconColor={Colors.light.primary}
+          backgroundColor="#FFFEFE"
           rightIcon="search"
           rightOnPress={() => router.push('/screens/SearchByTopic')}
         />
 
         {loading ? (
           <View style={styles.centeredState}>
-            <ActivityIndicator size="large" color="#0a2d55" />
+            <ActivityIndicator size="large" color={Colors.light.primary} />
             <Text style={styles.loadingText}>Chargement des livres...</Text>
           </View>
         ) : selectedVersion === 'LA_SEMEUR' ? (
           <View style={styles.centeredState}>
-            <Ionicons name="cloud-download-outline" size={48} color="#8a99ad" style={{ marginBottom: 12 }} />
+            <Ionicons name="cloud-download-outline" size={48} color={Colors.light.textSecondary} style={{ marginBottom: 12 }} />
             <Text style={styles.comingSoonTitle}>Bientôt disponible</Text>
             <Text style={styles.comingSoonText}>
               La version « {currentVersion} » sera ajoutée dans une prochaine mise à jour.
@@ -191,7 +195,7 @@ export default function BibleScreen() {
                   activeOpacity={0.7}
                 >
                   <View style={styles.bookHeaderRow}>
-                    <Ionicons name="book-outline" size={22} color="#b3aa99" />
+                    <Ionicons name="book-outline" size={22} color="#D1D0CD" />
                     <Text style={styles.bookIndex}>LIVRE {book.id}</Text>
                   </View>
 
@@ -203,7 +207,7 @@ export default function BibleScreen() {
                     </Text>
                     {book.id === 1 && (
                       <View style={styles.bookArrow}>
-                        <Ionicons name="arrow-forward" size={18} color="#000" />
+                        <Ionicons name="arrow-forward" size={18} color={Colors.light.primary} />
                       </View>
                     )}
                   </View>
@@ -229,7 +233,7 @@ export default function BibleScreen() {
 const styles = StyleSheet.create({
   container: { 
     flex: 1, 
-    backgroundColor: '#fff'
+    backgroundColor: '#FFFEFE'
   },
   bg: { 
     flex: 1 
@@ -251,14 +255,14 @@ const styles = StyleSheet.create({
   loadingText: {
     marginTop: 10,
     fontSize: 16,
-    color: '#64748b',
+    color: Colors.light.textSecondary,
     fontWeight: '500',
   },
 
   // Segmented Toggle Switch
   toggleContainer: {
     flexDirection: 'row',
-    backgroundColor: '#ebebeb',
+    backgroundColor: '#F6F5F1',
     borderRadius: 30,
     padding: 5,
     marginBottom: 24,
@@ -271,9 +275,9 @@ const styles = StyleSheet.create({
     borderRadius: 25,
   },
   activeToggleTab: {
-    backgroundColor: '#fff',
+    backgroundColor: '#FFFFFF',
     elevation: 2,
-    shadowColor: '#000',
+    shadowColor: Colors.light.shadow,
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.08,
     shadowRadius: 4,
@@ -281,32 +285,32 @@ const styles = StyleSheet.create({
   toggleText: {
     fontSize: 15,
     fontWeight: '600',
-    color: '#5c6470',
+    color: '#525252',
     textAlign: 'center',
   },
   activeToggleText: {
-    color: '#0d254c',
+    color: Colors.light.primary,
     fontWeight: '700',
   },
   activeDot: {
     width: 5,
     height: 5,
     borderRadius: 2.5,
-    backgroundColor: '#a37e2c',
+    backgroundColor: Colors.light.primary,
     marginTop: 4,
   },
 
   // Titles
   collectionTitle: { 
-    color: '#28467b', 
-    fontFamily: 'serif', 
-    fontStyle: 'normal', 
+    color: Colors.light.primary,
+    fontFamily: 'Newsreader',
+    fontStyle: 'italic', 
     fontSize: 30, 
     fontWeight: '700', 
     marginBottom: 8,
   },
   collectionDescription: { 
-    color: '#596170', 
+    color: '#525252', 
     fontSize: 15, 
     lineHeight: 22, 
     marginBottom: 20,
@@ -314,13 +318,20 @@ const styles = StyleSheet.create({
 
   // Book Cards
   booksContainer: {
-    gap: 16, 
+    gap: 16,
   },
   bookCard: {
-    backgroundColor: '#f8f4e9',
+    backgroundColor: '#FFFFFF',
     borderRadius: 16,
     padding: 20,
     justifyContent: 'space-between',
+    borderWidth: 1,
+    borderColor: '#E8E6E0',
+    shadowColor: '#333333',
+    shadowOffset: { width: 0, height: 5 },
+    shadowOpacity: 0.04,
+    shadowRadius: 14,
+    elevation: 1,
   },
   bookHeaderRow: {
     flexDirection: 'row',
@@ -329,7 +340,7 @@ const styles = StyleSheet.create({
     marginBottom: 6,
   },
   bookIndex: { 
-    color: '#8c6d23', 
+    color: Colors.light.primary, 
     fontSize: 13, 
     fontWeight: '800', 
     letterSpacing: 0.8,
@@ -338,10 +349,10 @@ const styles = StyleSheet.create({
   
   
   bookName: {
-    fontFamily: 'serif',
+    fontFamily: 'Newsreader',
     fontSize: 32,
     fontWeight: '500',
-    color: '#0a2d55',
+    color: '#111111',
     marginBottom: 10,
   },
   bookFooterRow: {
@@ -351,14 +362,14 @@ const styles = StyleSheet.create({
   },
   bookChapters: {
     fontSize: 15,
-    color: '#556070',
+    color: '#222222',
     fontWeight: '500',
   },
   bookArrow: { 
     width: 36, 
     height: 36, 
     borderRadius: 18, 
-    backgroundColor: '#f0ede6', 
+    backgroundColor: Colors.light.surface, 
     alignItems: 'center', 
     justifyContent: 'center',
   },
@@ -366,13 +377,13 @@ const styles = StyleSheet.create({
   comingSoonTitle: {
     fontSize: 20,
     fontWeight: '700',
-    color: '#0a2d55',
+    color: Colors.light.primary,
     marginBottom: 6,
     textAlign: 'center',
   },
   comingSoonText: {
     fontSize: 15,
-    color: '#64748b',
+    color: Colors.light.textSecondary,
     textAlign: 'center',
     paddingHorizontal: 40,
     lineHeight: 22,

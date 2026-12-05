@@ -1,3 +1,4 @@
+import { Colors } from '@/constants/theme';
 
 import { Suspense, useEffect, useState } from 'react';
 import { ActivityIndicator, View } from 'react-native';
@@ -12,6 +13,9 @@ import { StatusBar } from 'expo-status-bar';
 import { SQLiteProvider } from 'expo-sqlite';
 import { Asset } from 'expo-asset';
 import { WebView } from 'react-native-webview';
+import { useFonts } from 'expo-font';
+import { Newsreader_400Regular, Newsreader_700Bold } from '@expo-google-fonts/newsreader';
+import { Manrope_400Regular, Manrope_500Medium, Manrope_600SemiBold, Manrope_700Bold } from '@expo-google-fonts/manrope';
 
 import { restoreSession } from '../api/services/authServices';
 import {NotificationProvider} from '../components/notification-context';
@@ -54,7 +58,7 @@ function StartupAnimation() {
         bottom: 0,
         left: 0,
         zIndex: 1000,
-        backgroundColor: '#ffffff',
+        backgroundColor: Colors.light.background,
       }}
     >
       {animationUri ? (
@@ -63,7 +67,7 @@ function StartupAnimation() {
           originWhitelist={['*']}
           javaScriptEnabled
           onMessage={() => setVisible(false)}
-          injectedJavaScript="setTimeout(function(){window.ReactNativeWebView.postMessage('animation-finished')}, 5200); true;"
+          injectedJavaScript={`(function(){var values=${JSON.stringify(Colors.light)};Object.keys(values).forEach(function(key){var name=key.replace(/([A-Z])/g,"-$1").toLowerCase();document.documentElement.style.setProperty("--color-"+name,values[key]);});})();setTimeout(function(){window.ReactNativeWebView.postMessage("animation-finished")},5200); true;`}
           onError={() => setVisible(false)}
         />
       ) : null}
@@ -124,17 +128,44 @@ function StartupAuth() {
 
 export default function RootLayout() {
   const colorScheme = 'light';
+  const [fontsLoaded] = useFonts({
+    Newsreader: Newsreader_400Regular,
+    NewsreaderBold: Newsreader_700Bold,
+    Manrope: Manrope_400Regular,
+    ManropeMedium: Manrope_500Medium,
+    ManropeSemiBold: Manrope_600SemiBold,
+    ManropeBold: Manrope_700Bold,
+  });
 
   useEffect(() => {
     registerInstallation();
   }, []);
 
+  if (!fontsLoaded) {
+    return (
+      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: Colors.light.background }}>
+        <ActivityIndicator size="large" color={Colors.light.primary} />
+      </View>
+    );
+  }
+
   return (
     <ThemeProvider
       value={
         colorScheme === 'light'
-          ? DarkTheme
-          : DefaultTheme
+          ? {
+              ...DefaultTheme,
+              colors: {
+                ...DefaultTheme.colors,
+                primary: Colors.light.primary,
+                background: Colors.light.background,
+                card: Colors.light.background,
+                text: Colors.light.textPrimary,
+                border: Colors.light.outline,
+                notification: Colors.light.primary,
+              },
+            }
+          : DarkTheme
       }
     >
       <Suspense
