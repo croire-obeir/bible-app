@@ -1,4 +1,3 @@
-import { Colors } from '@/constants/theme';
 import { View, Text, TouchableOpacity, ImageBackground, SafeAreaView, StyleSheet } from 'react-native';
 import { useRouter } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -26,7 +25,7 @@ export default function AccountChoiceScreen() {
               style={styles.button}
               onPress={() => router.replace('/screens/Login')}
             >
-              <LinearGradient colors={[Colors.light.primary, Colors.light.primary]} style={styles.gradient}>
+              <LinearGradient colors={['#0a2d55', '#103b92']} style={styles.gradient}>
                 <Text style={styles.btnText}>Se connecter / S&apos;inscrire</Text>
               </LinearGradient>
             </TouchableOpacity>
@@ -45,39 +44,39 @@ export default function AccountChoiceScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: Colors.light.background },
+  container: { flex: 1, backgroundColor: '#fff' },
   bg: { flex: 1 },
-  content: { flex: 1, paddingHorizontal: 26, backgroundColor: Colors.light.background },
+  content: { flex: 1, paddingHorizontal: 26, backgroundColor: '#fff' },
   logo: { marginTop: 80, alignItems: 'center', marginBottom: 50 },
   title: {
-    fontFamily: 'Newsreader',
+    fontFamily: 'serif',
     fontStyle: 'normal',
     fontSize: 24,
     fontWeight: 'bold',
     letterSpacing: 1,
-    color: Colors.light.secondary,
+    color: '#0a2d55',
   },
-  line: { width: 40, height: 3, backgroundColor: Colors.light.primary, marginTop: 5 },
+  line: { width: 40, height: 3, backgroundColor: '#AA8418', marginTop: 5 },
   card: { flex: 1 },
   heading: {
-    fontFamily: 'Newsreader',
+    fontFamily: 'serif',
     fontSize: 22,
     fontWeight: '800',
-    color: Colors.light.secondary,
+    color: '#0a2d55',
     marginBottom: 40,
     textAlign: 'center',
   },
   button: { height: 52, borderRadius: 18, overflow: 'hidden' },
   gradient: { flex: 1, justifyContent: 'center', alignItems: 'center' },
-  btnText: { color: Colors.light.onPrimary, fontWeight: 'bold', letterSpacing: 1 },
+  btnText: { color: '#fff', fontWeight: 'bold', letterSpacing: 1 },
   guestButton: {
     height: 52,
     borderRadius: 18,
     marginTop: 16,
     borderWidth: 1.5,
-    borderColor: Colors.light.secondary,
+    borderColor: '#0a2d55',
     justifyContent: 'center',
     alignItems: 'center',
   },
-  guestButtonText: { color: Colors.light.secondary, fontWeight: 'bold', letterSpacing: 1 },
+  guestButtonText: { color: '#0a2d55', fontWeight: 'bold', letterSpacing: 1 },
 });

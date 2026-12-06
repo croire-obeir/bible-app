@@ -1,4 +1,3 @@
-import { Colors } from '@/constants/theme';
 
 import React, { useCallback, useEffect,  useRef, useState } from 'react';
 import {
@@ -338,7 +337,7 @@ useEffect(() => {
             </View>
 
             {newVideosLoading && (
-              <ActivityIndicator size="small" color={Colors.light.primary} />
+              <ActivityIndicator size="small" color="#A88632" />
             )}
 
             {newVideosError !== '' && (
@@ -362,7 +361,7 @@ useEffect(() => {
                         height={220}
                         videoId={video.youtube_video_id}
                         play={true}
-                        onChangeState={(state: string) => {
+                        onChangeState={(state) => {
                           if (state === 'ended') {
                             setPlayingVideoId(null);
                           }
@@ -385,8 +384,8 @@ useEffect(() => {
                       >
                         <LinearGradient
                           colors={[
-                            Colors.light.shadow,
-                            Colors.light.overlayStrong,
+                            'rgba(8,24,48,0.04)',
+                            'rgba(8,24,48,0.88)',
                           ]}
                           style={styles.inlinePlayerGradient}
                         >
@@ -394,7 +393,7 @@ useEffect(() => {
                             <Ionicons
                               name="play"
                               size={22}
-                              color={Colors.light.secondary}
+                              color="#12294B"
                             />
                           </View>
 
@@ -440,7 +439,7 @@ useEffect(() => {
                       <Ionicons
                         name="logo-youtube"
                         size={18}
-                        color={Colors.light.onPrimary}
+                        color="#FFFFFF"
                       />
 
                       <Text style={styles.inlineCommentsText}>
@@ -450,7 +449,7 @@ useEffect(() => {
                       <Ionicons
                         name="open-outline"
                         size={16}
-                        color={Colors.light.onPrimary}
+                        color="#FFFFFF"
                       />
                     </TouchableOpacity>
                   </View>
@@ -471,13 +470,13 @@ useEffect(() => {
           </View>
 
           <View style={styles.headingIcon}>
-            <Ionicons name="albums-outline" size={18} color={Colors.light.primary} />
+            <Ionicons name="albums-outline" size={18} color="#A88632" />
           </View>
         </View>
 
         {classesLoading ? (
           <View style={styles.inlineLoading}>
-            <ActivityIndicator color={Colors.light.primary} />
+            <ActivityIndicator color="#A88632" />
             <Text style={styles.mutedText}>Chargement des thèmes…</Text>
           </View>
         ) : classesError ? (
@@ -528,7 +527,7 @@ useEffect(() => {
                     <Ionicons
                       name="checkmark-circle"
                       size={15}
-                      color={Colors.light.onPrimary}
+                      color="#F4D787"
                     />
                   )}
                 </TouchableOpacity>
@@ -558,14 +557,14 @@ useEffect(() => {
             <Ionicons
               name="play-circle-outline"
               size={19}
-              color={Colors.light.primary}
+              color="#A88632"
             />
           </View>
         </View>
 
         {loading && (
           <View style={styles.loadingPanel}>
-            <ActivityIndicator size="large" color={Colors.light.primary} />
+            <ActivityIndicator size="large" color="#A88632" />
             <Text style={styles.mutedText}>
               Nous préparons votre sélection…
             </Text>
@@ -592,7 +591,7 @@ useEffect(() => {
                 <Ionicons
                   name="videocam-outline"
                   size={24}
-                  color={Colors.light.primary}
+                  color="#9C7B2E"
                 />
               </View>
 
@@ -621,7 +620,7 @@ useEffect(() => {
                     height={220}
                     videoId={video.youtube_video_id}
                     play={true}
-                    onChangeState={(state: string) => {
+                    onChangeState={(state) => {
                       if (state === 'ended') {
                         setPlayingVideoId(null);
                       }
@@ -644,8 +643,8 @@ useEffect(() => {
                   >
                     <LinearGradient
                       colors={[
-                        Colors.light.shadow,
-                        Colors.light.overlayStrong,
+                        'rgba(8,24,48,0.04)',
+                        'rgba(8,24,48,0.88)',
                       ]}
                       style={styles.inlinePlayerGradient}
                     >
@@ -653,7 +652,7 @@ useEffect(() => {
                         <Ionicons
                           name="play"
                           size={22}
-                          color={Colors.light.secondary}
+                          color="#12294B"
                         />
                       </View>
 
@@ -699,7 +698,7 @@ useEffect(() => {
                   <Ionicons
                     name="logo-youtube"
                     size={18}
-                    color={Colors.light.onPrimary}
+                    color="#FFFFFF"
                   />
 
                   <Text style={styles.inlineCommentsText}>
@@ -709,7 +708,7 @@ useEffect(() => {
                   <Ionicons
                     name="open-outline"
                     size={16}
-                    color={Colors.light.onPrimary}
+                    color="#FFFFFF"
                   />
                 </TouchableOpacity>
               </View>
@@ -725,7 +724,7 @@ useEffect(() => {
             activeOpacity={0.8}
           >
             {loadingMore ? (
-              <ActivityIndicator color={Colors.light.onPrimary} />
+              <ActivityIndicator color="#FFFFFF" />
             ) : (
               <>
                 <Text style={styles.loadMoreText}>
@@ -734,7 +733,7 @@ useEffect(() => {
                 <Ionicons
                   name="arrow-down"
                   size={16}
-                  color={Colors.light.onPrimary}
+                  color="#FFFFFF"
                 />
               </>
             )}
@@ -758,69 +757,69 @@ useEffect(() => {
 
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: Colors.light.background },
+  container: { flex: 1, backgroundColor: '#F8F7F3' },
   scrollContent: { paddingHorizontal: 20, paddingTop: 20, paddingBottom: 130 },
   eyebrowRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 4 },
-  eyebrowLine: { width: 22, height: 2, backgroundColor: Colors.light.primary },
-  eyebrow: { color: Colors.light.primary, fontSize: 10, letterSpacing: 2, fontWeight: '800', fontFamily: 'Manrope' },
-  pageTitle: { color: Colors.light.secondary, fontFamily: 'Newsreader', fontSize: 32, fontWeight: '700', marginTop: 9 },
-  intro: { color: Colors.light.textSecondary, fontFamily: 'Manrope', fontSize: 14, lineHeight: 21, marginTop: 7, marginBottom: 18 },
-  searchBox: { minHeight: 50, borderRadius: 15, backgroundColor: Colors.light.surface, borderWidth: 1, borderColor: Colors.light.outline, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 15, gap: 10, shadowColor: Colors.light.secondary, shadowOpacity: 0.04, shadowRadius: 9, elevation: 1 },
-  searchInput: { flex: 1, color: Colors.light.secondary, fontSize: 14, paddingVertical: 10, fontFamily: 'Manrope' },
+  eyebrowLine: { width: 22, height: 2, backgroundColor: '#B18A32' },
+  eyebrow: { color: '#A17C2C', fontSize: 10, letterSpacing: 2, fontWeight: '800' },
+  pageTitle: { color: '#102B50', fontFamily: 'serif', fontSize: 32, fontWeight: '700', marginTop: 9 },
+  intro: { color: '#697587', fontSize: 14, lineHeight: 21, marginTop: 7, marginBottom: 18 },
+  searchBox: { minHeight: 50, borderRadius: 15, backgroundColor: '#fff', borderWidth: 1, borderColor: '#E9E7E0', flexDirection: 'row', alignItems: 'center', paddingHorizontal: 15, gap: 10, shadowColor: '#1F3554', shadowOpacity: 0.04, shadowRadius: 9, elevation: 1 },
+  searchInput: { flex: 1, color: '#233A59', fontSize: 14, paddingVertical: 10 },
   sectionHeading: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 25, marginBottom: 12 },
   sectionHeadingList: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 26, marginBottom: 13 },
-  sectionTitle: { color: Colors.light.secondary, fontSize: 18, fontWeight: '700', fontFamily: 'Newsreader' },
-  sectionCaption: { color: Colors.light.textSecondary, fontSize: 12, marginTop: 3 },
-  headingIcon: { width: 36, height: 36, borderRadius: 12, backgroundColor: Colors.light.surface, alignItems: 'center', justifyContent: 'center' },
+  sectionTitle: { color: '#102B50', fontSize: 18, fontWeight: '700' },
+  sectionCaption: { color: '#929AA6', fontSize: 12, marginTop: 3 },
+  headingIcon: { width: 36, height: 36, borderRadius: 12, backgroundColor: '#F1EBDD', alignItems: 'center', justifyContent: 'center' },
   categoryList: { gap: 8, paddingBottom: 3 },
-  categoryChip: { minHeight: 38, maxWidth: 240, paddingHorizontal: 14, borderRadius: 20, flexDirection: 'row', alignItems: 'center', gap: 7, backgroundColor: Colors.light.surface, borderWidth: 1, borderColor: Colors.light.outline },
-  categoryChipActive: { backgroundColor: Colors.light.primary, borderColor: Colors.light.primary },
-  categoryText: { color: Colors.light.textSecondary, fontSize: 12, fontWeight: '600' },
-  categoryTextActive: { color: Colors.light.onPrimary },
+  categoryChip: { minHeight: 38, maxWidth: 240, paddingHorizontal: 14, borderRadius: 20, flexDirection: 'row', alignItems: 'center', gap: 7, backgroundColor: '#fff', borderWidth: 1, borderColor: '#E9E7E0' },
+  categoryChipActive: { backgroundColor: '#102B50', borderColor: '#102B50' },
+  categoryText: { color: '#657184', fontSize: 12, fontWeight: '600' },
+  categoryTextActive: { color: '#fff' },
   inlineLoading: { minHeight: 52, flexDirection: 'row', alignItems: 'center', gap: 10 },
-  mutedText: { color: Colors.light.textSecondary, fontSize: 13 },
-  featuredCard: { height: 250, marginTop: 23, borderRadius: 20, overflow: 'hidden', backgroundColor: Colors.light.secondary, shadowColor: Colors.light.secondary, shadowOpacity: 0.14, shadowRadius: 12, elevation: 4 },
+  mutedText: { color: '#8A94A3', fontSize: 13 },
+  featuredCard: { height: 250, marginTop: 23, borderRadius: 20, overflow: 'hidden', backgroundColor: '#183354', shadowColor: '#102B50', shadowOpacity: 0.14, shadowRadius: 12, elevation: 4 },
   featuredImage: { flex: 1 },
   featuredImageRadius: { borderRadius: 20 },
   featuredGradient: { flex: 1, padding: 18, justifyContent: 'space-between' },
-  featuredBadge: { alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 10, paddingVertical: 7, borderRadius: 20, backgroundColor: Colors.light.overlayStrong },
-  featuredBadgeText: { color: Colors.light.onPrimary, fontSize: 9, fontWeight: '800', letterSpacing: 1.2 },
+  featuredBadge: { alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 10, paddingVertical: 7, borderRadius: 20, backgroundColor: 'rgba(16,43,80,0.82)' },
+  featuredBadgeText: { color: '#F6D984', fontSize: 9, fontWeight: '800', letterSpacing: 1.2 },
   featuredBottom: { gap: 7 },
-  featuredCategory: { color: Colors.light.onPrimary, fontSize: 10, fontWeight: '800', letterSpacing: 1 },
-  featuredTitle: { color: Colors.light.onPrimary, fontSize: 21, lineHeight: 27, fontWeight: '700' },
+  featuredCategory: { color: '#F4D787', fontSize: 10, fontWeight: '800', letterSpacing: 1 },
+  featuredTitle: { color: '#fff', fontSize: 21, lineHeight: 27, fontWeight: '700' },
   featuredAction: { flexDirection: 'row', alignItems: 'center', gap: 9, marginTop: 3 },
-  playButton: { width: 34, height: 34, borderRadius: 17, backgroundColor: Colors.light.primary, alignItems: 'center', justifyContent: 'center' },
-  watchText: { color: Colors.light.onPrimary, fontSize: 12, fontWeight: '700', flex: 1 },
+  playButton: { width: 34, height: 34, borderRadius: 17, backgroundColor: '#F4D787', alignItems: 'center', justifyContent: 'center' },
+  watchText: { color: '#fff', fontSize: 12, fontWeight: '700', flex: 1 },
   loadingPanel: { minHeight: 150, alignItems: 'center', justifyContent: 'center', gap: 12 },
-  notice: { padding: 15, backgroundColor: Colors.light.warningSurface, borderColor: Colors.light.outline, borderWidth: 1, borderRadius: 14, gap: 8, marginTop: 10 },
-  noticeText: { color: Colors.light.warning, fontSize: 13, lineHeight: 19 },
-  retryText: { color: Colors.light.secondary, fontWeight: '800', fontSize: 13 },
-  emptyState: { alignItems: 'center', backgroundColor: Colors.light.surface, borderRadius: 18, padding: 24, borderWidth: 1, borderColor: Colors.light.outline },
-  emptyIcon: { width: 48, height: 48, borderRadius: 16, backgroundColor: Colors.light.surface, alignItems: 'center', justifyContent: 'center', marginBottom: 10 },
-  emptyTitle: { color: Colors.light.secondary, fontWeight: '700', fontSize: 15 },
-  emptyText: { color: Colors.light.textSecondary, fontSize: 12, lineHeight: 18, textAlign: 'center', marginTop: 5 },
-  mediaCard: { minHeight: 88, flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: Colors.light.surface, borderWidth: 1, borderColor: Colors.light.outline, borderRadius: 16, padding: 10, marginBottom: 9 },
-  thumbnailWrap: { width: 90, height: 64, borderRadius: 11, overflow: 'hidden', backgroundColor: Colors.light.surfaceVariant, alignItems: 'center', justifyContent: 'center' },
+  notice: { padding: 15, backgroundColor: '#FFF8E7', borderColor: '#F0DDAA', borderWidth: 1, borderRadius: 14, gap: 8, marginTop: 10 },
+  noticeText: { color: '#725C2D', fontSize: 13, lineHeight: 19 },
+  retryText: { color: '#102B50', fontWeight: '800', fontSize: 13 },
+  emptyState: { alignItems: 'center', backgroundColor: '#fff', borderRadius: 18, padding: 24, borderWidth: 1, borderColor: '#ECEAE4' },
+  emptyIcon: { width: 48, height: 48, borderRadius: 16, backgroundColor: '#F5F0E3', alignItems: 'center', justifyContent: 'center', marginBottom: 10 },
+  emptyTitle: { color: '#102B50', fontWeight: '700', fontSize: 15 },
+  emptyText: { color: '#8993A1', fontSize: 12, lineHeight: 18, textAlign: 'center', marginTop: 5 },
+  mediaCard: { minHeight: 88, flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: '#fff', borderWidth: 1, borderColor: '#ECEAE4', borderRadius: 16, padding: 10, marginBottom: 9 },
+  thumbnailWrap: { width: 90, height: 64, borderRadius: 11, overflow: 'hidden', backgroundColor: '#E7E9EC', alignItems: 'center', justifyContent: 'center' },
   thumbnail: { width: '100%', height: '100%' },
-  thumbnailPlay: { position: 'absolute', width: 27, height: 27, borderRadius: 14, backgroundColor: Colors.light.overlayStrong, alignItems: 'center', justifyContent: 'center' },
+  thumbnailPlay: { position: 'absolute', width: 27, height: 27, borderRadius: 14, backgroundColor: 'rgba(16,43,80,0.9)', alignItems: 'center', justifyContent: 'center' },
   mediaInfo: { flex: 1 },
-  mediaTitle: { color: Colors.light.secondary, fontWeight: '700', fontSize: 13, lineHeight: 18 },
-  mediaMeta: { color: Colors.light.textSecondary, fontSize: 10, marginTop: 5 },
-  loadMoreButton: { minHeight: 48, marginTop: 7, borderRadius: 14, backgroundColor: Colors.light.primary, flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 9 },
-  loadMoreText: { color: Colors.light.onPrimary, fontSize: 13, fontWeight: '700' },
-  endNote: { color: Colors.light.textSecondary, fontSize: 11, textAlign: 'center', marginTop: 14 },
+  mediaTitle: { color: '#193452', fontWeight: '700', fontSize: 13, lineHeight: 18 },
+  mediaMeta: { color: '#929AA6', fontSize: 10, marginTop: 5 },
+  loadMoreButton: { minHeight: 48, marginTop: 7, borderRadius: 14, backgroundColor: '#102B50', flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 9 },
+  loadMoreText: { color: '#fff', fontSize: 13, fontWeight: '700' },
+  endNote: { color: '#9BA3AE', fontSize: 11, textAlign: 'center', marginTop: 14 },
   bottomPadding: { height: 20 },
   inlineMediaCard: {
   marginHorizontal: 16,
   marginBottom: 18,
-  backgroundColor: Colors.light.surface,
+  backgroundColor: '#FFFFFF',
   borderRadius: 16,
   borderWidth: StyleSheet.hairlineWidth,
-  borderColor: Colors.light.outline,
+  borderColor: '#E4E7EC',
   overflow: 'hidden',
 
   // Card shadow
-  shadowColor: Colors.light.secondary,
+  shadowColor: '#12294B',
   shadowOffset: { width: 0, height: 4 },
   shadowOpacity: 0.08,
   shadowRadius: 10,
@@ -857,9 +856,9 @@ inlinePlayButton: {
   width: 54,
   height: 54,
   borderRadius: 27,
-  backgroundColor: Colors.light.primary,
+  backgroundColor: '#F6D984',
   borderWidth: 2,
-  borderColor: Colors.light.overlayLight,
+  borderColor: 'rgba(255,255,255,0.9)',
 },
 
 inlinePlayerBottom: {
@@ -870,7 +869,7 @@ inlinePlayerBottom: {
 },
 
 inlinePlayerCategory: {
-  color: Colors.light.onPrimary,
+  color: '#F6D984',
   fontSize: 11,
   fontWeight: '700',
   textTransform: 'uppercase',
@@ -879,25 +878,25 @@ inlinePlayerCategory: {
 },
 
 inlinePlayerTitle: {
-  color: Colors.light.onPrimary,
+  color: '#FFFFFF',
   fontSize: 18,
   fontWeight: '700',
   lineHeight: 25,
-  textShadowColor: Colors.light.shadow,
+  textShadowColor: 'rgba(0,0,0,0.35)',
   textShadowOffset: { width: 0, height: 1 },
   textShadowRadius: 4,
 },
 
 inlineMediaInfo: {
   padding: 14,
-  backgroundColor: Colors.light.surface,
+  backgroundColor: '#FFFFFF',
 },
 
 inlineCommentsButton: {
   flexDirection: 'row',
   alignItems: 'center',
   justifyContent: 'center',
-  backgroundColor: Colors.light.error,
+  backgroundColor: '#C62828',
   paddingVertical: 12,
   paddingHorizontal: 12,
   borderRadius: 10,
@@ -905,7 +904,7 @@ inlineCommentsButton: {
 },
 
 inlineCommentsText: {
-  color: Colors.light.onPrimary,
+  color: '#FFFFFF',
   fontWeight: '600',
   fontSize: 13,
   marginHorizontal: 8,
@@ -927,14 +926,14 @@ newVideosHeader: {
 newVideosTitle: {
   fontSize: 18,
   fontWeight: '700',
-  color: Colors.light.secondary,
+  color: '#12294B',
 },
 
 newVideosCount: {
   fontSize: 12,
   fontWeight: '700',
-  color: Colors.light.onPrimary,
-  backgroundColor: Colors.light.error,
+  color: '#FFFFFF',
+  backgroundColor: '#E53935',
   paddingHorizontal: 8,
   paddingVertical: 3,
   borderRadius: 12,

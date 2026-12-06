@@ -1,4 +1,3 @@
-import { Colors } from '@/constants/theme';
 // // components/CustomHeader.tsx
 // import React from 'react';
 // import { StyleSheet, View, SafeAreaView, Platform, StatusBar, Text } from 'react-native';
@@ -26,7 +25,7 @@ import { Colors } from '@/constants/theme';
 
 // const styles = StyleSheet.create({
 //   safeArea: {
-//     backgroundColor: Colors.light.surface,
+//     backgroundColor: '#f5e9dc',
 //     paddingTop: Platform.OS === 'android' ? StatusBar.currentHeight : 0,
 //   },
 //   headerContainer: {
@@ -50,7 +49,7 @@ import { Colors } from '@/constants/theme';
 //     gap: 14,
 //   },
 //   title: {
-//     color: Colors.light.secondary,
+//     color: '#082d70',
 //     fontFamily: Platform.select({ ios: 'Georgia', android: 'serif', default: 'serif' }),
 //     fontSize: 16,
 //     fontStyle: 'italic',
@@ -73,9 +72,6 @@ type HeaderProps = {
   leftOnPress?: (event: GestureResponderEvent) => void;
 
   title?: string;
-  titleColor?: string;
-  iconColor?: string;
-  backgroundColor?: string;
 
   rightIcon?: keyof typeof Ionicons.glyphMap;
   rightOnPress?: (event: GestureResponderEvent) => void;
@@ -85,14 +81,11 @@ export default function Header({
   leftIcon,
   leftOnPress,
   title,
-  titleColor = Colors.light.secondary,
-  iconColor = Colors.light.secondary,
-  backgroundColor = Colors.light.background,
   rightIcon,
   rightOnPress,
 }: HeaderProps) {
   return (
-    <View style={[styles.header, { backgroundColor }]}>
+    <View style={styles.header}>
 
       {/* LEFT SECTION */}
       {leftIcon ? (
@@ -104,7 +97,7 @@ export default function Header({
           <Ionicons
             name={leftIcon}
             size={21}
-            color={iconColor}
+            color="#0A2D55"
           />
         </TouchableOpacity>
       ) : (
@@ -113,7 +106,7 @@ export default function Header({
 
       {/* CENTER SECTION */}
       {title ? (
-        <Text style={[styles.logo, { color: titleColor }]}>
+        <Text style={styles.logo}>
           {title}
         </Text>
       ) : (
@@ -130,7 +123,7 @@ export default function Header({
           <Ionicons
             name={rightIcon}
             size={21}
-            color={iconColor}
+            color="#0A2D55"
           />
         </TouchableOpacity>
       ) : (
@@ -145,7 +138,7 @@ const styles = StyleSheet.create({
    header: {
     height: 100,
     width: '100%',
-    backgroundColor: Colors.light.background,
+    backgroundColor: '#c7ba9d',
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
@@ -161,11 +154,11 @@ const styles = StyleSheet.create({
   },
 
   logo: {
-    fontFamily: 'Newsreader',
+    fontFamily: 'serif',
     fontStyle: 'normal',
     fontSize: 25,
     fontWeight: '700',
-    color: Colors.light.secondary,
+    color: '#233A59',
     marginTop: 1,
   },
 });

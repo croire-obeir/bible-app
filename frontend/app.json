@@ -20,7 +20,9 @@
     "android": {
       "package": "com.croireetobeir",
       "adaptiveIcon": {
-        "foregroundImage": "./assets/images/logo.jpg"
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/images/logo.jpg",
+        "backgroundColor": "#FFFFFF"
       },
       "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false
@@ -36,7 +38,11 @@
         {
           "image": "./assets/images/logo.jpg",
           "imageWidth": 200,
-          "resizeMode": "contain"
+          "resizeMode": "contain",
+          "backgroundColor": "#ffffff",
+          "dark": {
+            "backgroundColor": "#000000"
+          }
         }
       ],
       [

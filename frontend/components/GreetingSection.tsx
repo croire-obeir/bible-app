@@ -1,4 +1,3 @@
-import { Colors } from '@/constants/theme';
 
 import React, { useEffect, useState } from 'react';
 import {
@@ -63,16 +62,14 @@ const styles = StyleSheet.create({
   greetingTitle: {
     fontSize: 25,
     fontWeight: '700',
-    color: Colors.light.secondary,
-    fontFamily: 'Newsreader',
+    color: '#1F2937',
     letterSpacing: -0.6,
   },
 
   greetingSubtitle: {
     fontSize: 13,
-    color: Colors.light.textSecondary,
+    color: '#8A8F98',
     marginTop: 5,
     fontWeight: '400',
-    fontFamily: 'Manrope',
   },
 });

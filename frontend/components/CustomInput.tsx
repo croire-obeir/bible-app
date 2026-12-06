@@ -1,4 +1,3 @@
-import { Colors } from '@/constants/theme';
 import React, { useState } from 'react';
 import { View, TextInput, TouchableOpacity, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -34,11 +33,11 @@ export default function CustomInput({
 
   return (
     <View style={styles.container}>
-      <Ionicons name={icon} size={20} color={Colors.light.primary} style={styles.icon} />
+      <Ionicons name={icon} size={20} color="#AA8418" style={styles.icon} />
       
       <TextInput
         placeholder={placeholder}
-        placeholderTextColor={Colors.light.textSecondary}
+        placeholderTextColor="#999"
         // Si ce n'est pas un champ mot de passe, secureTextEntry doit toujours être false
         secureTextEntry={isPassword ? secure : false} 
         style={styles.input}
@@ -65,7 +64,7 @@ export default function CustomInput({
           <Ionicons
             name={secure ? 'eye-off-outline' : 'eye-outline'}
             size={20}
-            color={Colors.light.textSecondary}
+            color="#999"
           />
         </TouchableOpacity>
       )}
@@ -77,14 +76,14 @@ const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: Colors.light.surface,
+    backgroundColor: '#f8f9fa',
     borderRadius: 15,
     paddingHorizontal: 15,
     height: 60,
     marginBottom: 15,
     borderWidth: 1,
-    borderColor: Colors.light.outline,
+    borderColor: '#eee',
   },
   icon: { marginRight: 10 },
-  input: { flex: 1, color: Colors.light.secondary, fontSize: 16, fontFamily: 'Manrope' },
+  input: { flex: 1, color: '#333', fontSize: 16 },
 });

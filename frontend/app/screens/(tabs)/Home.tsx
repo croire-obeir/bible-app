@@ -1,4 +1,3 @@
-import { Colors, Palette } from '@/constants/theme';
 import React, { useEffect, useState } from 'react';
 import {
   AppState,
@@ -289,10 +288,10 @@ export default function HomeScreen() {
       subtitle: '',
       icon: 'book',
       route: '/screens/(tabs)/bible',
-      backgroundColor: Colors.light.divider,
-      iconBackground: Colors.light.surface,
-      iconColor: Colors.light.secondary,
-      titleColor: Colors.light.secondary,
+      backgroundColor: '#EDE8D3',
+      iconBackground: '#FFFFFF',
+      iconColor: '#0A2D55',
+      titleColor: '#0A2D55',
     },
     {
       id: '2',
@@ -300,10 +299,10 @@ export default function HomeScreen() {
       subtitle: '',
       icon: 'headset',
       route: '/screens/(tabs)/Audios',
-      backgroundColor: Colors.light.secondary,
-      iconBackground: Colors.light.surface,
-      iconColor: Colors.light.primary,
-      titleColor: Colors.light.background,
+      backgroundColor: '#B7B190',
+      iconBackground: '#FFFFFF',
+      iconColor: '#0A2D55',
+      titleColor: '#0A2D55',
     },
     {
       id: '3',
@@ -311,10 +310,10 @@ export default function HomeScreen() {
       subtitle: '',
       icon: 'play-circle',
       route: '/screens/(tabs)/Videos',
-      backgroundColor: Palette.primary['400'],
-      iconBackground: Colors.light.surface,
-      iconColor: Colors.light.primaryDark,
-      titleColor: Colors.light.secondary,
+      backgroundColor: '#B7B190',
+      iconBackground: '#FFFFFF',
+      iconColor: '#0A2D55',
+      titleColor: '#0A2D55',
     },
     {
       id: '4',
@@ -322,10 +321,10 @@ export default function HomeScreen() {
       subtitle: '',
       icon: 'folder-open-outline',
       route: '/screens/(tabs)/Documents',
-      backgroundColor: Colors.light.divider,
-      iconBackground: Colors.light.surface,
-      iconColor: Colors.light.secondary,
-      titleColor: Colors.light.secondary,
+      backgroundColor: '#EDE8D3',
+      iconBackground: '#FFFFFF',
+      iconColor: '#0A2D55',
+      titleColor: '#0A2D55',
     },
   ];
 
@@ -335,7 +334,7 @@ export default function HomeScreen() {
     <View style={styles.container}>
       <StatusBar
         barStyle="dark-content"
-        backgroundColor={Colors.light.background}
+        backgroundColor="#F8F3E7"
         translucent={false}
       />
 
@@ -352,7 +351,7 @@ export default function HomeScreen() {
           <Ionicons
             name="menu"
             size={21}
-            color={Colors.light.secondary}
+            color="#0A2D55"
           />
         </TouchableOpacity>
 
@@ -395,9 +394,9 @@ export default function HomeScreen() {
           >
             <LinearGradient
               colors={[
-                Colors.light.overlay,
-                Colors.light.overlay,
-                Colors.light.overlayStrong,
+                'rgba(10, 45, 85, 0.30)',
+                'rgba(10, 45, 85, 0.60)',
+                'rgba(10, 45, 85, 0.95)',
               ]}
               locations={[0, 0.48, 1]}
               style={styles.verseGradient}
@@ -405,7 +404,7 @@ export default function HomeScreen() {
               <View style={styles.verseContent}>
 
                 <View style={styles.verseLabelRow}>
-                  <Ionicons name="star" size={8} color={Colors.light.primary} />
+                  <Ionicons name="star" size={8} color="#D4AF37" />
                   <Text style={styles.verseLabel}>VERSET DU JOUR</Text>
                 </View>
 
@@ -495,13 +494,13 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: Colors.light.background,
+    backgroundColor: '#FFFFFF',
   },
 
   header: {
     height: 100,
     width: '100%',
-    backgroundColor: Colors.light.background,
+    backgroundColor: '#c7ba9d',
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
@@ -517,10 +516,10 @@ const styles = StyleSheet.create({
   },
 
   logo: {
-    fontFamily: 'Newsreader',
+    fontFamily: 'serif',
     fontSize: 25,
     fontWeight: '700',
-    color: Colors.light.secondary,
+    color: '#233A59',
   },
 
   // ======================================================
@@ -538,14 +537,13 @@ const styles = StyleSheet.create({
   greetingTitle: {
     fontSize: 25,
     fontWeight: '700',
-    color: Colors.light.secondary,
-    fontFamily: 'Newsreader',
+    color: '#1F2937',
     letterSpacing: -0.6,
   },
 
   greetingSubtitle: {
     fontSize: 13,
-    color: Colors.light.textSecondary,
+    color: '#8A8F98',
     marginTop: 4,
     fontWeight: '400',
   },
@@ -560,7 +558,7 @@ const styles = StyleSheet.create({
 
   scrollView: {
     flex: 1,
-    backgroundColor: Colors.light.background,
+    backgroundColor: '#FFFFFF',
   },
 
   scrollContent: {
@@ -575,7 +573,7 @@ const styles = StyleSheet.create({
 
   verseCard: {
      width: '100%',
-    minHeight: 280,
+    minHeight: 300,
     borderRadius: 24,
     overflow: 'hidden',
     marginBottom: 13,
@@ -604,7 +602,7 @@ const styles = StyleSheet.create({
   },
 
   verseLabel: {
-    color: Colors.light.onPrimary,
+    color: '#D4AF37',
     fontSize: 8,
     lineHeight: 10,
     fontWeight: '700',
@@ -613,8 +611,8 @@ const styles = StyleSheet.create({
   verseLabelRow: { flexDirection: 'row', alignItems: 'center', gap: 5, marginBottom: 10 },
 
   verseText: {
-    color: Colors.light.onPrimary,
-    fontFamily: 'Newsreader',
+    color: '#FFFFFF',
+    fontFamily: 'serif',
     fontSize: 22,
     lineHeight: 27,
     fontWeight: '700',
@@ -622,7 +620,7 @@ const styles = StyleSheet.create({
   },
 
   verseReference: {
-    color: Colors.light.onPrimary,
+    color: '#D4AF37',
     fontSize: 9,
     lineHeight: 11,
     fontWeight: '600',
@@ -658,22 +656,22 @@ const styles = StyleSheet.create({
   },
 
   featureTitle: {
-    color: Colors.light.secondary,
-    fontFamily: 'Newsreader',
+    color: '#173456',
+    fontFamily: 'serif',
     fontSize: 14,
     lineHeight: 20,
     fontWeight: '700',
   },
 
   featureSubtitle: {
-    color: Colors.light.secondary,
-    fontFamily: 'Newsreader',
+    color: '#173456',
+    fontFamily: 'serif',
     fontSize: 14,
     lineHeight: 20,
     fontWeight: '400',
   },
 
   bottomSpace: {
-    height: 32,
+    height: 10,
   },
 });

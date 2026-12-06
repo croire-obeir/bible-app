@@ -1,4 +1,3 @@
-import { Colors } from '@/constants/theme';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   View,
@@ -279,7 +278,7 @@ export default function DocumentsScreen() {
     if (isLoading) {
       return (
         <View style={styles.centeredState}>
-          <ActivityIndicator size="large" color={Colors.light.primary} />
+          <ActivityIndicator size="large" color="#0a2d55" />
           <Text style={styles.stateText}>
             Chargement des documents...
           </Text>
@@ -293,7 +292,7 @@ export default function DocumentsScreen() {
           <Ionicons
             name="cloud-offline-outline"
             size={42}
-            color={Colors.light.textSecondary}
+            color="#8a99ad"
           />
           <Text style={styles.stateTitle}>
             Impossible de charger les documents
@@ -317,7 +316,7 @@ export default function DocumentsScreen() {
           <Ionicons
             name="documents-outline"
             size={42}
-            color={Colors.light.textSecondary}
+            color="#8a99ad"
           />
           <Text style={styles.stateTitle}>
             Aucun document disponible
@@ -339,7 +338,7 @@ export default function DocumentsScreen() {
           <RefreshControl
             refreshing={isRefreshing}
             onRefresh={() => void loadManifest(true)}
-            tintColor={Colors.light.primary}
+            tintColor="#0a2d55"
           />
         }
       >
@@ -416,7 +415,7 @@ export default function DocumentsScreen() {
               style={[
                 styles.backText,
                 !selectedCategory && folderPath.length === 0
-                  ? { color: Colors.light.textSecondary }
+                  ? { color: '#8a99ad' }
                   : null,
               ]}
             >
@@ -429,7 +428,7 @@ export default function DocumentsScreen() {
               <Ionicons
                 name="chevron-forward"
                 size={13}
-                color={Colors.light.textSecondary}
+                color="#8a99ad"
               />
 
               <TouchableOpacity
@@ -440,7 +439,7 @@ export default function DocumentsScreen() {
                   style={[
                     styles.backText,
                     folderPath.length === 0
-                      ? { color: Colors.light.textSecondary }
+                      ? { color: '#8a99ad' }
                       : null,
                   ]}
                   numberOfLines={1}
@@ -459,7 +458,7 @@ export default function DocumentsScreen() {
                     <Ionicons
                       name="chevron-forward"
                       size={13}
-                      color={Colors.light.textSecondary}
+                      color="#8a99ad"
                     />
 
                     <TouchableOpacity
@@ -473,7 +472,7 @@ export default function DocumentsScreen() {
                         style={[
                           styles.backText,
                           isCurrentFolder
-                            ? { color: Colors.light.textSecondary }
+                            ? { color: '#8a99ad' }
                             : null,
                         ]}
                         numberOfLines={1}
@@ -501,7 +500,7 @@ export default function DocumentsScreen() {
                 <Ionicons
                   name="folder-outline"
                   size={22}
-                  color={Colors.light.primary}
+                  color="#AA8418"
                 />
               </View>
 
@@ -519,7 +518,7 @@ export default function DocumentsScreen() {
               <Ionicons
                 name="chevron-forward"
                 size={15}
-                color={Colors.light.textSecondary}
+                color="#8da0ba"
               />
             </View>
           </TouchableOpacity>
@@ -538,7 +537,7 @@ export default function DocumentsScreen() {
                 <Ionicons
                   name="document-text-outline"
                   size={22}
-                  color={Colors.light.primary}
+                  color="#AA8418"
                 />
               </View>
 
@@ -561,7 +560,7 @@ export default function DocumentsScreen() {
               <Ionicons
                 name="chevron-forward"
                 size={15}
-                color={Colors.light.textSecondary}
+                color="#8da0ba"
               />
             </View>
           </TouchableOpacity>
@@ -602,36 +601,36 @@ export default function DocumentsScreen() {
 
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: Colors.light.background },
+  container: { flex: 1, backgroundColor: '#fff' },
   bg: { flex: 1 },
-  header: { height: 100, backgroundColor: Colors.light.background, paddingHorizontal: 14, paddingTop: 20, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  headerTitle: { color: Colors.light.secondary, fontFamily: 'Newsreader', fontStyle: 'normal', fontSize: 25, fontWeight: '700' },
+  header: { height: 100, backgroundColor: '#c7ba9d', paddingHorizontal: 14, paddingTop: 20, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  headerTitle: { color: '#233A59', fontFamily: 'serif', fontStyle: 'normal', fontSize: 25, fontWeight: '700' },
   scrollContent: { paddingHorizontal: 12, paddingTop: 13, paddingBottom: 160 },
-  pageTitle: { textAlign: 'center', fontFamily: 'Newsreader', fontSize: 30, lineHeight: 36, color: Colors.light.secondary, marginTop: 18, marginBottom: 10 },
-  intro: { textAlign: 'center', color: Colors.light.textSecondary, fontSize: 13, lineHeight: 19, marginBottom: 16, fontFamily: 'Manrope' },
-  searchBox: { height: 46, borderRadius: 23, backgroundColor: Colors.light.surface, borderWidth: 1, borderColor: Colors.light.outline, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 15, gap: 9 },
+  pageTitle: { textAlign: 'center', fontFamily: 'serif', fontSize: 30, lineHeight: 36, color: '#0a2d55', marginTop: 18, marginBottom: 10 },
+  intro: { textAlign: 'center', color: '#687080', fontSize: 13, lineHeight: 19, marginBottom: 16 },
+  searchBox: { height: 46, borderRadius: 23, backgroundColor: '#e9e9ea', flexDirection: 'row', alignItems: 'center', paddingHorizontal: 15, gap: 9 },
   searchInput: { flex: 1, fontSize: 13 },
   filters: { flexDirection: 'row', gap: 9, paddingVertical: 15 },
-  filter: { paddingHorizontal: 17, height: 32, borderRadius: 16, justifyContent: 'center', backgroundColor: Colors.light.surfaceVariant },
-  activeFilter: { backgroundColor: Colors.light.primary },
-  filterText: { fontSize: 11, color: Colors.light.textSecondary },
-  activeFilterText: { color: Colors.light.onPrimary },
-  itemCard: { backgroundColor: Colors.light.surface, borderRadius: 18, padding: 16, marginBottom: 12, borderWidth: 1, borderColor: Colors.light.outline, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', elevation: 1 },
+  filter: { paddingHorizontal: 17, height: 32, borderRadius: 16, justifyContent: 'center', backgroundColor: '#e5e5e6' },
+  activeFilter: { backgroundColor: '#092d6b' },
+  filterText: { fontSize: 11, color: '#666b76' },
+  activeFilterText: { color: '#fff' },
+  itemCard: { backgroundColor: '#fff', borderRadius: 18, padding: 16, marginBottom: 12, borderWidth: 1, borderColor: '#edf0f4', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', elevation: 1 },
   left: { flexDirection: 'row', alignItems: 'flex-start', gap: 12, flex: 1, paddingRight: 8 },
-  iconWrap: { width: 44, height: 44, borderRadius: 22, backgroundColor: Colors.light.surfaceVariant, justifyContent: 'center', alignItems: 'center' },
+  iconWrap: { width: 44, height: 44, borderRadius: 22, backgroundColor: '#e7edf7', justifyContent: 'center', alignItems: 'center' },
   textWrap: { flex: 1 },
-  category: { color: Colors.light.primary, fontSize: 10, fontWeight: '700', marginBottom: 5 },
-  itemTitle: { fontFamily: 'Newsreader', fontSize: 17, lineHeight: 23, color: Colors.light.secondary },
-  itemMeta: { marginTop: 7, fontSize: 12, color: Colors.light.textSecondary, lineHeight: 18 },
-  cardArrow: { width: 35, height: 35, borderRadius: 18, backgroundColor: Colors.light.surface, alignItems: 'center', justifyContent: 'center' },
+  category: { color: '#9c7a1a', fontSize: 10, fontWeight: '700', marginBottom: 5 },
+  itemTitle: { fontFamily: 'serif', fontSize: 17, lineHeight: 23, color: '#0a2d55' },
+  itemMeta: { marginTop: 7, fontSize: 12, color: '#777', lineHeight: 18 },
+  cardArrow: { width: 35, height: 35, borderRadius: 18, backgroundColor: '#f0f3f7', alignItems: 'center', justifyContent: 'center' },
   bottomPadding: { height: 20 },
   centeredState: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 32, gap: 10 },
-  stateTitle: { fontFamily: 'Newsreader', fontSize: 20, color: Colors.light.secondary, textAlign: 'center' },
-  stateText: { fontSize: 13, color: Colors.light.textSecondary, textAlign: 'center', lineHeight: 19 },
-  retryButton: { marginTop: 8, backgroundColor: Colors.light.primary, borderRadius: 18, paddingHorizontal: 20, height: 36, justifyContent: 'center' },
-  retryText: { color: Colors.light.onPrimary, fontSize: 13, fontWeight: '600' },
+  stateTitle: { fontFamily: 'serif', fontSize: 20, color: '#0a2d55', textAlign: 'center' },
+  stateText: { fontSize: 13, color: '#687080', textAlign: 'center', lineHeight: 19 },
+  retryButton: { marginTop: 8, backgroundColor: '#092d6b', borderRadius: 18, paddingHorizontal: 20, height: 36, justifyContent: 'center' },
+  retryText: { color: '#fff', fontSize: 13, fontWeight: '600' },
   backRow: { flexDirection: 'row', alignItems: 'center', gap: 4, marginBottom: 12 },
-  backText: { color: Colors.light.secondary, fontSize: 13, fontWeight: '600' },
-  backFolder: { flex: 1, color: Colors.light.textSecondary, fontSize: 12 },
+  backText: { color: '#0a2d55', fontSize: 13, fontWeight: '600' },
+  backFolder: { flex: 1, color: '#8a99ad', fontSize: 12 },
   emptyList: { paddingVertical: 24, alignItems: 'center' },
 });

@@ -1,4 +1,3 @@
-import { Colors } from '@/constants/theme';
 import  { useRef, useState, useEffect } from 'react';
 import {
   View,
@@ -97,7 +96,7 @@ export default function OnboardingScreen() {
 
   return (
     <View style={styles.container}>
-      <StatusBar barStyle="light-content" translucent backgroundColor={Colors.light.transparent} />
+      <StatusBar barStyle="light-content" translucent backgroundColor="transparent" />
       
       {/* Titre Fixe en Haut */}
       <View style={styles.headerContainer}>
@@ -122,7 +121,7 @@ export default function OnboardingScreen() {
               {/* Image avec Overlay sombre progressif */}
               <ImageBackground source={item.image} style={styles.image} resizeMode="cover">
                 <LinearGradient
-                  colors={[Colors.light.shadow, Colors.light.overlay, Colors.light.overlayStrong]}
+                  colors={['rgba(0,0,0,0.1)', 'rgba(0,0,0,0.5)', 'rgba(0,0,0,0.95)']}
                   style={styles.gradient}
                 />
               </ImageBackground>
@@ -136,7 +135,7 @@ export default function OnboardingScreen() {
                   {item.isLast ? (
                     <TouchableOpacity style={styles.mainButton} onPress={handleStart} activeOpacity={0.9}>
                       <LinearGradient
-                        colors={[Colors.light.primary, Colors.light.primary]}
+                        colors={['#D4AF37', '#AA8418']} // Couleur Or/Premium
                         style={styles.gradientButton}
                       >
                         <Text style={styles.buttonText}>COMMENCER L&apos;AVENTURE</Text>
@@ -147,7 +146,7 @@ export default function OnboardingScreen() {
                         style={styles.nextButton} 
                         onPress={() => handleNext(index)}
                     >
-                      <Ionicons name="arrow-forward" size={24} color={Colors.light.onPrimary} />
+                      <Ionicons name="arrow-forward" size={24} color="white" />
                     </TouchableOpacity>
                   )}
                 </View>
@@ -164,7 +163,7 @@ export default function OnboardingScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: Colors.light.secondary,
+    backgroundColor: '#000',
   },
   headerContainer: {
     position: 'absolute',
@@ -174,19 +173,18 @@ const styles = StyleSheet.create({
     zIndex: 10,
   },
   headerTitle: {
-    color: Colors.light.onPrimary,
-    fontFamily: 'Newsreader',
+    color: '#D4AF37', // Or
     fontSize: 14,
     fontWeight: '800',
     letterSpacing: 4,
-    textShadowColor: Colors.light.shadow,
+    textShadowColor: 'rgba(0, 0, 0, 0.5)',
     textShadowOffset: { width: 0, height: 2 },
     textShadowRadius: 4,
   },
   headerLine: {
     width: 30,
     height: 2,
-    backgroundColor: Colors.light.primary,
+    backgroundColor: '#D4AF37',
     marginTop: 8,
   },
   slide: {
@@ -208,7 +206,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   subtitle: {
-    color: Colors.light.onPrimary,
+    color: '#fff',
     fontSize: 34,
     fontWeight: '900',
     textAlign: 'center',
@@ -216,7 +214,7 @@ const styles = StyleSheet.create({
     marginBottom: 15,
   },
   description: {
-    color: Colors.light.outline,
+    color: '#ccc',
     fontSize: 16,
     textAlign: 'center',
     lineHeight: 24,
@@ -231,11 +229,11 @@ const styles = StyleSheet.create({
     width: 60,
     height: 60,
     borderRadius: 30,
-    backgroundColor: Colors.light.overlayLight,
+    backgroundColor: 'rgba(255,255,255,0.2)',
     justifyContent: 'center',
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: Colors.light.overlayLight,
+    borderColor: 'rgba(255,255,255,0.3)',
   },
   mainButton: {
     width: width * 0.8,
@@ -249,7 +247,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   buttonText: {
-    color: Colors.light.onPrimary,
+    color: '#fff',
     fontSize: 14,
     fontWeight: 'bold',
     letterSpacing: 1,
@@ -263,7 +261,7 @@ const styles = StyleSheet.create({
   paginationDot: {
     height: 4,
     borderRadius: 2,
-    backgroundColor: Colors.light.primary,
+    backgroundColor: '#D4AF37',
     marginHorizontal: 4,
   },
 });

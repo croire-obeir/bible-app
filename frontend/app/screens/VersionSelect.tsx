@@ -1,4 +1,3 @@
-import { Colors } from '@/constants/theme';
 // app/screens/VersionSelect.tsx
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, FlatList } from 'react-native';
@@ -9,8 +8,8 @@ export default function VersionSelectScreen() {
   const router = useRouter();
 
   const versions = [
-    { id: '1', name: 'Louis Segond', fullname: 'Louis Segond 1910', accent: Colors.light.background },
-    { id: '2', name: 'La Bible Semeur', fullname: 'Bible Semeur', accent: Colors.light.surface },
+    { id: '1', name: 'Louis Segond', fullname: 'Louis Segond 1910', accent: '#f4e9c7' },
+    { id: '2', name: 'La Bible Semeur', fullname: 'Bible Semeur', accent: '#dde8f5' },
   ];
 
   const handleSelect = (versionName: string) => {
@@ -23,14 +22,14 @@ export default function VersionSelectScreen() {
   return (
     <View style={styles.container}>
       <View style={styles.appHeader}>
-        <TouchableOpacity onPress={() => router.canGoBack() ? router.back() : router.replace('/screens/(tabs)/Home')}>
-          <Ionicons name="arrow-back" size={24} color={Colors.light.secondary} />
+        <TouchableOpacity onPress={() => router.back()}>
+          <Ionicons name="arrow-back" size={24} color="#0a2d55" />
         </TouchableOpacity>
 
         <Text style={styles.appTitle}>Croire & Obéir</Text>
 
         <TouchableOpacity onPress={() => router.push('/screens/SearchByTopic')}>
-          <Ionicons name="search" size={22} color={Colors.light.secondary} />
+          <Ionicons name="search" size={22} color="#0a2d55" />
         </TouchableOpacity>
       </View>
 
@@ -57,7 +56,7 @@ export default function VersionSelectScreen() {
               </View>
 
               <View style={styles.iconWrap}>
-                <Ionicons name="chevron-forward" size={18} color={Colors.light.primary} />
+                <Ionicons name="chevron-forward" size={18} color="#0a2d55" />
               </View>
             </TouchableOpacity>
           )}
@@ -70,11 +69,11 @@ export default function VersionSelectScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: Colors.light.background,
+    backgroundColor: '#f8f3e7',
   },
   appHeader: {
     height: 130,
-    backgroundColor: Colors.light.background,
+    backgroundColor: '#f8f2e7',
     paddingHorizontal: 20,
     paddingTop: 15,
     flexDirection: 'row',
@@ -82,11 +81,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   appTitle: {
-    fontFamily: 'Newsreader',
+    fontFamily: 'serif',
     fontStyle: 'normal',
     fontSize: 22,
     fontWeight: '700',
-    color: Colors.light.secondary,
+    color: '#0a2d55',
   },
   content: {
     flex: 1,
@@ -97,14 +96,14 @@ const styles = StyleSheet.create({
     marginBottom: 20,
   },
   pageTitle: {
-    fontFamily: 'Newsreader',
-    color: Colors.light.secondary,
+    fontFamily: 'serif',
+    color: '#0d254c',
     fontWeight: '700',
     fontSize: 38,
     marginBottom: 10,
   },
   intro: {
-    color: Colors.light.textSecondary,
+    color: '#555b68',
     fontSize: 16,
     lineHeight: 22,
   },
@@ -119,7 +118,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 18,
     marginBottom: 14,
     borderRadius: 18,
-    shadowColor: Colors.light.shadow,
+    shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.08,
     shadowRadius: 6,
@@ -132,18 +131,18 @@ const styles = StyleSheet.create({
     fontFamily: 'serif',
     fontSize: 22,
     fontWeight: '700',
-    color: Colors.light.secondary,
+    color: '#0a2d55',
     marginBottom: 4,
   },
   versionFull: {
     fontSize: 13,
-    color: Colors.light.textSecondary,
+    color: '#4b5563',
   },
   iconWrap: {
     width: 34,
     height: 34,
     borderRadius: 17,
-    backgroundColor: Colors.light.overlayLight,
+    backgroundColor: 'rgba(255,255,255,0.45)',
     justifyContent: 'center',
     alignItems: 'center',
   },

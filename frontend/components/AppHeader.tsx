@@ -1,4 +1,3 @@
-import { Colors } from '@/constants/theme';
 
 import React from 'react';
 import {
@@ -38,7 +37,7 @@ const AppHeader: React.FC<AppHeaderProps> = ({
               <Ionicons
                 name={action.name}
                 size={23}
-                color={Colors.light.secondary}
+                color="#1F2937"
               />
 
               {action.showDot && (
@@ -58,7 +57,7 @@ const styles = StyleSheet.create({
   header: {
     width: '100%',
     minHeight: 60,
-    backgroundColor: Colors.light.transparent,
+    backgroundColor: 'transparent',
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'flex-end',
@@ -79,7 +78,7 @@ const styles = StyleSheet.create({
     borderRadius: 21,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: Colors.light.surface,
+    backgroundColor: '#F5F5F5',
   },
 
   iconContainer: {
@@ -93,8 +92,8 @@ const styles = StyleSheet.create({
     width: 9,
     height: 9,
     borderRadius: 5,
-    backgroundColor: Colors.light.primary,
+    backgroundColor: '#E53935',
     borderWidth: 1.5,
-    borderColor: Colors.light.surface,
+    borderColor: '#FFFFFF',
   },
 });

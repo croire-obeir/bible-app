@@ -1,4 +1,3 @@
-import { Colors } from '@/constants/theme';
 import { useState, useEffect } from 'react';
 import { View, Text, TouchableOpacity, ImageBackground, SafeAreaView, StyleSheet, Alert, Platform, BackHandler } from 'react-native';
 import { useRouter, useLocalSearchParams } from 'expo-router';
@@ -24,10 +23,8 @@ export default function LoginScreen() {
   const handleBack = () => {
     if (returnTo) {
       router.replace(returnTo as never);
-    } else if (router.canGoBack()) {
-      router.back();
     } else {
-      router.replace('/screens/AccountChoice');
+      router.back();
     }
   };
    // Initialize state as an object
@@ -211,13 +208,13 @@ const onGoggleLoginPressed=async(idToken:string)=>{
             </TouchableOpacity>
 
             <TouchableOpacity style={styles.button} onPress={onLoginPressed}>
-              <LinearGradient colors={[Colors.light.primary, Colors.light.primary]} style={styles.gradient}>
+              <LinearGradient colors={['#0a2d55', '#103b92']} style={styles.gradient}>
                 <Text style={styles.btnText}>SE CONNECTER</Text>
               </LinearGradient>
             </TouchableOpacity>
 
             <TouchableOpacity style={styles.googleButton}  onPress={() => handlegoogleSignin()}>
-              <Ionicons name="logo-google" size={20} color={Colors.light.onPrimary} />
+              <Ionicons name="logo-google" size={20} color="#fff" />
               <Text style={styles.googleButtonText}>SE CONNECTER AVEC GOOGLE</Text>
             </TouchableOpacity> 
 
@@ -235,25 +232,25 @@ const onGoggleLoginPressed=async(idToken:string)=>{
 
 // ... (garder les mêmes styles que ton code original)
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: Colors.light.background },
+  container: { flex: 1, backgroundColor: '#fff' },
   bg: { flex: 1 },
-  content: { flex: 1, paddingHorizontal: 26, backgroundColor: Colors.light.background },
-  backButton: { marginTop: 10, color: Colors.light.secondary, fontSize: 15, fontWeight: 'bold', fontFamily: 'Manrope' },
+  content: { flex: 1, paddingHorizontal: 26, backgroundColor: '#fff' },
+  backButton: { marginTop: 10, color: '#0a2d55', fontSize: 15, fontWeight: 'bold' },
   logo: { marginTop: 35, alignItems: 'center', marginBottom: 35 },
-  title: { fontFamily: 'Newsreader', fontStyle: 'normal', fontSize: 24, fontWeight: 'bold', letterSpacing: 1, color: Colors.light.secondary },
-  line: { width: 40, height: 3, backgroundColor: Colors.light.primary, marginTop: 5 },
+  title: { fontFamily: 'serif', fontStyle: 'normal', fontSize: 24, fontWeight: 'bold', letterSpacing: 1, color: '#0a2d55' },
+  line: { width: 40, height: 3, backgroundColor: '#AA8418', marginTop: 5 },
   card: { flex: 1 },
-  heading: { fontFamily: 'Newsreader', fontSize: 28, fontWeight: '800', color: Colors.light.secondary, marginBottom: 30 },
+  heading: { fontFamily: 'serif', fontSize: 28, fontWeight: '800', color: '#0a2d55', marginBottom: 30 },
   forgot: { alignSelf: 'flex-end', marginBottom: 20 },
-  forgotText: { color: Colors.light.primary, fontSize: 13, textDecorationLine: 'underline', fontFamily: 'Manrope' },
+  forgotText: { color: '#1565c0', fontSize: 13, textDecorationLine: 'underline' },
   button: { height: 52, borderRadius: 18, overflow: 'hidden', marginTop: 20 },
   gradient: { flex: 1, justifyContent: 'center', alignItems: 'center' },
-  btnText: { color: Colors.light.onPrimary, fontWeight: 'bold', letterSpacing: 1 },
+  btnText: { color: '#fff', fontWeight: 'bold', letterSpacing: 1 },
   googleButton: {
-    height: 55, borderRadius: 15, backgroundColor: Colors.light.secondary, marginTop: 15,
+    height: 55, borderRadius: 15, backgroundColor: '#4285F4', marginTop: 15,
     flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 10,
   },
-  googleButtonText: { color: Colors.light.onPrimary, fontWeight: 'bold', letterSpacing: 0.5 },
-  link: { marginTop: 25, textAlign: 'center', color: Colors.light.textSecondary, fontFamily: 'Manrope' },
-  bold: { color: Colors.light.primary, fontWeight: 'bold' },
+  googleButtonText: { color: '#fff', fontWeight: 'bold', letterSpacing: 0.5 },
+  link: { marginTop: 25, textAlign: 'center', color: '#666' },
+  bold: { color: '#1565c0', fontWeight: 'bold' },
 });
