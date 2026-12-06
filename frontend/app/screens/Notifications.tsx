@@ -1,3 +1,4 @@
+import { Colors } from '@/constants/theme';
 import React from 'react';
 import { useNotifications } from '../../components/notification-context';
 import {
@@ -38,16 +39,16 @@ export default function NotificationsScreen() {
 
   return (
     <View style={styles.container}>
-      <StatusBar barStyle="dark-content" backgroundColor="#F8F3E7" />
+      <StatusBar barStyle="dark-content" backgroundColor={Colors.light.background} />
 
       {/* HEADER */}
       <View style={styles.header}>
         <TouchableOpacity
           style={styles.backButton}
-          onPress={() => router.back()}
+          onPress={() => router.canGoBack() ? router.back() : router.replace('/screens/(tabs)/Home')}
           activeOpacity={0.7}
         >
-          <Ionicons name="arrow-back" size={22} color="#0A2D55" />
+          <Ionicons name="arrow-back" size={22} color={Colors.light.secondary} />
         </TouchableOpacity>
 
         <Text style={styles.headerTitle}>Notifications</Text>
@@ -69,7 +70,7 @@ export default function NotificationsScreen() {
                 <Ionicons
                   name={item.icon}
                   size={24}
-                  color="#0A2D55"
+                  color={Colors.light.primary}
                 />
               </View>
 
@@ -86,7 +87,7 @@ export default function NotificationsScreen() {
               <Ionicons
                 name="chevron-forward"
                 size={20}
-                color="#999999"
+                color={Colors.light.disabledText}
               />
             </TouchableOpacity>
           ))
@@ -95,7 +96,7 @@ export default function NotificationsScreen() {
             <Ionicons
               name="notifications-off-outline"
               size={48}
-              color="#B7B190"
+                color={Colors.light.textSecondary}
             />
 
             <Text style={styles.emptyTitle}>
@@ -115,12 +116,12 @@ export default function NotificationsScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: Colors.light.background,
   },
 
   header: {
     height: 100,
-    backgroundColor: '#c7ba9d',
+    backgroundColor: Colors.light.background,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
@@ -136,10 +137,10 @@ const styles = StyleSheet.create({
   },
 
   headerTitle: {
-    fontFamily: 'serif',
+    fontFamily: 'Newsreader',
     fontSize: 23,
     fontWeight: '700',
-    color: '#233A59',
+    color: Colors.light.secondary,
   },
 
   content: {
@@ -151,7 +152,7 @@ const styles = StyleSheet.create({
   notificationCard: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#F8F3E7',
+    backgroundColor: Colors.light.surface,
     borderRadius: 16,
     padding: 15,
     marginBottom: 12,
@@ -161,7 +162,7 @@ const styles = StyleSheet.create({
     width: 48,
     height: 48,
     borderRadius: 14,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: Colors.light.surface,
     alignItems: 'center',
     justifyContent: 'center',
     marginRight: 13,
@@ -174,13 +175,13 @@ const styles = StyleSheet.create({
   notificationTitle: {
     fontSize: 15,
     fontWeight: '700',
-    color: '#0A2D55',
+    color: Colors.light.secondary,
     marginBottom: 5,
   },
 
   notificationDescription: {
     fontSize: 12,
-    color: '#777777',
+    color: Colors.light.textSecondary,
     lineHeight: 17,
   },
 
@@ -194,14 +195,14 @@ const styles = StyleSheet.create({
   emptyTitle: {
     fontSize: 17,
     fontWeight: '700',
-    color: '#0A2D55',
+    color: Colors.light.secondary,
     marginTop: 15,
     marginBottom: 7,
   },
 
   emptyDescription: {
     fontSize: 13,
-    color: '#888888',
+    color: Colors.light.textSecondary,
     textAlign: 'center',
     lineHeight: 20,
   },

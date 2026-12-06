@@ -1,3 +1,4 @@
+import { Colors } from '@/constants/theme';
 // // components/CustomHeader.tsx
 // import React from 'react';
 // import { StyleSheet, View, SafeAreaView, Platform, StatusBar, Text } from 'react-native';
@@ -25,7 +26,7 @@
 
 // const styles = StyleSheet.create({
 //   safeArea: {
-//     backgroundColor: '#f5e9dc',
+//     backgroundColor: Colors.light.surface,
 //     paddingTop: Platform.OS === 'android' ? StatusBar.currentHeight : 0,
 //   },
 //   headerContainer: {
@@ -49,7 +50,7 @@
 //     gap: 14,
 //   },
 //   title: {
-//     color: '#082d70',
+//     color: Colors.light.secondary,
 //     fontFamily: Platform.select({ ios: 'Georgia', android: 'serif', default: 'serif' }),
 //     fontSize: 16,
 //     fontStyle: 'italic',
@@ -72,6 +73,9 @@ type HeaderProps = {
   leftOnPress?: (event: GestureResponderEvent) => void;
 
   title?: string;
+  titleColor?: string;
+  iconColor?: string;
+  backgroundColor?: string;
 
   rightIcon?: keyof typeof Ionicons.glyphMap;
   rightOnPress?: (event: GestureResponderEvent) => void;
@@ -81,11 +85,14 @@ export default function Header({
   leftIcon,
   leftOnPress,
   title,
+  titleColor = Colors.light.secondary,
+  iconColor = Colors.light.secondary,
+  backgroundColor = Colors.light.background,
   rightIcon,
   rightOnPress,
 }: HeaderProps) {
   return (
-    <View style={styles.header}>
+    <View style={[styles.header, { backgroundColor }]}>
 
       {/* LEFT SECTION */}
       {leftIcon ? (
@@ -97,7 +104,7 @@ export default function Header({
           <Ionicons
             name={leftIcon}
             size={21}
-            color="#0A2D55"
+            color={iconColor}
           />
         </TouchableOpacity>
       ) : (
@@ -106,7 +113,7 @@ export default function Header({
 
       {/* CENTER SECTION */}
       {title ? (
-        <Text style={styles.logo}>
+        <Text style={[styles.logo, { color: titleColor }]}>
           {title}
         </Text>
       ) : (
@@ -123,7 +130,7 @@ export default function Header({
           <Ionicons
             name={rightIcon}
             size={21}
-            color="#0A2D55"
+            color={iconColor}
           />
         </TouchableOpacity>
       ) : (
@@ -138,7 +145,7 @@ const styles = StyleSheet.create({
    header: {
     height: 100,
     width: '100%',
-    backgroundColor: '#c7ba9d',
+    backgroundColor: Colors.light.background,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
@@ -154,11 +161,11 @@ const styles = StyleSheet.create({
   },
 
   logo: {
-    fontFamily: 'serif',
+    fontFamily: 'Newsreader',
     fontStyle: 'normal',
     fontSize: 25,
     fontWeight: '700',
-    color: '#233A59',
+    color: Colors.light.secondary,
     marginTop: 1,
   },
 });

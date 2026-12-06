@@ -1,3 +1,4 @@
+import { Colors } from '@/constants/theme';
 import React, { useState } from 'react';
 import { 
   View, 
@@ -105,11 +106,11 @@ export default function SearchByTopicScreen() {
       {/* En-tête principal */}
       <View style={styles.appHeader}>
         <TouchableOpacity onPress={() => setDrawerVisible(true)}>
-          <Ionicons name="menu" size={24} color="#0a2d55" />
+          <Ionicons name="menu" size={24} color={Colors.light.secondary} />
         </TouchableOpacity>
         <Text style={styles.appTitle}>Croire & Obéir</Text>
         <TouchableOpacity onPress={() => {}}>
-          <Ionicons name="search" size={22} color="#0a2d55" />
+          <Ionicons name="search" size={22} color={Colors.light.secondary} />
         </TouchableOpacity>
       </View>
 
@@ -123,10 +124,10 @@ export default function SearchByTopicScreen() {
         {/* Barre de recherche */}
         <View style={styles.searchHeader}>
           <View style={styles.inputWrapper}>
-            <Ionicons name="search" size={20} color="#7c8ba1" style={styles.searchIcon} />
+            <Ionicons name="search" size={20} color={Colors.light.textSecondary} style={styles.searchIcon} />
             <TextInput
               placeholder="Rechercher par thème, verset, ou mot-clé..."
-              placeholderTextColor="#8a99ad"
+              placeholderTextColor={Colors.light.textSecondary}
               value={searchQuery}
               onChangeText={handleTextChange}
               style={styles.textInput}
@@ -135,11 +136,11 @@ export default function SearchByTopicScreen() {
             />
             {searchQuery.length > 0 ? (
               <TouchableOpacity onPress={handleClearInput} style={styles.clearButton}>
-                <Ionicons name="close-circle" size={20} color="#94a3b8" />
+                <Ionicons name="close-circle" size={20} color={Colors.light.textSecondary} />
               </TouchableOpacity>
             ) : (
               <TouchableOpacity style={styles.clearButton}>
-                <Ionicons name="options-outline" size={20} color="#35629b" />
+                <Ionicons name="options-outline" size={20} color={Colors.light.secondary} />
               </TouchableOpacity>
             )}
           </View>
@@ -148,7 +149,7 @@ export default function SearchByTopicScreen() {
         {/* CONTENU DYNAMIQUE */}
         {loading ? (
           <View style={styles.centeredState}>
-            <ActivityIndicator size="large" color="#0a2d55" />
+            <ActivityIndicator size="large" color={Colors.light.primary} />
           </View>
         ) : searchPhase === 'suggestions' ? (
           /* PHASES 1 : SUGGESTIONS ET THÈMES SACRÉS */
@@ -163,7 +164,7 @@ export default function SearchByTopicScreen() {
                     <View style={styles.themeOverlay}>
                       <View>
                         <Text style={styles.themeName}>Amour</Text>
-                        <Ionicons name="heart" size={22} color="rgba(255,255,255,0.8)" style={styles.themeIcon} />
+                        <Ionicons name="heart" size={22} color={Colors.light.overlayLight} style={styles.themeIcon} />
                       </View>
                       <Text style={styles.themeCount}>124 VERSETS</Text>
                     </View>
@@ -176,7 +177,7 @@ export default function SearchByTopicScreen() {
                     <View style={styles.themeOverlay}>
                       <View>
                         <Text style={styles.themeName}>Foi</Text>
-                        <Ionicons name="water" size={22} color="rgba(255,255,255,0.8)" style={styles.themeIcon} />
+                        <Ionicons name="water" size={22} color={Colors.light.overlayLight} style={styles.themeIcon} />
                       </View>
                       <Text style={styles.themeCount}>86 VERSETS</Text>
                     </View>
@@ -192,9 +193,9 @@ export default function SearchByTopicScreen() {
                 style={styles.suggestionRow}
                 onPress={() => handleSelectSuggestion(item.word)}
               >
-                <Ionicons name="trending-up-outline" size={18} color="#8a99ad" style={styles.rowIcon} />
+                <Ionicons name="trending-up-outline" size={18} color={Colors.light.textSecondary} style={styles.rowIcon} />
                 <Text style={styles.suggestionText}>{item.word}</Text>
-                <Ionicons name="chevron-forward" size={16} color="#cbd5e1" />
+                <Ionicons name="chevron-forward" size={16} color={Colors.light.textSecondary} />
               </TouchableOpacity>
             ))}
           </View>
@@ -208,7 +209,7 @@ export default function SearchByTopicScreen() {
             {verses.map((verse) => (
               <View key={verse.canonical_id} style={styles.verseCard}>
                 <View style={styles.verseHeader}>
-                  <Ionicons name="book-outline" size={16} color="#D4AF37" />
+                  <Ionicons name="book-outline" size={16} color={Colors.light.primary} />
                   <Text style={styles.verseRef}>
                     {verse.book_name} {verse.chapter}:{verse.verse_num}
                   </Text>
@@ -219,7 +220,7 @@ export default function SearchByTopicScreen() {
 
             {verses.length === 0 && (
               <View style={styles.centeredState}>
-                <Ionicons name="search-outline" size={48} color="#cbd5e1" />
+                <Ionicons name="search-outline" size={48} color={Colors.light.textSecondary} />
                 <Text style={styles.emptyText}>Aucun verset ne correspond à ce mot.</Text>
               </View>
             )}
@@ -231,20 +232,20 @@ export default function SearchByTopicScreen() {
       {/* Navigation inférieure */}
       <View style={styles.bottomNav}>
         <TouchableOpacity style={styles.navItem} onPress={() => router.replace('/screens/(tabs)/Home')}>
-          <Ionicons name="book-outline" size={20} color="#0a2d55" />
+          <Ionicons name="book-outline" size={20} color={Colors.light.primary} />
           <Text style={styles.activeNavText}>HOME</Text>
           <View style={styles.navDot} />
         </TouchableOpacity>
         <TouchableOpacity style={styles.navItem} onPress={() => router.replace('/screens/(tabs)/bible')}>
-          <Ionicons name="book-outline" size={20} color="#8da0ba" />
+          <Ionicons name="book-outline" size={20} color={Colors.light.textSecondary} />
           <Text style={styles.navText}>BIBLE</Text>
         </TouchableOpacity>
         <TouchableOpacity style={styles.navItem} onPress={() => router.replace('/screens/(tabs)/Documents')}>
-          <Ionicons name="library-outline" size={20} color="#8da0ba" />
+          <Ionicons name="library-outline" size={20} color={Colors.light.textSecondary} />
           <Text style={styles.navText}>LIBRARY</Text>
         </TouchableOpacity>
         <TouchableOpacity style={styles.navItem} onPress={() => router.replace('/screens/(tabs)/Profile')}>
-          <Ionicons name="person-outline" size={20} color="#8da0ba" />
+          <Ionicons name="person-outline" size={20} color={Colors.light.textSecondary} />
           <Text style={styles.navText}>PROFILE</Text>
         </TouchableOpacity>
       </View>
@@ -257,22 +258,22 @@ export default function SearchByTopicScreen() {
 const styles = StyleSheet.create({
   container: { 
     flex: 1, 
-    backgroundColor: '#fff' 
+    backgroundColor: Colors.light.background 
   },
   appHeader: { 
     height: 60, 
-    backgroundColor: '#f8f2e7', 
+    backgroundColor: Colors.light.background, 
     paddingHorizontal: 20, 
     flexDirection: 'row', 
     justifyContent: 'space-between', 
     alignItems: 'center' 
   },
   appTitle: { 
-    fontFamily: 'serif', 
+    fontFamily: 'Newsreader', 
     fontStyle: 'normal',
     fontSize: 22, 
     fontWeight: '700',
-    color: '#0a2d55' 
+    color: Colors.light.secondary 
   },
   heroContent: { 
     paddingHorizontal: 6, 
@@ -280,14 +281,14 @@ const styles = StyleSheet.create({
     paddingBottom: 16 
   },
   pageTitle: { 
-    fontFamily: 'serif', 
-    color: '#0d254c', 
+    fontFamily: 'Newsreader', 
+    color: Colors.light.secondary, 
     fontWeight: '700', 
     fontSize: 38,
     marginBottom: 8
   },
   intro: { 
-    color: '#555b68', 
+    color: Colors.light.textSecondary, 
     fontSize: 16, 
     lineHeight: 22,
   },
@@ -297,12 +298,12 @@ const styles = StyleSheet.create({
   inputWrapper: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#f8f8f9',
+    backgroundColor: Colors.light.surface,
     borderRadius: 25,
     paddingHorizontal: 16,
     height: 52,
     borderWidth: 1,
-    borderColor: '#e8ecef',
+    borderColor: Colors.light.outline,
   },
   searchIcon: {
     marginRight: 10,
@@ -310,7 +311,7 @@ const styles = StyleSheet.create({
   textInput: {
     flex: 1,
     fontSize: 15,
-    color: '#0a2d55',
+    color: Colors.light.secondary,
     fontWeight: '400',
   },
   clearButton: {
@@ -323,8 +324,8 @@ const styles = StyleSheet.create({
     paddingBottom: 100 
   },
   themeTitle: { 
-    color: '#0d254c', 
-    fontFamily: 'serif', 
+    color: Colors.light.secondary, 
+    fontFamily: 'Newsreader', 
     fontStyle: 'normal',
     fontWeight: '700', 
     fontSize: 26, 
@@ -346,11 +347,11 @@ const styles = StyleSheet.create({
     flex: 1, 
     padding: 20, 
     justifyContent: 'space-between', 
-    backgroundColor: 'rgba(10, 45, 85, 0.35)' 
+    backgroundColor: Colors.light.overlay 
   },
   themeName: { 
-    color: '#fff', 
-    fontFamily: 'serif', 
+    color: Colors.light.onPrimary, 
+    fontFamily: 'Newsreader', 
     fontSize: 28, 
     fontWeight: '700',
     marginBottom: 10,
@@ -359,7 +360,7 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
   themeCount: { 
-    color: 'rgba(255, 255, 255, 0.7)', 
+    color: Colors.light.overlayLight, 
     fontSize: 11, 
     fontWeight: '700', 
     letterSpacing: 1.2 
@@ -371,12 +372,12 @@ const styles = StyleSheet.create({
     right: 20, 
     bottom: 70, 
     height: 58, 
-    backgroundColor: '#fff', 
+    backgroundColor: Colors.light.surface, 
     borderRadius: 30, 
     flexDirection: 'row', 
     justifyContent: 'space-around', 
     alignItems: 'center', 
-    shadowColor: '#a0a0a0', 
+    shadowColor: Colors.light.textSecondary, 
     shadowOpacity: 0.15, 
     shadowRadius: 12, 
     shadowOffset: { width: 0, height: 4 }, 
@@ -387,13 +388,13 @@ const styles = StyleSheet.create({
     alignItems: 'center' 
   }, 
   navText: { 
-    color: '#8da0ba', 
+    color: Colors.light.textSecondary, 
     fontSize: 9, 
     marginTop: 2,
     fontWeight: '600'
   }, 
   activeNavText: { 
-    color: '#0a2d55', 
+    color: Colors.light.secondary,
     fontSize: 9, 
     marginTop: 2,
     fontWeight: '700'
@@ -402,7 +403,7 @@ const styles = StyleSheet.create({
     width: 4, 
     height: 4, 
     borderRadius: 2, 
-    backgroundColor: '#d4af37', 
+    backgroundColor: Colors.light.primary,
     marginTop: 3 
   },
   bottomSpacer: {
@@ -414,7 +415,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: 16,
     borderBottomWidth: 1,
-    borderBottomColor: '#f1f5f9',
+    borderBottomColor: Colors.light.surfaceVariant,
   },
   rowIcon: {
     marginRight: 14,
@@ -422,25 +423,25 @@ const styles = StyleSheet.create({
   suggestionText: {
     flex: 1,
     fontSize: 16,
-    color: '#334155',
+    color: Colors.light.secondary,
     fontWeight: '500',
   },
 
   resultSummary: {
     fontSize: 14,
-    color: '#64748b',
+    color: Colors.light.textSecondary,
     fontWeight: '600',
     marginBottom: 16,
   },
   verseCard: {
-    backgroundColor: '#fff',
+    backgroundColor: Colors.light.surface,
     borderRadius: 14,
     padding: 18,
     marginBottom: 14,
     borderWidth: 1,
-    borderColor: '#edf2f7',
+    borderColor: Colors.light.surfaceVariant,
     elevation: 1,
-    shadowColor: '#000',
+    shadowColor: Colors.light.shadow,
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.05,
     shadowRadius: 4,
@@ -454,11 +455,11 @@ const styles = StyleSheet.create({
   verseRef: {
     fontSize: 15,
     fontWeight: '700',
-    color: '#0a2d55',
+    color: Colors.light.secondary,
   },
   verseText: {
     fontSize: 15,
-    color: '#334155',
+    color: Colors.light.secondary,
     lineHeight: 24,
   },
 
@@ -470,7 +471,7 @@ const styles = StyleSheet.create({
   emptyText: {
     marginTop: 12,
     fontSize: 15,
-    color: '#94a3b8',
+    color: Colors.light.textSecondary,
     fontWeight: '500',
     textAlign: 'center',
   },

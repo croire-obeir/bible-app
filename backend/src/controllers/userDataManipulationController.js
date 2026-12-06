@@ -1,3 +1,6 @@
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+const designTokens = require('../../../frontend/constants/design-tokens.json');
 import db from '../config/db.js';
 import { z } from 'zod';
 import {Resend} from 'resend'; 
@@ -111,7 +114,7 @@ export const forgotPassword= async(req,res)=>{
             to: [email], // Resend expects an array or a string
             subject: 'Demande de modification du mot de passe',
             html: `
-                <div style="font-family: Arial, sans-serif; color: #333; line-height: 1.6; max-width: 600px;">
+                <div style="font-family: Arial, sans-serif; color: ${designTokens.semantic.light.textPrimary}; line-height: 1.6; max-width: 600px;">
                     <p>Bonjour,</p>
                     
                     <p>Vous avez demandé la réinitialisation de votre mot de passe pour votre compte <strong>Croire et Obéir</strong>.</p>
@@ -120,7 +123,7 @@ export const forgotPassword= async(req,res)=>{
                     
                     <p style="text-align: center; margin: 30px 0;">
                         <a href="${RESET_PASSWORD_URL}?token=${token}" 
-                        style="background-color: #007AFF; color: #ffffff; padding: 12px 25px; text-decoration: none; border-radius: 6px; font-weight: bold; display: inline-block;">
+                        style="background-color: ${designTokens.semantic.light.primary}; color: ${designTokens.semantic.light.onPrimary}; padding: 12px 25px; text-decoration: none; border-radius: 6px; font-weight: bold; display: inline-block;">
                         Réinitialiser mon mot de passe
                         </a>
                     </p>
@@ -130,8 +133,8 @@ export const forgotPassword= async(req,res)=>{
                     <p>Cordialement,<br>
                     L'équipe Croire et Obéir</p>
                     
-                    <hr style="border: 0; border-top: 1px solid #eee; margin-top: 30px;">
-                    <p style="font-size: 11px; color: #999;">
+                    <hr style="border: 0; border-top: 1px solid ${designTokens.semantic.light.divider}; margin-top: 30px;">
+                    <p style="font-size: 11px; color: ${designTokens.semantic.light.textSecondary};">
                         Note : Si le bouton ne s'affiche pas correctement, copiez le lien suivant dans votre navigateur :<br>
                         ${RESET_PASSWORD_URL}?token=${token}
                     </p>

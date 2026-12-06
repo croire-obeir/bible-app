@@ -1,3 +1,4 @@
+import { Colors } from '@/constants/theme';
 import React, { useState, useCallback } from 'react';
 import {
   View,
@@ -217,7 +218,7 @@ export default function ProfileScreen() {
   if (isLoading || !userData.email) {
     return (
       <View style={[styles.container, { justifyContent: 'center' }]}>
-        <ActivityIndicator size="large" color="#D4AF37" />
+        <ActivityIndicator size="large" color={Colors.light.primary} />
       </View>
     );
   }
@@ -230,8 +231,11 @@ export default function ProfileScreen() {
         imageStyle={{ opacity: 0.05 }}
       >
         <SafeAreaView style={styles.header}>
-          <TouchableOpacity onPress={() => router.back()} style={styles.backButton}>
-            <Ionicons name="arrow-back" size={24} color="#0a2d55" />
+          <TouchableOpacity
+            onPress={() => router.canGoBack() ? router.back() : router.replace('/screens/(tabs)/Home')}
+            style={styles.backButton}
+          >
+            <Ionicons name="arrow-back" size={24} color={Colors.light.secondary} />
           </TouchableOpacity>
           <Text style={styles.headerTitle}>Profil Utilisateur</Text>
           <View style={styles.placeholder} />
@@ -239,18 +243,18 @@ export default function ProfileScreen() {
 
         <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent} onScroll={handleTabBarScroll} scrollEventThrottle={16}>
           
-          <LinearGradient colors={['#f4efe4', '#e7dcc6']} style={styles.profileCard}>
+          <LinearGradient colors={[Colors.light.secondary, Colors.light.secondary]} style={styles.profileCard}>
             <View style={styles.avatarContainer}>
               <TouchableOpacity onPress={() => Alert.alert("Fonctionnalité à venir", "La modification de l'avatar sera disponible dans une future mise à jour.")}>
                 <View style={styles.avatar}>
                   {currentAvatar ? (
                     <Image source={{ uri: currentAvatar }} style={styles.avatarImage} />
                   ) : (
-                    <Ionicons name="person" size={60} color="#D4AF37" />
+                    <Ionicons name="person" size={60} color={Colors.light.primary} />
                   )}
                 </View>
                 <View style={styles.editAvatarButton}>
-                  <Ionicons name="camera" size={16} color="#fff" />
+                  <Ionicons name="camera" size={16} color={Colors.light.onPrimary} />
                 </View>
               </TouchableOpacity> 
             </View>
@@ -275,7 +279,7 @@ export default function ProfileScreen() {
 
             <View style={styles.infoItem}>
               <View style={styles.infoContent}>
-                <Ionicons name="person-outline" size={20} color="#D4AF37" />
+                <Ionicons name="person-outline" size={20} color={Colors.light.primary} />
                 <View style={styles.infoText}>
                   <Text style={styles.infoLabel}>Nom complet</Text>
                   {isEditing ? (
@@ -293,7 +297,7 @@ export default function ProfileScreen() {
 
             <View style={styles.infoItem}>
               <View style={styles.infoContent}>
-                <Ionicons name="mail-outline" size={20} color="#D4AF37" />
+                <Ionicons name="mail-outline" size={20} color={Colors.light.primary} />
                 <View style={styles.infoText}>
                   <Text style={styles.infoLabel}>Email</Text>
                    {isEditing ? (
@@ -315,10 +319,10 @@ export default function ProfileScreen() {
             {menuItems.map((item) => (
               <TouchableOpacity key={item.id} style={styles.menuItem} onPress={item.onPress}>
                 <View style={styles.menuContent}>
-                  <Ionicons name={item.icon as any} size={20} color="#D4AF37" />
+                  <Ionicons name={item.icon as any} size={20} color={Colors.light.primary} />
                   <Text style={styles.menuText}>{item.title}</Text>
                 </View>
-                <Ionicons name="chevron-forward" size={20} color="#1565c0" />
+                <Ionicons name="chevron-forward" size={20} color={Colors.light.primary} />
               </TouchableOpacity>
             ))}
           </View>
@@ -330,8 +334,8 @@ export default function ProfileScreen() {
           </View>
 
           <TouchableOpacity style={styles.logoutButton} onPress={handleLogout}>
-            <LinearGradient colors={['#E74C3C', '#C0392B']} style={styles.logoutGradient}>
-              <Ionicons name="log-out-outline" size={20} color="#fff" />
+            <LinearGradient colors={[Colors.light.primary, Colors.light.primary]} style={styles.logoutGradient}>
+              <Ionicons name="log-out-outline" size={20} color={Colors.light.onPrimary} />
               <Text style={styles.logoutText}>Déconnexion</Text>
             </LinearGradient>
           </TouchableOpacity>
@@ -344,41 +348,41 @@ export default function ProfileScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#fff' },
+  container: { flex: 1, backgroundColor: Colors.light.background },
   bg: { flex: 1 },
-  header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 20, paddingVertical: 15, backgroundColor: '#f8f3e7' },
+  header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 20, paddingVertical: 15, backgroundColor: Colors.light.background },
   backButton: { padding: 5 },
-  headerTitle: { color: '#0a2d55', fontFamily: 'serif', fontStyle: 'normal', fontSize: 18, fontWeight: '700' },
+  headerTitle: { color: Colors.light.secondary, fontFamily: 'Newsreader', fontStyle: 'normal', fontSize: 18, fontWeight: '700' },
   placeholder: { width: 34 },
   scrollContent: { paddingHorizontal: 14, paddingTop: 16, paddingBottom: 100 },
   profileCard: { borderRadius: 18, padding: 25, alignItems: 'center', marginBottom: 20 },
   avatarContainer: { position: 'relative', marginBottom: 15 },
-  avatar: { width: 100, height: 100, borderRadius: 50, backgroundColor: '#fff', justifyContent: 'center', alignItems: 'center', borderWidth: 3, borderColor: '#D4AF37', overflow: 'hidden' },
+  avatar: { width: 100, height: 100, borderRadius: 50, backgroundColor: Colors.light.surface, justifyContent: 'center', alignItems: 'center', borderWidth: 3, borderColor: Colors.light.primary, overflow: 'hidden' },
   avatarImage: { width: '100%', height: '100%' },
-  editAvatarButton: { position: 'absolute', bottom: 0, right: 0, width: 30, height: 30, borderRadius: 15, backgroundColor: '#D4AF37', justifyContent: 'center', alignItems: 'center' },
-  userName: { fontSize: 22, fontWeight: '800', color: '#fff', marginBottom: 12 },
-  editProfileButton: { backgroundColor: '#D4AF37', paddingHorizontal: 24, paddingVertical: 10, borderRadius: 8 },
-  editProfileText: { color: '#0a2d55', fontWeight: '600' },
+  editAvatarButton: { position: 'absolute', bottom: 0, right: 0, width: 30, height: 30, borderRadius: 15, backgroundColor: Colors.light.primary, justifyContent: 'center', alignItems: 'center' },
+  userName: { fontSize: 22, fontWeight: '800', color: Colors.light.onPrimary, marginBottom: 12 },
+  editProfileButton: { backgroundColor: Colors.light.primary, paddingHorizontal: 24, paddingVertical: 10, borderRadius: 8 },
+  editProfileText: { color: Colors.light.onPrimary, fontWeight: '600' },
   actionButtonsRow: { flexDirection: 'row', gap: 10 },
   actionButton: { paddingHorizontal: 20, paddingVertical: 8, borderRadius: 8 },
-  saveButton: { backgroundColor: '#27ae60' },
-  cancelButton: { backgroundColor: '#e74c3c' },
-  actionButtonText: { color: '#fff', fontWeight: '600' },
+  saveButton: { backgroundColor: Colors.light.secondary },
+  cancelButton: { backgroundColor: Colors.light.tertiary },
+  actionButtonText: { color: Colors.light.onPrimary, fontWeight: '600' },
   section: { marginBottom: 20 },
-  sectionTitle: { fontSize: 14, fontWeight: '700', color: '#0a2d55', marginBottom: 12 },
-  infoItem: { flexDirection: 'row', backgroundColor: '#fff5df', padding: 16, borderRadius: 12, marginBottom: 10, borderLeftWidth: 0 },
+  sectionTitle: { fontSize: 14, fontWeight: '700', color: Colors.light.secondary, marginBottom: 12 },
+  infoItem: { flexDirection: 'row', backgroundColor: Colors.light.surface, padding: 16, borderRadius: 12, marginBottom: 10, borderLeftWidth: 0 },
   infoContent: { flexDirection: 'row', alignItems: 'center', flex: 1 },
   infoText: { marginLeft: 15, flex: 1 },
-  infoLabel: { fontSize: 12, color: '#999' },
-  infoValue: { fontSize: 14, color: '#0a2d55', fontWeight: '600' },
-  inputField: { fontSize: 14, color: '#0a2d55', borderBottomWidth: 1, borderBottomColor: '#D4AF37' },
-  menuItem: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', backgroundColor: '#f4efe4', padding: 16, borderRadius: 12, marginBottom: 10 },
+  infoLabel: { fontSize: 12, color: Colors.light.disabledText },
+  infoValue: { fontSize: 14, color: Colors.light.secondary, fontWeight: '600' },
+  inputField: { fontSize: 14, color: Colors.light.secondary, borderBottomWidth: 1, borderBottomColor: Colors.light.primary },
+  menuItem: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', backgroundColor: Colors.light.surface, padding: 16, borderRadius: 12, marginBottom: 10 },
   menuContent: { flexDirection: 'row', alignItems: 'center' },
-  menuText: { fontSize: 14, color: '#0a2d55', fontWeight: '600', marginLeft: 15 },
-  aboutItem: { backgroundColor: '#fff', padding: 14, borderRadius: 12, marginBottom: 10 },
-  aboutText: { fontSize: 14, color: '#1565c0' },
+  menuText: { fontSize: 14, color: Colors.light.secondary, fontWeight: '600', marginLeft: 15 },
+  aboutItem: { backgroundColor: Colors.light.surface, padding: 14, borderRadius: 12, marginBottom: 10 },
+  aboutText: { fontSize: 14, color: Colors.light.primary },
   logoutButton: { borderRadius: 12, overflow: 'hidden', marginTop: 10 },
   logoutGradient: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center', paddingVertical: 16, gap: 10 },
-  logoutText: { color: '#fff', fontSize: 16, fontWeight: '700' },
+  logoutText: { color: Colors.light.onPrimary, fontSize: 16, fontWeight: '700' },
   bottomPadding: { height: 20 },
 });

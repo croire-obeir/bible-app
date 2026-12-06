@@ -1,3 +1,4 @@
+import { Colors } from '@/constants/theme';
 import React from 'react';
 import { Tabs, router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
@@ -16,11 +17,11 @@ export default function TabsLayout() {
         screenOptions={{
     headerShown: false,
 
-    tabBarActiveTintColor: '#0a2d55',
-    tabBarInactiveTintColor: '#8da0ba',
+    tabBarActiveTintColor: Colors.light.primary,
+    tabBarInactiveTintColor: Colors.light.textSecondary,
 
     tabBarStyle: {
-      backgroundColor: '#fff',
+      backgroundColor: Colors.light.background,
       borderTopWidth: 0,
       height: 58,
       position: 'absolute',
@@ -31,7 +32,7 @@ export default function TabsLayout() {
       paddingBottom: 8,
       paddingTop: 5,
       elevation: 4,
-      shadowColor: '#a0a0a0',
+      shadowColor: Colors.light.secondary,
       shadowOpacity: 0.15,
       shadowOffset: {
         width: 0,
@@ -150,5 +151,5 @@ function TabIcon({ name, color, size, focused }: { name: ComponentProps<typeof I
 const styles = StyleSheet.create({
   animatedTabBar: { position: 'absolute', left: 0, right: 0, bottom: 0, height: 128 },
   icon: { alignItems: 'center', minHeight: 24 },
-  dot: { width: 3, height: 3, borderRadius: 2, backgroundColor: '#D4AF37', marginTop: 2 },
+  dot: { width: 3, height: 3, borderRadius: 2, backgroundColor: Colors.light.primary, marginTop: 2 },
 });
