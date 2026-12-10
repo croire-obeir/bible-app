@@ -14,7 +14,7 @@ import {
 import { Ionicons } from '@expo/vector-icons';
 import { useTabBarScroll } from '../../../components/tab-bar-visibility';
 import * as WebBrowser from 'expo-web-browser';
-import AppDrawer from '../../../components/AppDrawer';
+import VersionDropdownMenu from '../../../components/VersionDropdownMenu';
 import Header from '../../../components/CustomHeader';
 import {
   buildR2DocumentUrl,
@@ -587,14 +587,14 @@ export default function DocumentsScreen() {
         style={styles.bg}
         imageStyle={{ opacity: 0.05 }}
       >
-        <Header title="Documents" />
+        {/* <Header title="Documents" /> */}
         {renderContent()}
       </ImageBackground>
 
-      <AppDrawer
+      {/* <AppDrawer
         visible={drawerVisible}
         onClose={() => setDrawerVisible(false)}
-      />
+      /> */}
     </View>
   );
 }

@@ -1,40 +1,78 @@
 // components/ScreenHeader.tsx
-import React from 'react';
+import React, { useRef, useState } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import type { ComponentProps } from 'react';
 import { colors, common, spacing, typography } from '@/theme';
+import VersionDropdownMenu,{ type Anchor, type MenuItem }  from './VersionDropdownMenu';
 
 type IconName = ComponentProps<typeof Ionicons>['name'];
 
 export type HeaderAction = {
   icon: IconName;
-  onPress: () => void;
-  label?: string;               // optional text next to the icon
-  accessibilityLabel?: string;  // recommended for icon-only buttons
-  color?: string;               // defaults to colors.navy
+  onPress?: () => void;          // plain button
+  label?: string;                // optional text next to the icon
+  accessibilityLabel?: string;   // recommended for icon-only buttons
+  color?: string;                // defaults to colors.navy
+  menu?: {                       // if set, tapping opens a dropdown instead of calling onPress
+    title?: string;
+    items: MenuItem[];
+    selectedId?: string;
+    onSelect: (id: string) => void;
+  };
 };
 
 type Props = {
-  actions?: HeaderAction[];     // shown on the right, in order
-  left?: HeaderAction;          // optional single button on the left (menu, back...)
+  actions?: HeaderAction[];      // shown on the right, in order
+  left?: HeaderAction;           // optional single button on the left (back, ...)
 };
 
-function HeaderButton({ icon, label, onPress, accessibilityLabel, color }: HeaderAction) {
+function HeaderButton({ icon, label, onPress, accessibilityLabel, color, menu }: HeaderAction) {
   const tint = color ?? colors.navy;
+  const wrapperRef = useRef<View>(null);
+  const [open, setOpen] = useState(false);
+  const [anchor, setAnchor] = useState<Anchor | null>(null);
+
+  const handlePress = () => {
+    if (menu) {
+      wrapperRef.current?.measureInWindow((x, y, width, height) => {
+        setAnchor({ x, y, width, height });
+        setOpen(true);
+      });
+    } else {
+      onPress?.();
+    }
+  };
 
   return (
-    <TouchableOpacity
-      style={[styles.button, label ? styles.buttonWithLabel : null]}
-      onPress={onPress}
-      activeOpacity={0.7}
-      hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
-      accessibilityRole="button"
-      accessibilityLabel={accessibilityLabel ?? label}
-    >
-      <Ionicons name={icon} size={21} color={tint} />
-      {!!label && <Text style={[typography.headerAction, { color: tint }]}>{label}</Text>}
-    </TouchableOpacity>
+    <>
+      <View ref={wrapperRef} collapsable={false}>
+        <TouchableOpacity
+          style={[styles.button, label ? styles.buttonWithLabel : null]}
+          onPress={handlePress}
+          activeOpacity={0.7}
+          hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+          accessibilityRole="button"
+          accessibilityLabel={accessibilityLabel ?? label}
+        >
+          <Ionicons name={icon} size={21} color={tint} />
+          {!!label && <Text style={[typography.headerAction, { color: tint }]}>{label}</Text>}
+          {!!menu && !!label && <Ionicons name="chevron-down" size={12} color={tint} />}
+        </TouchableOpacity>
+      </View>
+
+      {!!menu && (
+        <VersionDropdownMenu
+          visible={open}
+          onClose={() => setOpen(false)}
+          anchor={anchor}
+          title={menu.title}
+          items={menu.items}
+          selectedId={menu.selectedId}
+          onSelect={menu.onSelect}
+        />
+      )}
+    </>
   );
 }
 
@@ -74,6 +112,6 @@ const styles = StyleSheet.create({
   buttonWithLabel: {
     paddingHorizontal: spacing.md,
     borderRadius: 16,
-    backgroundColor: colors.maroneTint,   // subtle pill so icon + text reads as one button
+    backgroundColor: colors.white,
   },
 });

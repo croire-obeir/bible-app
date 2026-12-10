@@ -12,7 +12,7 @@ import {
 import { Ionicons } from '@expo/vector-icons';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useRouter } from 'expo-router';
-import AppDrawer from '../../components/AppDrawer';
+import VersionDropdownMenu from '../../components/VersionDropdownMenu';
 
 interface SuggestionResult {
   word: string;
@@ -249,7 +249,7 @@ export default function SearchByTopicScreen() {
         </TouchableOpacity>
       </View>
 
-      <AppDrawer visible={drawerVisible} onClose={() => setDrawerVisible(false)} />
+      {/* <AppDrawer visible={drawerVisible} onClose={() => setDrawerVisible(false)} /> */}
     </View>
   );
 }

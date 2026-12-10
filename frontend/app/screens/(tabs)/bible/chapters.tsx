@@ -12,10 +12,10 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import AppDrawer from '../../../../components/AppDrawer';
 import { useTabBarScroll, useTabBarVisibilityContext } from '../../../../components/tab-bar-visibility';
 import CustomHeader from '@/components/CustomHeader';
 import { common, colors, typography } from '@/theme';
+import { useBibleVersion } from '@/context/BibleVersionContext';
 
 // Structure for our verse elements
 interface Verse {
@@ -23,10 +23,14 @@ interface Verse {
   text: string;
 }
 
+
+
+
 export default function ChaptersScreen() {
   const router = useRouter();
   const db = useSQLiteContext();
   const insets = useSafeAreaInsets();
+  const { versionAction, selectedVersion, isAvailable } = useBibleVersion();
   
   // 1. Retrieve the metadata forwarded from the books index page
   const { bookId, bookName, chapterCount } = useLocalSearchParams<{
@@ -39,7 +43,7 @@ export default function ChaptersScreen() {
   const [activeChapter, setActiveChapter] = useState<number>(1);
   const [loadingVerses, setLoadingVerses] = useState<boolean>(true);
   const [verses, setVerses] = useState<Verse[]>([]);
-  const [drawerVisible, setDrawerVisible] = useState(false);
+  // const [drawerVisible, setDrawerVisible] = useState(false);
   const [selectedVerseNumbers, setSelectedVerseNumbers] = useState<number[]>([]);
   const [sharePanelVisible, setSharePanelVisible] = useState(false);
   const handleTabBarScroll = useTabBarScroll();
@@ -138,13 +142,16 @@ export default function ChaptersScreen() {
     });
   };
 
+ 
+
   return (
     <View style={common.container}>
       <CustomHeader
         left={{ icon: 'arrow-back', onPress: () => router.push('/screens/(tabs)/bible') }}
         actions={[
-          { icon: 'search-outline', onPress: () => router.push('/screens/SearchByTopic') },
-          { icon: 'share-outline', label: 'Partager', onPress: openSharePanel },
+          { icon: 'search', onPress: () => router.push('/screens/SearchByTopic') },
+          { icon: 'share', onPress: openSharePanel },
+          versionAction
         ]}
       />
       
@@ -261,7 +268,6 @@ export default function ChaptersScreen() {
           </View>
         </View>
       )}
-      <AppDrawer visible={drawerVisible} onClose={() => setDrawerVisible(false)} />
     </View>
   );
 }

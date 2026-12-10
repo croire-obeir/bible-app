@@ -29,7 +29,7 @@ import {
   getYouTubeUrl,
   MediaItem,
 } from '../../../api/services/mediaServices';
-import { useNotifications } from '../../../components/notification-context';
+import { useNotifications } from '@/context/NotificationContext';
 import { common, typography } from '@/theme';
 
 const PAGE_SIZE = 10;
@@ -388,7 +388,7 @@ export default function AudiosScreen() {
                         height={220}
                         videoId={audio.youtube_video_id}
                         play={true}
-                        onChangeState={(state) => {
+                        onChangeState={(state:string) => {
                           if (state === 'ended') {
                             setPlayingAudioId(null);
                           }
@@ -663,7 +663,7 @@ export default function AudiosScreen() {
                       height={220}
                       videoId={audio.youtube_video_id}
                       play={true}
-                      onChangeState={(state) => {
+                      onChangeState={(state:string) => {
                         if (state === 'ended') {
                           setPlayingAudioId(null);
                         }

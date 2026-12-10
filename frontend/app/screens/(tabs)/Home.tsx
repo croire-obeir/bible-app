@@ -12,7 +12,7 @@ import {
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
-import AppDrawer from '../../../components/AppDrawer';
+import VersionDropdownMenu from '../../../components/VersionDropdownMenu';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useTabBarScroll } from '../../../components/tab-bar-visibility';
 
@@ -419,13 +419,13 @@ export default function HomeScreen() {
           <View style={common.bottomSpace} />
         </ScrollView>
   
-        {/* DRAWER — pas de bottom navigation ici, Expo Router gère la tabBar */}
+        {/* DRAWER — pas de bottom navigation ici, Expo Router gère la tabBar
         <AppDrawer
           visible={drawerVisible}
           onClose={() => setDrawerVisible(false)}
           selectedVersion={selectedVersion}
           setSelectedVersion={handleVersionChange}
-        />
+        /> */}
       </View>
     );
   }

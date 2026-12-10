@@ -1,5 +1,6 @@
 import React from 'react';
-import { useNotifications } from '../../components/notification-context';
+// import { useNotifications } from '../../components/notification-context';
+import { useNotifications } from '@/context/NotificationContext';
 import {
   View,
   Text,

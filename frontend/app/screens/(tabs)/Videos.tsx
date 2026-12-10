@@ -25,7 +25,8 @@ import {
   MediaItem,
 } from '../../../api/services/mediaServices';
 
-import { useNotifications } from '../../../components/notification-context';
+// import { useNotifications } from '../../../components/notification-context';
+import { useNotifications } from '@/context/NotificationContext';
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
 

@@ -93,11 +93,25 @@ export const typography = StyleSheet.create({
   },
 
   // Text inside a small pill
-badge: {
+  badge: {
+    fontFamily: fonts.sansSemiBold,
+    fontSize: 11,
+    color: colors.marone,
+  },
+
+  // Option title inside a dropdown menu
+menuItemTitle: {
   fontFamily: fonts.sansSemiBold,
-  fontSize: 11,
-  color: colors.marone,
+  fontSize: 15,
+  color: colors.textPrimary,
 },
 
+// Small description under it
+menuItemDescription: {
+  fontFamily: fonts.sans,
+  fontSize: 12,
+  color: colors.textMuted,
+  marginTop: 2,
+},
 
 });

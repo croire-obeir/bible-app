@@ -4,7 +4,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import CustomHeader from '../../../../components/CustomHeader';
 import { useSQLiteContext } from 'expo-sqlite';
-import AppDrawer from '../../../../components/AppDrawer';
+import VersionDropdownMenu from '../../../../components/VersionDropdownMenu';
 import { useTabBarScroll } from '../../../../components/tab-bar-visibility';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {colors, common, typography, spacing, radius} from '../../../../theme'
@@ -200,12 +200,12 @@ export default function BibleScreen() {
         )}
       
     
-      <AppDrawer 
+      {/* <AppDrawer 
       visible={drawerVisible} 
       onClose={() => setDrawerVisible(false)} 
       selectedVersion={selectedVersion}
       setSelectedVersion={handleVersionChange}
-      />
+      /> */}
     </View>
   );
 }
