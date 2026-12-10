@@ -7,6 +7,7 @@ import type { TouchableOpacityProps } from 'react-native';
 import type { ComponentProps } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { TabBarVisibilityProvider, useTabBarVisibilityContext } from '../../../components/tab-bar-visibility';
+import { colors } from '@/theme';
 
 export default function TabsLayout() {
   return (
@@ -16,8 +17,8 @@ export default function TabsLayout() {
         screenOptions={{
     headerShown: false,
 
-    tabBarActiveTintColor: '#0a2d55',
-    tabBarInactiveTintColor: '#8da0ba',
+    tabBarActiveTintColor: colors.marone,
+    tabBarInactiveTintColor: colors.marone,
 
     tabBarStyle: {
       backgroundColor: '#fff',
@@ -51,14 +52,14 @@ export default function TabsLayout() {
         name="Home"
         options={{
           title: 'HOME',
-          tabBarIcon: ({ color, size, focused }) => <TabIcon name="book-outline" color={color} size={size} focused={focused} />,
+          tabBarIcon: ({ color, size, focused }) => <TabIcon name="home" color={color} size={size} focused={focused} />,
         }}
       />
        <Tabs.Screen
         name="bible" // Points to app/screens/(tabs)/bible.tsx
         options={{
           title: 'BIBLE',
-          tabBarIcon: ({ color, size, focused }) => <TabIcon name="book-outline" color={color} size={size} focused={focused} />,
+          tabBarIcon: ({ color, size, focused }) => <TabIcon name="book" color={color} size={size} focused={focused} />,
         }}
         />
      <Tabs.Screen
@@ -88,14 +89,14 @@ export default function TabsLayout() {
         name="Contact"
         options={{
           title: 'CONTACT',
-          tabBarIcon: ({ color, size, focused }) => <TabIcon name="chatbubble-ellipses-outline" color={color} size={size} focused={focused} />,
+          tabBarIcon: ({ color, size, focused }) => <TabIcon name="chatbubble-ellipses" color={color} size={size} focused={focused} />,
         }}
       />
       <Tabs.Screen
         name="Profile"
         options={{
           title: 'PROFILE',
-          tabBarIcon: ({ color, size, focused }) => <TabIcon name="person-outline" color={color} size={size} focused={focused} />,
+          tabBarIcon: ({ color, size, focused }) => <TabIcon name="person" color={color} size={size} focused={focused} />,
           tabBarButton: (props) => {
             const { onPress, delayLongPress: _delayLongPress, disabled, ...rest } = props;
             return (
@@ -143,12 +144,30 @@ function AnimatedTabBar(props: BottomTabBarProps) {
   );
 }
 
-function TabIcon({ name, color, size, focused }: { name: ComponentProps<typeof Ionicons>['name']; color: string; size: number; focused: boolean }) {
-  return <View style={styles.icon}><Ionicons name={name} size={size} color={color} />{focused && <View style={styles.dot} />}</View>;
+type IconName = ComponentProps<typeof Ionicons>['name'];
+
+function TabIcon({
+  name,
+  color,
+  size,
+  focused,
+}: {
+  name: 'home' | 'book' | 'library' | 'chatbubble-ellipses' | 'person';
+  color: string;
+  size: number;
+  focused: boolean;
+}) {
+  const iconName = (focused ? name : `${name}-outline`) as IconName;
+
+  return (
+    <View style={styles.icon}>
+      <Ionicons name={iconName} size={size} color={color} />
+    </View>
+  );
 }
 
 const styles = StyleSheet.create({
   animatedTabBar: { position: 'absolute', left: 0, right: 0, bottom: 0, height: 128 },
   icon: { alignItems: 'center', minHeight: 24 },
-  dot: { width: 3, height: 3, borderRadius: 2, backgroundColor: '#D4AF37', marginTop: 2 },
+ 
 });

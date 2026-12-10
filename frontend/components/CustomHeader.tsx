@@ -1,164 +1,79 @@
-// // components/CustomHeader.tsx
-// import React from 'react';
-// import { StyleSheet, View, SafeAreaView, Platform, StatusBar, Text } from 'react-native';
-
-// interface CustomHeaderProps {
-//   children?: React.ReactNode;
-//   leftSlot?: React.ReactNode;
-//   centerSlot?: React.ReactNode;
-//   rightSlot?: React.ReactNode;
-// }
-
-// export default function CustomHeader({ children, leftSlot, centerSlot, rightSlot }: CustomHeaderProps) {
-//   return (
-//     <SafeAreaView style={styles.safeArea}>
-//       <View style={styles.headerContainer}>
-//         <View style={styles.sideSlot}>{leftSlot}</View>
-//         <View pointerEvents="none" style={styles.centerSlot}>
-//           {typeof centerSlot === 'string' ? <Text style={styles.title}>{centerSlot}</Text> : centerSlot}
-//         </View>
-//         <View style={styles.rightSlot}>{children ?? rightSlot}</View>
-//       </View>
-//     </SafeAreaView>
-//   );
-// }
-
-// const styles = StyleSheet.create({
-//   safeArea: {
-//     backgroundColor: '#f5e9dc',
-//     paddingTop: Platform.OS === 'android' ? StatusBar.currentHeight : 0,
-//   },
-//   headerContainer: {
-//     height: 52,
-//     justifyContent: 'center',
-//     paddingHorizontal: 14,
-//   },
-//   sideSlot: {
-//     position: 'absolute',
-//     left: 14,
-//     height: 52,
-//     justifyContent: 'center',
-//   },
-//   centerSlot: { alignItems: 'center' },
-//   rightSlot: {
-//     position: 'absolute',
-//     right: 14,
-//     height: 52,
-//     flexDirection: 'row',
-//     alignItems: 'center',
-//     gap: 14,
-//   },
-//   title: {
-//     color: '#082d70',
-//     fontFamily: Platform.select({ ios: 'Georgia', android: 'serif', default: 'serif' }),
-//     fontSize: 16,
-//     fontStyle: 'italic',
-//   },
-// });
-
-
+// components/ScreenHeader.tsx
 import React from 'react';
-import {
-  View,
-  Text,
-  TouchableOpacity,
-  StyleSheet,
-  GestureResponderEvent,
-} from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import type { ComponentProps } from 'react';
+import { colors, common, spacing, typography } from '@/theme';
 
-type HeaderProps = {
-  leftIcon?: keyof typeof Ionicons.glyphMap;
-  leftOnPress?: (event: GestureResponderEvent) => void;
+type IconName = ComponentProps<typeof Ionicons>['name'];
 
-  title?: string;
-
-  rightIcon?: keyof typeof Ionicons.glyphMap;
-  rightOnPress?: (event: GestureResponderEvent) => void;
+export type HeaderAction = {
+  icon: IconName;
+  onPress: () => void;
+  label?: string;               // optional text next to the icon
+  accessibilityLabel?: string;  // recommended for icon-only buttons
+  color?: string;               // defaults to colors.navy
 };
 
-export default function Header({
-  leftIcon,
-  leftOnPress,
-  title,
-  rightIcon,
-  rightOnPress,
-}: HeaderProps) {
+type Props = {
+  actions?: HeaderAction[];     // shown on the right, in order
+  left?: HeaderAction;          // optional single button on the left (menu, back...)
+};
+
+function HeaderButton({ icon, label, onPress, accessibilityLabel, color }: HeaderAction) {
+  const tint = color ?? colors.navy;
+
   return (
-    <View style={styles.header}>
+    <TouchableOpacity
+      style={[styles.button, label ? styles.buttonWithLabel : null]}
+      onPress={onPress}
+      activeOpacity={0.7}
+      hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+      accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel ?? label}
+    >
+      <Ionicons name={icon} size={21} color={tint} />
+      {!!label && <Text style={[typography.headerAction, { color: tint }]}>{label}</Text>}
+    </TouchableOpacity>
+  );
+}
 
-      {/* LEFT SECTION */}
-      {leftIcon ? (
-        <TouchableOpacity
-          style={styles.headerButton}
-          activeOpacity={0.7}
-          onPress={leftOnPress}
-        >
-          <Ionicons
-            name={leftIcon}
-            size={21}
-            color="#0A2D55"
-          />
-        </TouchableOpacity>
-      ) : (
-        <View style={styles.headerButton} />
-      )}
+export default function CustomHeader({ actions = [], left }: Props) {
+  return (
+    <View style={common.header}>
+      {/* Left slot: empty View keeps the actions pinned to the right */}
+      <View style={styles.side}>{left && <HeaderButton {...left} />}</View>
 
-      {/* CENTER SECTION */}
-      {title ? (
-        <Text style={styles.logo}>
-          {title}
-        </Text>
-      ) : (
-        <View style={styles.logo} />
-      )}
-
-      {/* RIGHT SECTION */}
-      {rightIcon ? (
-        <TouchableOpacity
-          style={styles.headerButton}
-          activeOpacity={0.7}
-          onPress={rightOnPress}
-        >
-          <Ionicons
-            name={rightIcon}
-            size={21}
-            color="#0A2D55"
-          />
-        </TouchableOpacity>
-      ) : (
-        <View style={styles.headerButton} />
-      )}
-
+      <View style={styles.actions}>
+        {actions.map((action, index) => (
+          <HeaderButton key={`${action.icon}-${index}`} {...action} />
+        ))}
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-   header: {
-    height: 100,
-    width: '100%',
-    backgroundColor: '#c7ba9d',
+  side: {
+    minWidth: 32,
+    alignItems: 'flex-start',
+  },
+  actions: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: 14,
-    paddingTop: 20,
+    gap: spacing.lg,
   },
-
-  headerButton: {
-    width: 32,
+  button: {
+    minWidth: 32,
     height: 32,
+    flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
+    gap: spacing.xs,
   },
-
-  logo: {
-    fontFamily: 'serif',
-    fontStyle: 'normal',
-    fontSize: 25,
-    fontWeight: '700',
-    color: '#233A59',
-    marginTop: 1,
+  buttonWithLabel: {
+    paddingHorizontal: spacing.md,
+    borderRadius: 16,
+    backgroundColor: colors.maroneTint,   // subtle pill so icon + text reads as one button
   },
 });

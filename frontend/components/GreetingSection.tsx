@@ -1,11 +1,8 @@
-
+// components/GreetingSection.tsx
 import React, { useEffect, useState } from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-} from 'react-native';
+import { View, Text } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { common, typography } from '@/theme';
 
 const GreetingSection = () => {
   const [username, setUsername] = useState('');
@@ -22,11 +19,7 @@ const GreetingSection = () => {
         }
 
         const hour = new Date().getHours();
-
-        setGreeting(
-          hour >= 18 || hour < 5 ? 'Bonsoir' : 'Bonjour'
-        );
-
+        setGreeting(hour >= 18 || hour < 5 ? 'Bonsoir' : 'Bonjour');
       } catch (error) {
         console.error('Error loading greeting:', error);
       }
@@ -36,40 +29,14 @@ const GreetingSection = () => {
   }, []);
 
   return (
-    <View style={styles.container}>
-      <Text style={styles.greetingTitle}>
-        {username
-          ? `${greeting} ${username}`
-          : `${greeting} 👋`}
+    <View style={common.pageHeader}>
+      <Text style={typography.heading}>
+        {username ? `${greeting} ${username}` : `${greeting} 👋`}
       </Text>
 
-      <Text style={styles.greetingSubtitle}>
-        Heureux de vous retrouver
-      </Text>
+      <Text style={typography.textMedium}>Heureux de vous retrouver</Text>
     </View>
   );
 };
 
 export default GreetingSection;
-
-const styles = StyleSheet.create({
-  container: {
-    paddingHorizontal: 22,
-    paddingTop: 12,
-    paddingBottom: 20,
-  },
-
-  greetingTitle: {
-    fontSize: 25,
-    fontWeight: '700',
-    color: '#1F2937',
-    letterSpacing: -0.6,
-  },
-
-  greetingSubtitle: {
-    fontSize: 13,
-    color: '#8A8F98',
-    marginTop: 5,
-    fontWeight: '400',
-  },
-});

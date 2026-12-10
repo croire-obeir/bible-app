@@ -14,13 +14,13 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import { useFocusEffect } from 'expo-router';
+import { useFocusEffect, useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import * as WebBrowser from 'expo-web-browser';
 import YoutubePlayer from 'react-native-youtube-iframe';
 import { useTabBarScroll } from '../../../components/tab-bar-visibility';
-import Header from '../../../components/CustomHeader';
+import CustomHeader from '../../../components/CustomHeader';
 import {
  fetchMediaClasses,
   fetchMediaPage,
@@ -30,6 +30,7 @@ import {
   MediaItem,
 } from '../../../api/services/mediaServices';
 import { useNotifications } from '../../../components/notification-context';
+import { common, typography } from '@/theme';
 
 const PAGE_SIZE = 10;
 
@@ -70,6 +71,8 @@ export default function AudiosScreen() {
   const [newAudios, setNewAudios] = useState<MediaItem[]>([]);
   const [newAudiosLoading, setNewAudiosLoading] = useState(false);
   const [newAudiosError, setNewAudiosError] = useState('');
+
+  const router = useRouter();
 
   // Only the selected video's card displays the active player.
   const [playingAudioId, setPlayingAudioId] = useState<string | null>(
@@ -300,8 +303,10 @@ export default function AudiosScreen() {
   );
 
   return (
-    <View style={styles.container}>
-      <Header title="Enseignements Audio" />
+    <View style={common.container}>
+     <CustomHeader
+      left={{ icon: 'arrow-back', onPress: () => router.back() }} 
+     />
 
       <ScrollView
         ref={scrollViewRef}
@@ -316,11 +321,11 @@ export default function AudiosScreen() {
           <Text style={styles.eyebrow}>ÉCOUTER & MÉDITER</Text>
         </View>
 
-        <Text style={styles.pageTitle}>
+        <Text style={typography.heading}>
           Enseignements Audio
         </Text>
 
-        <Text style={styles.intro}>
+        <Text style={typography.textMedium}>
           Des paroles inspirantes et des enseignements bibliques à
           écouter où que vous soyez.
         </Text>
@@ -485,7 +490,7 @@ export default function AudiosScreen() {
         {/* Category heading */}
         <View style={styles.sectionHeading}>
           <View>
-            <Text style={styles.sectionTitle}>
+            <Text style={typography.subheading}>
               Explorer par thème
             </Text>
             <Text style={styles.sectionCaption}>

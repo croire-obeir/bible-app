@@ -17,12 +17,14 @@ import { useSQLiteContext } from 'expo-sqlite';
 import { useTabBarScroll } from '../../../components/tab-bar-visibility';
 
 import GreetingSection from '../../../components/GreetingSection';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
   getDailyVerseReference,
   getDailyVerseErrorMessage,
   type DailyVerseReference,
-} from '../../../api/services/dailyVerseServices'; // adjust to your real path
+} from '../../../api/services/dailyVerseServices'; 
+
+import {colors, common, typography, spacing, radius} from '../../../theme'
+import CustomHeader from '@/components/CustomHeader';
 
 type DailyVerse = {
   book_name: string;
@@ -38,12 +40,7 @@ const VERSION_IDS: Record<string, number> = {
   Semeur: 2, // <-- check the real key and version_id
 };
 
-// interface DailyVerse {
-//   verse_text: string;
-//   book_name: string;
-//   chapter: number;
-//   verse_num: number;
-// }
+
 
 const dailyVerseImages = [
   require('../../../assets/bible.jpg'),
@@ -223,53 +220,13 @@ export default function HomeScreen() {
   const isMultiVerse = (dailyVerse?.verses.length ?? 0) > 1;
 
 
-  // useEffect(() => {
-  //   let isActive = true;
-
-  //   const loadDailyVerse = async () => {
-  //     try {
-  //       setVerseLoading(true);
-  //       const countRow = await db.getFirstAsync<{ total: number }>(
-  //         'SELECT COUNT(*) AS total FROM verses WHERE version_id = ?',
-  //         [1]
-  //       );
-  //       const total = countRow?.total ?? 0;
-
-  //       if (total === 0) {
-  //         if (isActive) setDailyVerse(null);
-  //         return;
-  //       }
-
-  //       const verseIndex = dayNumber % total;
-  //       console.log(`Loading daily verse for day number ${dayNumber}, verse index ${verseIndex} (total verses: ${total})`);
-  //       const verse = await db.getFirstAsync<DailyVerse>(
-  //         `SELECT v.verse_text, b.name AS book_name, v.chapter, v.verse_num
-  //          FROM verses v
-  //          JOIN books b ON b.id = v.book_id
-  //          WHERE v.version_id = ?
-  //          ORDER BY v.canonical_id ASC
-  //          LIMIT 1 OFFSET ?`,
-  //         [1, verseIndex]
-  //       );
-
-  //       if (isActive) {
-  //         setDailyVerse(verse
-  //           ? { ...verse, verse_text: verse.verse_text.replace(/¶/g, '') }
-  //           : null);
-  //       }
-  //     } catch (error) {
-  //       console.error('Error loading daily verse from SQLite:', error);
-  //       if (isActive) setDailyVerse(null);
-  //     } finally {
-  //       if (isActive) setVerseLoading(false);
-  //     }
-  //   };
-
-  //   loadDailyVerse();
-  //   return () => {
-  //     isActive = false;
-  //   };
-  // }, [db, todayKey, dayNumber]);
+  const cardTokens={
+    backgroundColor: '#fff',
+      iconBackground: '#a254551a',
+      iconBorder: '#7E0C0E33',
+      iconColor: colors.marone,
+      titleColor: colors.textPrimary,
+  };
 
   const features: Array<{
     id: string;
@@ -280,177 +237,153 @@ export default function HomeScreen() {
     backgroundColor: string;
     iconBackground: string;
     iconColor: string;
+    iconBorder: string;
     titleColor: string;
   }> = [
     {
       id: '1',
       title: 'La Bible',
-      subtitle: '',
+      subtitle: 'Plongez dans les écritures saintes.',
       icon: 'book',
       route: '/screens/(tabs)/bible',
-      backgroundColor: '#EDE8D3',
-      iconBackground: '#FFFFFF',
-      iconColor: '#0A2D55',
-      titleColor: '#0A2D55',
+      backgroundColor: cardTokens.backgroundColor,
+      iconBackground: cardTokens.iconBackground,
+      iconBorder: cardTokens.iconBorder,
+      iconColor: cardTokens.iconColor,
+      titleColor: cardTokens.titleColor,
     },
     {
       id: '2',
       title: 'Enseignements\nAudio',
-      subtitle: '',
+      subtitle: 'Écoutez la parole en déplacement.',
       icon: 'headset',
       route: '/screens/(tabs)/Audios',
-      backgroundColor: '#B7B190',
-      iconBackground: '#FFFFFF',
-      iconColor: '#0A2D55',
-      titleColor: '#0A2D55',
+      backgroundColor: cardTokens.backgroundColor,
+      iconBackground: cardTokens.iconBackground,
+      iconBorder: cardTokens.iconBorder,
+      iconColor: cardTokens.iconColor,
+      titleColor: cardTokens.titleColor,
     },
     {
       id: '3',
       title: 'Vidéos\nSacrées',
-      subtitle: '',
+      subtitle: 'Sermons et réflexions visuelles.',
       icon: 'play-circle',
       route: '/screens/(tabs)/Videos',
-      backgroundColor: '#B7B190',
-      iconBackground: '#FFFFFF',
-      iconColor: '#0A2D55',
-      titleColor: '#0A2D55',
+      backgroundColor: cardTokens.backgroundColor,
+      iconBackground: cardTokens.iconBackground,
+      iconBorder: cardTokens.iconBorder,
+      iconColor: cardTokens.iconColor,
+      titleColor: cardTokens.titleColor,
     },
     {
       id: '4',
       title: 'Documents',
-      subtitle: '',
-      icon: 'folder-open-outline',
+      subtitle: 'Ressources textuelles et études approfondies.',
+      icon: 'folder-open',
       route: '/screens/(tabs)/Documents',
-      backgroundColor: '#EDE8D3',
-      iconBackground: '#FFFFFF',
-      iconColor: '#0A2D55',
-      titleColor: '#0A2D55',
+      backgroundColor: cardTokens.backgroundColor,
+      iconBackground: cardTokens.iconBackground,
+      iconBorder: cardTokens.iconBorder,
+      iconColor: cardTokens.iconColor,
+      titleColor: cardTokens.titleColor,
     },
   ];
 
   
 
   return (
-    <View style={styles.container}>
-      <StatusBar
-        barStyle="dark-content"
-        backgroundColor="#F8F3E7"
-        translucent={false}
+      <View style={common.container}>
+        <StatusBar
+          barStyle="dark-content"
+          backgroundColor={colors.cream}
+          translucent={false}
+        />
+  
+        {/* ================= HEADER ================= */}
+       <CustomHeader
+        actions={[
+          { icon: 'notifications', onPress: () => router.push('/screens/Notifications'), accessibilityLabel: 'notifications' },
+        ]}
       />
-
-      {/* ==================================================
-          HEADER
-      ================================================== */}
-
-      <View style={styles.header}>
-        <TouchableOpacity
-          style={styles.headerButton}
-          activeOpacity={0.7}
-          onPress={() => setDrawerVisible(true)}
+  
+        {/* ================= CONTENU ================= */}
+        <ScrollView
+          style={common.scrollView}
+          contentContainerStyle={common.scrollContent}
+          showsVerticalScrollIndicator={false}
+          bounces={false}
+          onScroll={handleTabBarScroll}
+          scrollEventThrottle={16}
         >
-          <Ionicons
-            name="menu"
-            size={21}
-            color="#0A2D55"
-          />
-        </TouchableOpacity>
-
-        <Text style={styles.logo}>
-          Croire & Obéir
-        </Text>
-
-        <View style={styles.headerButton} />
-      </View>
-
-        {/* ==================================================
-          CONTENU
-      ================================================== */}
-
-      <ScrollView
-        style={styles.scrollView}
-        contentContainerStyle={styles.scrollContent}
-        showsVerticalScrollIndicator={false}
-        bounces={false}
-        onScroll={handleTabBarScroll}
-        scrollEventThrottle={16}
-      >
-
-        <GreetingSection />
-
-        {/* ==================================================
-            VERSET DU JOUR
-        ================================================== */}
-
-       
-        <TouchableOpacity
-          activeOpacity={0.95}
-          style={styles.verseCard}
-        >
-          <ImageBackground
-            source={dailyVerseImage}
-            resizeMode="cover"
-            style={styles.verseBackground}
-            imageStyle={styles.verseImage}
+          <GreetingSection />
+  
+          {/* ----- VERSET DU JOUR ----- */}
+          <TouchableOpacity
+            activeOpacity={0.95}
+            style={[common.card, styles.verseCard]}
           >
-            <LinearGradient
-              colors={[
-                'rgba(10, 45, 85, 0.30)',
-                'rgba(10, 45, 85, 0.60)',
-                'rgba(10, 45, 85, 0.95)',
-              ]}
-              locations={[0, 0.48, 1]}
-              style={styles.verseGradient}
+            <ImageBackground
+              source={dailyVerseImage}
+              resizeMode="cover"
+              style={styles.verseBackground}
+              imageStyle={styles.verseImage}
             >
-              <View style={styles.verseContent}>
-
-                <View style={styles.verseLabelRow}>
-                  <Ionicons name="star" size={8} color="#D4AF37" />
-                  <Text style={styles.verseLabel}>VERSET DU JOUR</Text>
-                </View>
-
-                <Text style={styles.verseText}>
-                  {dailyVerse
-                    ? `“${dailyVerse.verses
-                      .map((v) =>
-                        isMultiVerse ? `${v.verse_num} ${v.verse_text}` : v.verse_text
-                      )
-                      .join(' ')}”`
-                    : verseLoading
+              <LinearGradient
+                colors={[
+                  colors.overlay.light,
+                  colors.overlay.medium,
+                  colors.overlay.strong,
+                ]}
+                locations={[0, 0.48, 1]}
+                style={styles.verseGradient}
+              >
+                <View style={styles.verseContent}>
+                  <View style={[common.row, styles.verseLabelRow]}>
+                    <Ionicons name="star" size={8} color={colors.gold} />
+                    <Text style={typography.label}>VERSET DU JOUR</Text>
+                  </View>
+  
+                  <Text style={[typography.quote, styles.verseText]}>
+                    {dailyVerse
+                      ? `“${dailyVerse.verses
+                          .map((v) =>
+                            isMultiVerse ? `${v.verse_num} ${v.verse_text}` : v.verse_text
+                          )
+                          .join(' ')}”`
+                      : verseLoading
                       ? 'Chargement du verset...'
                       : verseError ?? 'Verset indisponible'}
-                </Text>
-
-                <Text style={styles.verseReference}>
-                  {dailyVerse ? `${referenceLabel} →` : '→'}
-                </Text>
-
-              </View>
-            </LinearGradient>
-          </ImageBackground>
-        </TouchableOpacity>
-
-        {/* ==================================================
-            GRILLE DES 4 CARTES
-        ================================================== */}
-
-        <View style={styles.featuresGrid}>
+                  </Text>
+  
+                  <Text style={typography.reference}>
+                    {dailyVerse ? `${referenceLabel} →` : '→'}
+                  </Text>
+                </View>
+              </LinearGradient>
+            </ImageBackground>
+          </TouchableOpacity>
+  
+          {/* ----- GRILLE DES 4 CARTES ----- */}
+          <View style={common.grid}>
           {features.map((feature) => (
             <TouchableOpacity
               key={feature.id}
               activeOpacity={0.82}
               style={[
+                common.gridItem,
                 styles.featureCard,
-                {
-                  backgroundColor: feature.backgroundColor,
-                },
+                { backgroundColor: feature.backgroundColor },
               ]}
               onPress={() => router.push(feature.route)}
             >
               <View
                 style={[
+                  common.iconCircle,
                   styles.featureIcon,
                   {
                     backgroundColor: feature.iconBackground,
+                    borderColor: feature.iconBorder,
                   },
                 ]}
               >
@@ -461,217 +394,86 @@ export default function HomeScreen() {
                 />
               </View>
 
-              <Text style={[styles.featureTitle, { color: feature.titleColor }]}>
+              <Text style={[typography.subheading, { color: feature.titleColor }]}>
                 {feature.title}
               </Text>
 
+              {!!feature.subtitle && (
+                <Text
+                  style={[
+                    typography.textSmall,
+                    
+                    { color: feature.titleColor },
+                  ]}
+                  numberOfLines={4}
+                  ellipsizeMode="tail"
+                >
+                  {feature.subtitle}
+                </Text>
+              )}
             </TouchableOpacity>
           ))}
         </View>
-
-        {/* Petit espace avant la tabBar native */}
-        <View style={styles.bottomSpace} />
-
-      </ScrollView>
-
-      {/* ==================================================
-          DRAWER
-          IMPORTANT :
-          aucune bottom navigation ici.
-          Expo Router gère la tabBar.
-      ================================================== */}
-
-      <AppDrawer
-        visible={drawerVisible}
-        onClose={() => setDrawerVisible(false)}
-        selectedVersion={selectedVersion}
-        setSelectedVersion={handleVersionChange}
-      />
-    </View>
-  );
-}
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#FFFFFF',
-  },
-
-  header: {
-    height: 100,
-    width: '100%',
-    backgroundColor: '#c7ba9d',
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: 14,
-    paddingTop: 20,
-  },
-
-  headerButton: {
-    width: 32,
-    height: 32,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-
-  logo: {
-    fontFamily: 'serif',
-    fontSize: 25,
-    fontWeight: '700',
-    color: '#233A59',
-  },
-
-  // ======================================================
-  // HEADER
-  // ======================================================
-
- 
- 
-
-  headerGreeting: {
-    flex: 1,
-    justifyContent: 'center',
-  },
-
-  greetingTitle: {
-    fontSize: 25,
-    fontWeight: '700',
-    color: '#1F2937',
-    letterSpacing: -0.6,
-  },
-
-  greetingSubtitle: {
-    fontSize: 13,
-    color: '#8A8F98',
-    marginTop: 4,
-    fontWeight: '400',
-  },
-
- 
-
-
-
-  // ======================================================
-  // SCROLL
-  // ======================================================
-
-  scrollView: {
-    flex: 1,
-    backgroundColor: '#FFFFFF',
-  },
-
-  scrollContent: {
-    paddingHorizontal: 12,
-    paddingTop: 13,
-    paddingBottom: 0,
-  },
-
-  // ======================================================
-  // VERSET
-  // ======================================================
-
-  verseCard: {
-     width: '100%',
-    minHeight: 300,
-    borderRadius: 24,
-    overflow: 'hidden',
-    marginBottom: 13,
-    marginTop: 9,
-  },
-
-  verseBackground: {
-    flex: 1,
-  },
-
-  verseImage: {
-    borderRadius: 24,
-  },
-
-  verseGradient: {
-    flex: 1,
-    justifyContent: 'flex-end',
-  },
-
-  verseContent: {
-    flex: 1,
-  justifyContent: 'flex-end',
-  padding: 22,
-  paddingTop: 40,
-  paddingBottom: 24,
-  },
-
-  verseLabel: {
-    color: '#D4AF37',
-    fontSize: 8,
-    lineHeight: 10,
-    fontWeight: '700',
-    letterSpacing: 0.9,
-  },
-  verseLabelRow: { flexDirection: 'row', alignItems: 'center', gap: 5, marginBottom: 10 },
-
-  verseText: {
-    color: '#FFFFFF',
-    fontFamily: 'serif',
-    fontSize: 22,
-    lineHeight: 27,
-    fontWeight: '700',
-    marginBottom: 12,
-  },
-
-  verseReference: {
-    color: '#D4AF37',
-    fontSize: 9,
-    lineHeight: 11,
-    fontWeight: '600',
-  },
-
-  // ======================================================
-  // CARTES
-  // ======================================================
-
-  featuresGrid: {
-    width: '100%',
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    justifyContent: 'space-between',
-  },
-
-  featureCard: {
-    width: '48.4%',
-    height: 160,
-    borderRadius: 18,
-    paddingHorizontal: 13,
-    paddingTop: 11,
-    marginBottom: 8,
-  },
-
-  featureIcon: {
-    width: 32,
-    height: 32,
-    borderRadius: 16,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: 6,
-  },
-
-  featureTitle: {
-    color: '#173456',
-    fontFamily: 'serif',
-    fontSize: 14,
-    lineHeight: 20,
-    fontWeight: '700',
-  },
-
-  featureSubtitle: {
-    color: '#173456',
-    fontFamily: 'serif',
-    fontSize: 14,
-    lineHeight: 20,
-    fontWeight: '400',
-  },
-
-  bottomSpace: {
-    height: 10,
-  },
-});
+  
+          {/* Petit espace avant la tabBar native */}
+          <View style={common.bottomSpace} />
+        </ScrollView>
+  
+        {/* DRAWER — pas de bottom navigation ici, Expo Router gère la tabBar */}
+        <AppDrawer
+          visible={drawerVisible}
+          onClose={() => setDrawerVisible(false)}
+          selectedVersion={selectedVersion}
+          setSelectedVersion={handleVersionChange}
+        />
+      </View>
+    );
+  }
+  
+  // Only what is specific to THIS screen
+  const styles = StyleSheet.create({
+    // Verse card
+    verseCard: {
+      minHeight: 300,
+      marginTop: 9,
+      marginBottom: 13,
+    },
+    verseBackground: { flex: 1 },
+    verseImage: { borderRadius: radius.xl },
+    verseGradient: {
+      flex: 1,
+      justifyContent: 'flex-end',
+    },
+    verseContent: {
+      flex: 1,
+      justifyContent: 'flex-end',
+      padding: spacing.xxl,
+      paddingTop: 40,
+      paddingBottom: spacing.xxxl,
+    },
+    verseLabelRow: {
+      gap: 5,
+      marginBottom: 10,
+    },
+    verseText: {
+      marginBottom: spacing.lg,
+    },
+  
+    // Feature cards
+   featureCard: {
+      minHeight: 160,       // was: height: 160
+      paddingHorizontal: 13,
+      paddingTop: 11,
+      paddingBottom: 14,    // room at the bottom when the text is long
+    },
+    featureIcon: {
+      marginBottom: spacing.sm,
+      borderWidth: 1,
+    },
+    featureSubtitle: {
+      fontSize: 14,
+      lineHeight: 16,
+      marginTop: 4,
+      opacity: 0.75,
+    },
+  });
