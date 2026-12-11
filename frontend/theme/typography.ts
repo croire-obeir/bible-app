@@ -39,7 +39,7 @@ export const typography = StyleSheet.create({
   },
 
   textMediumNavy:{
-    fontFamily: fonts.sans,
+    fontFamily: fonts.serifBold,
     fontSize: 14,
     color: colors.navy,
     lineHeight:18,

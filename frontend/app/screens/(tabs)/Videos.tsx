@@ -9,7 +9,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import { useFocusEffect } from 'expo-router';
+import { useFocusEffect, useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import * as WebBrowser from 'expo-web-browser';
@@ -29,6 +29,8 @@ import {
 import { useNotifications } from '@/context/NotificationContext';
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { colors, common, fonts, typography } from '@/theme';
+import CustomHeader from '../../../components/CustomHeader';
 
 const PAGE_SIZE = 10;
 
@@ -78,6 +80,7 @@ const inspectAsyncStorage = async () => {
   const [newVideos, setNewVideos] = useState<MediaItem[]>([]);
   const [newVideosLoading, setNewVideosLoading] = useState(false);
   const [newVideosError, setNewVideosError] = useState('');
+  const router = useRouter();
 
   // ID of the video currently playing inline.
   const [playingVideoId, setPlayingVideoId] = useState<string | null>(null);
@@ -300,8 +303,13 @@ useEffect(() => {
 }, []);
 
   return (
-    <View style={styles.container}>
-      <Header title="Vidéos Sacrées" />
+    <View style={common.container}>
+      <CustomHeader
+      left={{ icon: 'arrow-back', onPress: () => router.back() }} 
+      actions={[
+        { icon: 'play-circle', label: 'Vidéos', },
+      ]}
+      />
 
       <ScrollView
         ref={scrollViewRef}
@@ -310,141 +318,141 @@ useEffect(() => {
         onScroll={handleTabBarScroll}
         scrollEventThrottle={16}
       >
-        <View style={styles.eyebrowRow}>
-          <View style={styles.eyebrowLine} />
-          <Text style={styles.eyebrow}>LA MÉDIATHÈQUE</Text>
+        <View style={common.eyebrowRow}>
+          <View style={common.eyebrowLine} />
+          <Text style={common.eyebrow}>LA MÉDIATHÈQUE</Text>
         </View>
 
-        <Text style={styles.pageTitle}>Vidéos Sacrées</Text>
+        <Text style={typography.heading}>Vidéos Sacrées.</Text>
 
-        <Text style={styles.intro}>
+        <Text style={typography.textMedium}>
           Enseignements, témoignages et découvertes bibliques pour nourrir
           votre foi, à votre rythme.
         </Text>
+         
+        {/* New vidéos section */}
+        {(newVideosLoading || newVideosError || newVideos.length > 0) && (
+          <View style={{ marginTop: 20 }}>
 
-        {/* Nouveautés */}
-        
-        {/* Nouveautés */}
-        {(newVideosLoading || newVideos.length > 0 || newVideosError !== '') && (
-          <View style={styles.newVideosSection}>
-            <View style={styles.newVideosHeader}>
-              <Text style={styles.newVideosTitle}>Nouveautés</Text>
-
-              {newVideos.length > 0 && (
-                <Text style={styles.newVideosCount}>
-                  {newVideos.length}
+            <View style={[typography.subheading, common.sectionHeading]}>
+              <View>
+                <Text style={typography.subheading}>
+                  Nouveautés
                 </Text>
-              )}
+
+                <Text style={typography.textSmall}>
+                  {newVideosLoading
+                    ? 'Chargement des nouveaux vidéos…'
+                    : `${newVideos.length} nouveaux ${newVideos.length > 1 ? 'enseignements' : 'enseignement'
+                    }`}
+                </Text>
+              </View>
+
+              <View style={styles.headingIcon}>
+                <Ionicons
+                  name="sparkles-outline"
+                  size={19}
+                  color="#A88632"
+                />
+              </View>
             </View>
 
             {newVideosLoading && (
-              <ActivityIndicator size="small" color="#A88632" />
+              <View style={styles.inlineLoading}>
+                <ActivityIndicator color="#A88632" />
+                <Text style={typography.textSmall}>
+                  Chargement des nouveautés…
+                </Text>
+              </View>
             )}
 
-            {newVideosError !== '' && (
+            {!!newVideosError && (
               <View style={styles.notice}>
                 <Text style={styles.noticeText}>{newVideosError}</Text>
               </View>
             )}
 
-            {!newVideosLoading && newVideos.map((video) => {
+            {newVideos.map((video) => {
               const isActive =
                 playingVideoId === video.youtube_video_id;
 
               return (
                 <View
                   key={video.youtube_video_id}
-                  style={styles.inlineMediaCard}
+                  style={common.inlineMediaCard}
                 >
-                  {isActive ? (
-                    <View style={styles.inlinePlayerWrap}>
+                  <View style={styles.inlinePlayerWrap}>
+                    {isActive ? (
                       <YoutubePlayer
                         height={220}
                         videoId={video.youtube_video_id}
                         play={true}
-                        onChangeState={(state) => {
+                        onChangeState={(state:string) => {
                           if (state === 'ended') {
                             setPlayingVideoId(null);
                           }
                         }}
                       />
-                    </View>
-                  ) : (
-                    <TouchableOpacity
-                      activeOpacity={0.9}
-                      onPress={() => openVideo(video)}
-                    >
-                      <ImageBackground
-                        source={
-                          video.thumbnail
-                            ? { uri: video.thumbnail }
-                            : require('../../../assets/pimage.jpg')
-                        }
-                        style={styles.inlinePlayerImage}
-                        imageStyle={styles.inlinePlayerImageRadius}
+                    ) : (
+                      <TouchableOpacity
+                        activeOpacity={0.9}
+                        onPress={() => openVideo(video)}
                       >
-                        <LinearGradient
-                          colors={[
-                            'rgba(8,24,48,0.04)',
-                            'rgba(8,24,48,0.88)',
-                          ]}
-                          style={styles.inlinePlayerGradient}
+                        <ImageBackground
+                          source={
+                            video.thumbnail
+                              ? { uri: video.thumbnail }
+                              : require('../../../assets/pimage.jpg')
+                          }
+                          style={styles.inlinePlayerImage}
+                          imageStyle={styles.inlinePlayerImageRadius}
                         >
-                          <View style={styles.inlinePlayButton}>
-                            <Ionicons
-                              name="play"
-                              size={22}
-                              color="#12294B"
-                            />
-                          </View>
-
-                          <View style={styles.inlinePlayerBottom}>
-                            <Text
-                              style={styles.inlinePlayerCategory}
-                              numberOfLines={1}
-                            >
-                              {video.classification}
-                            </Text>
-
-                            <Text
-                              style={styles.inlinePlayerTitle}
-                              numberOfLines={2}
-                            >
-                              {video.title}
-                            </Text>
-                          </View>
-                        </LinearGradient>
-                      </ImageBackground>
-                    </TouchableOpacity>
-                  )}
+                          <LinearGradient
+                            colors={[
+                              'rgba(8,24,48,0.02)',
+                              'rgba(8,24,48,0.88)',
+                            ]}
+                            style={styles.inlinePlayerGradient}
+                          >
+                            <View style={styles.inlinePlayButton}>
+                              <Ionicons
+                                name="play"
+                                size={24}
+                                color="#12294B"
+                              />
+                            </View>
+                          </LinearGradient>
+                        </ImageBackground>
+                      </TouchableOpacity>
+                    )}
+                  </View>
 
                   <View style={styles.inlineMediaInfo}>
-                    <Text style={styles.mediaTitle} numberOfLines={2}>
-                      {video.title}
-                    </Text>
+                    <View style={styles.inlineMediaText}>
+                      <Text style={typography.textMediumNavy} numberOfLines={2}>
+                        {video.title}
+                      </Text>
 
-                    <Text style={styles.mediaMeta} numberOfLines={1}>
-                      {video.classification}
-                      {formatPublishedDate(video.published_at)
-                        ? `  ·  ${formatPublishedDate(video.published_at)}`
-                        : ''}
-                    </Text>
+                      <Text style={[typography.textSmall, {marginTop:5}]}>
+                        {video.classification}
+                        {formatPublishedDate(video.published_at)
+                          ? ` · ${formatPublishedDate(video.published_at)}`
+                          : ''}
+                      </Text>
+                    </View>
 
                     <TouchableOpacity
                       onPress={() => openYouTubeComments(video)}
-                      activeOpacity={0.8}
-                      accessibilityRole="button"
-                      accessibilityLabel={`Voir ou publier des commentaires sur ${video.title} sur YouTube`}
                       style={styles.inlineCommentsButton}
                     >
                       <Ionicons
                         name="logo-youtube"
-                        size={18}
+                        size={19}
                         color="#FFFFFF"
                       />
 
                       <Text style={styles.inlineCommentsText}>
-                        Voir les commentaires sur YouTube
+                        commenter sur YouTubee
                       </Text>
 
                       <Ionicons
@@ -460,25 +468,34 @@ useEffect(() => {
           </View>
         )}
 
-
-
-        <View style={styles.sectionHeading}>
+         {/* Media cards */}
+        <View style={common.sectionHeading}>
           <View>
-            <Text style={styles.sectionTitle}>Explorer par thème</Text>
-            <Text style={styles.sectionCaption}>
+            <Text style={typography.subheading}>
+              Explorer par thème
+            </Text>
+            <Text style={typography.textSmall}>
               Choisissez une collection
             </Text>
           </View>
 
           <View style={styles.headingIcon}>
-            <Ionicons name="albums-outline" size={18} color="#A88632" />
+            <Ionicons
+              name="headset-outline"
+              size={18}
+              color="#A88632"
+            />
           </View>
         </View>
 
+
+        {/* Category filters */}
         {classesLoading ? (
           <View style={styles.inlineLoading}>
             <ActivityIndicator color="#A88632" />
-            <Text style={styles.mutedText}>Chargement des thèmes…</Text>
+            <Text style={typography.textSmall}>
+              Chargement des thèmes…
+            </Text>
           </View>
         ) : classesError ? (
           <View style={styles.notice}>
@@ -499,7 +516,7 @@ useEffect(() => {
           <ScrollView
             horizontal
             showsHorizontalScrollIndicator={false}
-            contentContainerStyle={styles.categoryList}
+            contentContainerStyle={common.categoryList}
           >
             {classes.map((item) => {
               const active = item === selectedClass;
@@ -509,15 +526,15 @@ useEffect(() => {
                   key={item}
                   onPress={() => setSelectedClass(item)}
                   style={[
-                    styles.categoryChip,
-                    active && styles.categoryChipActive,
+                    common.categoryChip,
+                    active && common.categoryChipActive,
                   ]}
                   activeOpacity={0.8}
                 >
                   <Text
                     style={[
-                      styles.categoryText,
-                      active && styles.categoryTextActive,
+                      common.categoryText,
+                      active && common.categoryTextActive,
                     ]}
                     numberOfLines={1}
                   >
@@ -537,36 +554,39 @@ useEffect(() => {
           </ScrollView>
         )}
 
+        
+        {/* Collection heading */}
         <View style={styles.sectionHeadingList}>
           <View>
-            <Text style={styles.sectionTitle}>
+            <Text style={typography.subheading}>
               {selectedClass || 'La collection'}
             </Text>
 
-            <Text style={styles.sectionCaption}>
+            <Text style={typography.textSmall}>
               {loading
                 ? 'Mise à jour de la collection…'
-                : `${videos.length} ${
-                    videos.length > 1
-                      ? 'vidéos affichées'
-                      : 'vidéo affichée'
-                  }`}
+                : `${videos.length} ${videos.length > 1
+                  ? 'vidéos affichées'
+                  : 'vidéo affichée'
+                }`}
             </Text>
           </View>
 
           <View style={styles.headingIcon}>
             <Ionicons
-              name="play-circle-outline"
+              name="library-outline"
               size={19}
               color="#A88632"
             />
           </View>
         </View>
-
+        
+         
+        {/* Loading */}
         {loading && (
           <View style={styles.loadingPanel}>
             <ActivityIndicator size="large" color="#A88632" />
-            <Text style={styles.mutedText}>
+            <Text style={typography.textSmall}>
               Nous préparons votre sélection…
             </Text>
           </View>
@@ -606,14 +626,17 @@ useEffect(() => {
             </View>
           )}
 
-        {videos.map((video) => {
+
+        {/* Video cards with inline playback */}
+        {!loading &&
+        videos.map((video) => {
           const isActive =
             playingVideoId === video.youtube_video_id;
 
           return (
             <View
               key={video.youtube_video_id}
-              style={styles.inlineMediaCard}
+              style={common.inlineMediaCard}
             >
               {isActive ? (
                 <View style={styles.inlinePlayerWrap}>
@@ -621,7 +644,7 @@ useEffect(() => {
                     height={220}
                     videoId={video.youtube_video_id}
                     play={true}
-                    onChangeState={(state) => {
+                    onChangeState={(state:string) => {
                       if (state === 'ended') {
                         setPlayingVideoId(null);
                       }
@@ -632,6 +655,8 @@ useEffect(() => {
                 <TouchableOpacity
                   activeOpacity={0.9}
                   onPress={() => openVideo(video)}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Lire ${video.title}`}
                 >
                   <ImageBackground
                     source={
@@ -656,54 +681,38 @@ useEffect(() => {
                           color="#12294B"
                         />
                       </View>
-
-                      <View style={styles.inlinePlayerBottom}>
-                        <Text
-                          style={styles.inlinePlayerCategory}
-                          numberOfLines={1}
-                        >
-                          {video.classification}
-                        </Text>
-
-                        <Text
-                          style={styles.inlinePlayerTitle}
-                          numberOfLines={2}
-                        >
-                          {video.title}
-                        </Text>
-                      </View>
                     </LinearGradient>
                   </ImageBackground>
                 </TouchableOpacity>
               )}
 
+              {/* Title and metadata */}
               <View style={styles.inlineMediaInfo}>
-                <Text style={styles.mediaTitle} numberOfLines={2}>
-                  {video.title}
-                </Text>
+                <View style={styles.inlineMediaText}>
+                  <Text style={typography.textMediumNavy} numberOfLines={2}>
+                    {video.title}
+                  </Text>
 
-                <Text style={styles.mediaMeta} numberOfLines={1}>
-                  {video.classification}
-                  {formatPublishedDate(video.published_at)
-                    ? `  ·  ${formatPublishedDate(video.published_at)}`
-                    : ''}
-                </Text>
+                  <Text style={[typography.textSmall, { marginTop: 5 }]}>
+                    {video.classification}
+                    {formatPublishedDate(video.published_at)
+                      ? ` · ${formatPublishedDate(video.published_at)}`
+                      : ''}
+                  </Text>
+                </View>
 
                 <TouchableOpacity
                   onPress={() => openYouTubeComments(video)}
-                  activeOpacity={0.8}
-                  accessibilityRole="button"
-                  accessibilityLabel={`Voir ou publier des commentaires sur ${video.title} sur YouTube`}
                   style={styles.inlineCommentsButton}
                 >
                   <Ionicons
                     name="logo-youtube"
-                    size={18}
+                    size={19}
                     color="#FFFFFF"
                   />
 
                   <Text style={styles.inlineCommentsText}>
-                    Voir les commentaires sur YouTube
+                    commenter sur YouTubee
                   </Text>
 
                   <Ionicons
@@ -740,7 +749,8 @@ useEffect(() => {
             )}
           </TouchableOpacity>
         )}
-
+        
+        {/* Load more */}
         {!loading &&
           page > 0 &&
           page >= totalPages &&
@@ -758,186 +768,90 @@ useEffect(() => {
 
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#F8F7F3' },
   scrollContent: { paddingHorizontal: 20, paddingTop: 20, paddingBottom: 130 },
-  eyebrowRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 4 },
-  eyebrowLine: { width: 22, height: 2, backgroundColor: '#B18A32' },
-  eyebrow: { color: '#A17C2C', fontSize: 10, letterSpacing: 2, fontWeight: '800' },
-  pageTitle: { color: '#102B50', fontFamily: 'serif', fontSize: 32, fontWeight: '700', marginTop: 9 },
-  intro: { color: '#697587', fontSize: 14, lineHeight: 21, marginTop: 7, marginBottom: 18 },
-  searchBox: { minHeight: 50, borderRadius: 15, backgroundColor: '#fff', borderWidth: 1, borderColor: '#E9E7E0', flexDirection: 'row', alignItems: 'center', paddingHorizontal: 15, gap: 10, shadowColor: '#1F3554', shadowOpacity: 0.04, shadowRadius: 9, elevation: 1 },
-  searchInput: { flex: 1, color: '#233A59', fontSize: 14, paddingVertical: 10 },
-  sectionHeading: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 25, marginBottom: 12 },
+  
   sectionHeadingList: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 26, marginBottom: 13 },
-  sectionTitle: { color: '#102B50', fontSize: 18, fontWeight: '700' },
-  sectionCaption: { color: '#929AA6', fontSize: 12, marginTop: 3 },
-  headingIcon: { width: 36, height: 36, borderRadius: 12, backgroundColor: '#F1EBDD', alignItems: 'center', justifyContent: 'center' },
-  categoryList: { gap: 8, paddingBottom: 3 },
-  categoryChip: { minHeight: 38, maxWidth: 240, paddingHorizontal: 14, borderRadius: 20, flexDirection: 'row', alignItems: 'center', gap: 7, backgroundColor: '#fff', borderWidth: 1, borderColor: '#E9E7E0' },
-  categoryChipActive: { backgroundColor: '#102B50', borderColor: '#102B50' },
-  categoryText: { color: '#657184', fontSize: 12, fontWeight: '600' },
-  categoryTextActive: { color: '#fff' },
+  headingIcon: { width: 36, height: 36, borderRadius: 12, backgroundColor: '#F1EBDD', alignItems: 'center', justifyContent: 'center' }, 
   inlineLoading: { minHeight: 52, flexDirection: 'row', alignItems: 'center', gap: 10 },
-  mutedText: { color: '#8A94A3', fontSize: 13 },
-  featuredCard: { height: 250, marginTop: 23, borderRadius: 20, overflow: 'hidden', backgroundColor: '#183354', shadowColor: '#102B50', shadowOpacity: 0.14, shadowRadius: 12, elevation: 4 },
-  featuredImage: { flex: 1 },
-  featuredImageRadius: { borderRadius: 20 },
-  featuredGradient: { flex: 1, padding: 18, justifyContent: 'space-between' },
-  featuredBadge: { alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 10, paddingVertical: 7, borderRadius: 20, backgroundColor: 'rgba(16,43,80,0.82)' },
-  featuredBadgeText: { color: '#F6D984', fontSize: 9, fontWeight: '800', letterSpacing: 1.2 },
-  featuredBottom: { gap: 7 },
-  featuredCategory: { color: '#F4D787', fontSize: 10, fontWeight: '800', letterSpacing: 1 },
-  featuredTitle: { color: '#fff', fontSize: 21, lineHeight: 27, fontWeight: '700' },
-  featuredAction: { flexDirection: 'row', alignItems: 'center', gap: 9, marginTop: 3 },
-  playButton: { width: 34, height: 34, borderRadius: 17, backgroundColor: '#F4D787', alignItems: 'center', justifyContent: 'center' },
-  watchText: { color: '#fff', fontSize: 12, fontWeight: '700', flex: 1 },
+  
   loadingPanel: { minHeight: 150, alignItems: 'center', justifyContent: 'center', gap: 12 },
   notice: { padding: 15, backgroundColor: '#FFF8E7', borderColor: '#F0DDAA', borderWidth: 1, borderRadius: 14, gap: 8, marginTop: 10 },
-  noticeText: { color: '#725C2D', fontSize: 13, lineHeight: 19 },
+  noticeText: { color: '#725C2D', fontSize: 12, lineHeight: 19, fontFamily:fonts.serif },
   retryText: { color: '#102B50', fontWeight: '800', fontSize: 13 },
   emptyState: { alignItems: 'center', backgroundColor: '#fff', borderRadius: 18, padding: 24, borderWidth: 1, borderColor: '#ECEAE4' },
   emptyIcon: { width: 48, height: 48, borderRadius: 16, backgroundColor: '#F5F0E3', alignItems: 'center', justifyContent: 'center', marginBottom: 10 },
   emptyTitle: { color: '#102B50', fontWeight: '700', fontSize: 15 },
   emptyText: { color: '#8993A1', fontSize: 12, lineHeight: 18, textAlign: 'center', marginTop: 5 },
-  mediaCard: { minHeight: 88, flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: '#fff', borderWidth: 1, borderColor: '#ECEAE4', borderRadius: 16, padding: 10, marginBottom: 9 },
-  thumbnailWrap: { width: 90, height: 64, borderRadius: 11, overflow: 'hidden', backgroundColor: '#E7E9EC', alignItems: 'center', justifyContent: 'center' },
-  thumbnail: { width: '100%', height: '100%' },
-  thumbnailPlay: { position: 'absolute', width: 27, height: 27, borderRadius: 14, backgroundColor: 'rgba(16,43,80,0.9)', alignItems: 'center', justifyContent: 'center' },
-  mediaInfo: { flex: 1 },
-  mediaTitle: { color: '#193452', fontWeight: '700', fontSize: 13, lineHeight: 18 },
-  mediaMeta: { color: '#929AA6', fontSize: 10, marginTop: 5 },
+  
   loadMoreButton: { minHeight: 48, marginTop: 7, borderRadius: 14, backgroundColor: '#102B50', flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 9 },
-  loadMoreText: { color: '#fff', fontSize: 13, fontWeight: '700' },
+  loadMoreText: { color: '#fff', fontSize: 13, fontFamily:fonts.sansSemiBold },
   endNote: { color: '#9BA3AE', fontSize: 11, textAlign: 'center', marginTop: 14 },
   bottomPadding: { height: 20 },
-  inlineMediaCard: {
-  marginHorizontal: 16,
-  marginBottom: 18,
-  backgroundColor: '#FFFFFF',
-  borderRadius: 16,
-  borderWidth: StyleSheet.hairlineWidth,
-  borderColor: '#E4E7EC',
-  overflow: 'hidden',
-
-  // Card shadow
-  shadowColor: '#12294B',
-  shadowOffset: { width: 0, height: 4 },
-  shadowOpacity: 0.08,
-  shadowRadius: 10,
-  elevation: 3,
-},
+  
 
 inlinePlayerWrap: {
   width: '100%',
   overflow: 'hidden',
+  backgroundColor: '#081830',
 },
 
 inlinePlayerImage: {
   width: '100%',
   height: 220,
-  justifyContent: 'flex-end',
+  justifyContent: 'center',
 },
 
 inlinePlayerImageRadius: {
-  borderTopLeftRadius: 15,
-  borderTopRightRadius: 15,
+  borderTopLeftRadius: 16,
+  borderTopRightRadius: 16,
 },
 
 inlinePlayerGradient: {
   flex: 1,
   justifyContent: 'center',
-  alignItems: 'center',
-  padding: 16,
+  padding: 18,
 },
 
 inlinePlayButton: {
   alignSelf: 'center',
+  width: 56,
+  height: 56,
+  borderRadius: 28,
+  backgroundColor: '#F6D984',
   alignItems: 'center',
   justifyContent: 'center',
-  width: 54,
-  height: 54,
-  borderRadius: 27,
-  backgroundColor: '#F6D984',
   borderWidth: 2,
-  borderColor: 'rgba(255,255,255,0.9)',
+  borderColor: '#FFFFFF',
 },
 
-inlinePlayerBottom: {
-  position: 'absolute',
-  bottom: 16,
-  left: 16,
-  right: 16,
-},
 
-inlinePlayerCategory: {
-  color: '#F6D984',
-  fontSize: 11,
-  fontWeight: '700',
-  textTransform: 'uppercase',
-  letterSpacing: 1,
-  marginBottom: 6,
-},
-
-inlinePlayerTitle: {
-  color: '#FFFFFF',
-  fontSize: 18,
-  fontWeight: '700',
-  lineHeight: 25,
-  textShadowColor: 'rgba(0,0,0,0.35)',
-  textShadowOffset: { width: 0, height: 1 },
-  textShadowRadius: 4,
-},
 
 inlineMediaInfo: {
   padding: 14,
-  backgroundColor: '#FFFFFF',
+  gap: 12,
+},
+
+inlineMediaText: {
+  gap: 5,
 },
 
 inlineCommentsButton: {
   flexDirection: 'row',
   alignItems: 'center',
   justifyContent: 'center',
-  backgroundColor: '#C62828',
-  paddingVertical: 12,
+  gap: 8,
+  backgroundColor: colors.marone,
+  paddingVertical: 13,
   paddingHorizontal: 12,
   borderRadius: 10,
-  marginTop: 12,
+  alignSelf: 'stretch',
 },
 
 inlineCommentsText: {
   color: '#FFFFFF',
-  fontWeight: '600',
   fontSize: 13,
-  marginHorizontal: 8,
   flexShrink: 1,
+  fontFamily:fonts.sansSemiBold
 },
-// new videos***********
-
-newVideosSection: {
-  marginBottom: 28,
-},
-
-newVideosHeader: {
-  flexDirection: 'row',
-  alignItems: 'center',
-  marginBottom: 16,
-  gap: 10,
-},
-
-newVideosTitle: {
-  fontSize: 18,
-  fontWeight: '700',
-  color: '#12294B',
-},
-
-newVideosCount: {
-  fontSize: 12,
-  fontWeight: '700',
-  color: '#FFFFFF',
-  backgroundColor: '#E53935',
-  paddingHorizontal: 8,
-  paddingVertical: 3,
-  borderRadius: 12,
-},
-
 });
+
