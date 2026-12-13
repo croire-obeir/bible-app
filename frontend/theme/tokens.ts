@@ -17,7 +17,8 @@ export const colors = {
   cardBackground: '#fff',   // same cream as your home cards
   goldLight: '#F4D787',     // same gold as the tick in the audio chips
   navyTint: '#0A2D551A',
-
+  maroneTint2:'#a254551a',
+  maroneBorder2:'#7E0C0E33',
   textPrimary: '#0A2D55',
   textMuted: '#596170',
 

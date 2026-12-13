@@ -65,7 +65,7 @@ export default function NotificationsScreen() {
                 <Ionicons
                   name={item.icon}
                   size={24}
-                  color="#0A2D55"
+                  color={colors.marone}
                 />
               </View>
 
@@ -129,10 +129,12 @@ const styles = StyleSheet.create({
     width: 48,
     height: 48,
     borderRadius: 14,
-    backgroundColor: '#F8F3E7',
+    backgroundColor: colors.maroneTint2,
     alignItems: 'center',
     justifyContent: 'center',
     marginRight: 13,
+    borderColor: colors.maroneBorder2,
+    borderWidth: 1,
   },
 
   notificationText: {
