@@ -12,7 +12,6 @@ import {
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
-import VersionDropdownMenu from '../../../components/VersionDropdownMenu';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useTabBarScroll } from '../../../components/tab-bar-visibility';
 
@@ -25,6 +24,7 @@ import {
 
 import {colors, common, typography, spacing, radius} from '../../../theme'
 import CustomHeader from '@/components/CustomHeader';
+import { useNotifications } from '@/context/NotificationContext';
 
 type DailyVerse = {
   book_name: string;
@@ -64,6 +64,7 @@ type AppRoute =
   | '/screens/(tabs)/Documents';
 
 export default function HomeScreen() {
+   const {hasNewAudios, hasNewVideos} = useNotifications();
   const router = useRouter();
   const db = useSQLiteContext();
   const [drawerVisible, setDrawerVisible] = useState(false);
@@ -290,7 +291,9 @@ export default function HomeScreen() {
     },
   ];
 
-  
+  useEffect(() => {
+  console.log('hasNewAudios changed:', hasNewAudios);
+}, []);
 
   return (
       <View style={common.container}>
@@ -303,7 +306,11 @@ export default function HomeScreen() {
         {/* ================= HEADER ================= */}
        <CustomHeader
         actions={[
-          { icon: 'notifications', onPress: () => router.push('/screens/Notifications'), accessibilityLabel: 'notifications' },
+          { icon: 'notifications', 
+            onPress: () => router.push('/screens/Notifications'), 
+            accessibilityLabel: hasNewAudios ? 'notifications, new items' : 'notifications',
+            showDot: hasNewAudios || hasNewVideos,
+          },
         ]}
       />
   
@@ -341,7 +348,7 @@ export default function HomeScreen() {
                 <View style={styles.verseContent}>
                   <View style={[common.row, styles.verseLabelRow]}>
                     <Ionicons name="star" size={8} color={colors.gold} />
-                    <Text style={typography.label}>VERSET DU JOUR</Text>
+                    <Text style={typography.label}>VERSET DU JOUR </Text>
                   </View>
   
                   <Text style={[typography.quote, styles.verseText]}>
@@ -419,13 +426,7 @@ export default function HomeScreen() {
           <View style={common.bottomSpace} />
         </ScrollView>
   
-        {/* DRAWER — pas de bottom navigation ici, Expo Router gère la tabBar
-        <AppDrawer
-          visible={drawerVisible}
-          onClose={() => setDrawerVisible(false)}
-          selectedVersion={selectedVersion}
-          setSelectedVersion={handleVersionChange}
-        /> */}
+        
       </View>
     );
   }

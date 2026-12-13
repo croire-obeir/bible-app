@@ -1,5 +1,4 @@
 import React from 'react';
-// import { useNotifications } from '../../components/notification-context';
 import { useNotifications } from '@/context/NotificationContext';
 import {
   View,
@@ -10,6 +9,9 @@ import {
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
+import { colors, common, fonts, typography } from '@/theme';
+import CustomHeader from '@/components/CustomHeader';
+
 
 export default function NotificationsScreen() {
   const router = useRouter();
@@ -38,23 +40,16 @@ export default function NotificationsScreen() {
 ];
 
   return (
-    <View style={styles.container}>
+    <View style={common.container}>
       <StatusBar barStyle="dark-content" backgroundColor="#F8F3E7" />
 
-      {/* HEADER */}
-      <View style={styles.header}>
-        <TouchableOpacity
-          style={styles.backButton}
-          onPress={() => router.back()}
-          activeOpacity={0.7}
-        >
-          <Ionicons name="arrow-back" size={22} color="#0A2D55" />
-        </TouchableOpacity>
-
-        <Text style={styles.headerTitle}>Notifications</Text>
-
-        <View style={styles.backButton} />
-      </View>
+       <CustomHeader
+        left={{ icon: 'arrow-back', onPress: () => router.back() }} 
+        actions={[
+          { icon: 'notifications', label: 'Notifications', },
+        ]}
+        />
+      
 
       {/* CONTENT */}
       <View style={styles.content}>
@@ -75,11 +70,11 @@ export default function NotificationsScreen() {
               </View>
 
               <View style={styles.notificationText}>
-                <Text style={styles.notificationTitle}>
+                <Text style={typography.subheading}>
                   {item.title}
                 </Text>
 
-                <Text style={styles.notificationDescription}>
+                <Text style={[typography.textSmall, { marginTop: 5 }]}>
                   {item.description}
                 </Text>
               </View>
@@ -100,7 +95,7 @@ export default function NotificationsScreen() {
             />
 
             <Text style={styles.emptyTitle}>
-              Aucune notification
+              Aucune notificationn
             </Text>
 
             <Text style={styles.emptyDescription}>
@@ -114,34 +109,6 @@ export default function NotificationsScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#FFFFFF',
-  },
-
-  header: {
-    height: 100,
-    backgroundColor: '#c7ba9d',
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: 14,
-    paddingTop: 20,
-  },
-
-  backButton: {
-    width: 36,
-    height: 36,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-
-  headerTitle: {
-    fontFamily: 'serif',
-    fontSize: 23,
-    fontWeight: '700',
-    color: '#233A59',
-  },
 
   content: {
     flex: 1,
@@ -152,7 +119,7 @@ const styles = StyleSheet.create({
   notificationCard: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#F8F3E7',
+    backgroundColor: colors.white,
     borderRadius: 16,
     padding: 15,
     marginBottom: 12,
@@ -162,7 +129,7 @@ const styles = StyleSheet.create({
     width: 48,
     height: 48,
     borderRadius: 14,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: '#F8F3E7',
     alignItems: 'center',
     justifyContent: 'center',
     marginRight: 13,

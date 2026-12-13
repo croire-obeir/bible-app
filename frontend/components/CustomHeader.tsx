@@ -4,7 +4,7 @@ import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import type { ComponentProps } from 'react';
 import { colors, common, spacing, typography } from '@/theme';
-import VersionDropdownMenu,{ type Anchor, type MenuItem }  from './VersionDropdownMenu';
+import VersionDropdownMenu, { type Anchor, type MenuItem } from './VersionDropdownMenu';
 
 type IconName = ComponentProps<typeof Ionicons>['name'];
 
@@ -14,6 +14,7 @@ export type HeaderAction = {
   label?: string;                // optional text next to the icon
   accessibilityLabel?: string;   // recommended for icon-only buttons
   color?: string;                // defaults to colors.navy
+  showDot?: boolean;             // red dot at the top right of the button
   menu?: {                       // if set, tapping opens a dropdown instead of calling onPress
     title?: string;
     items: MenuItem[];
@@ -27,7 +28,15 @@ type Props = {
   left?: HeaderAction;           // optional single button on the left (back, ...)
 };
 
-function HeaderButton({ icon, label, onPress, accessibilityLabel, color, menu }: HeaderAction) {
+function HeaderButton({
+  icon,
+  label,
+  onPress,
+  accessibilityLabel,
+  color,
+  menu,
+  showDot,
+}: HeaderAction) {
   const tint = color ?? colors.navy;
   const wrapperRef = useRef<View>(null);
   const [open, setOpen] = useState(false);
@@ -58,6 +67,7 @@ function HeaderButton({ icon, label, onPress, accessibilityLabel, color, menu }:
           <Ionicons name={icon} size={21} color={tint} />
           {!!label && <Text style={[typography.headerAction, { color: tint }]}>{label}</Text>}
           {!!menu && !!label && <Ionicons name="chevron-down" size={12} color={tint} />}
+          {!!showDot && <View style={styles.dot} pointerEvents="none" />}
         </TouchableOpacity>
       </View>
 
@@ -113,5 +123,16 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.md,
     borderRadius: 16,
     backgroundColor: colors.white,
+  },
+  dot: {
+    position: 'absolute',
+    top: 3,
+    right: 3,
+    width: 10,
+    height: 10,
+    borderRadius: 5,
+    backgroundColor: '#E53935', // swap for a theme red if you have one
+    borderWidth: 1.5,
+    borderColor: colors.white,  // match your header background
   },
 });

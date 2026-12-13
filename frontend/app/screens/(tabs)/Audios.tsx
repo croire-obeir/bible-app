@@ -135,15 +135,12 @@ export default function AudiosScreen() {
 
         if (!isActive) return;
 
-        console.log('New audios retrieved:', result.length);
-        console.log('Retrieved audios:', result);
-
         setNewAudios(result);
 
         // Finish loading before updating notification state.
         setNewAudiosLoading(false);
 
-        console.log('Marking audios as seen...');
+        
 
         try {
           await markMediaSeen('audios');
@@ -301,6 +298,7 @@ export default function AudiosScreen() {
       };
     }, [])
   );
+
 
   return (
     <View style={common.container}>
