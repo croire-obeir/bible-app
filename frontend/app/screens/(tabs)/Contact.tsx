@@ -283,7 +283,8 @@ const styles = StyleSheet.create({
   whatsappButton: {
     height: 52,
     borderRadius: 18,
-    backgroundColor: '#25D366',
+    // backgroundColor: '#25D366',
+    backgroundColor: colors.marone,
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
