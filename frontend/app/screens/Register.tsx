@@ -14,49 +14,14 @@ import { useRouter } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import CustomInput from '../../components/CustomInput';
-// import AsyncStorage from '@react-native-async-storage/async-storage';
+
 import { handleUserRegistration } from '@/api/services/authServices';
+
+import { common, colors, fonts, typography } from '../../theme';
 
 export default function RegisterScreen() {
   const router = useRouter();
-  // const [name, setName] = useState('');
-  // const [email, setEmail] = useState('');
-  // const [password, setPassword] = useState('');
-  // const [confirmPassword, setConfirmPassword] = useState('');
-
-  // const handleRegister = async () => {
-  //   if (!name || !email || !password || !confirmPassword) {
-  //     Alert.alert("Erreur", "Tous les champs sont obligatoires.");
-  //     return;
-  //   }
-  //   if (password !== confirmPassword) {
-  //     Alert.alert("Erreur", "Les mots de passe ne correspondent pas.");
-  //     return;
-  //   }
-
-  //   try {
-  //     const storedUsers = await AsyncStorage.getItem('@all_users');
-  //     const users = storedUsers ? JSON.parse(storedUsers) : [];
-
-  //     // Vérifier si l'email existe déjà
-  //     if (users.find((u: any) => u.email === email)) {
-  //       Alert.alert("Erreur", "Cet email est déjà utilisé.");
-  //       return;
-  //     }
-
-  //     const newUser = { name, email, password };
-  //     users.push(newUser);
-
-  //     await AsyncStorage.setItem('@all_users', JSON.stringify(users));
-      
-  //     Alert.alert("Succès", "Compte créé ! Vous pouvez vous connecter.", [
-  //       { text: "OK", onPress: () => router.push('/screens/(tabs)/Home') }
-  //     ]);
-  //   } catch (e) {
-  //     Alert.alert("Erreur", "Impossible de créer le compte.");
-  //   }
-  // };
-
+  
   // Initialize state as an object
   const [userData, setUserData] = useState({
     userName: '',
@@ -76,46 +41,7 @@ export default function RegisterScreen() {
       [name]: value,
     });
   }
-  // const getApiUrl = () => {
-  //   if (Platform.OS === 'web') {
-  //     return 'http://localhost:3000';
-  //   } else if (Platform.OS === 'android') {
-  //     return 'http://10.0.2.2:3000';
-  //   } else {
-  //     // iOS Simulator or Physical Device
-  //     return 'http://192.168.1.XX:3000'; // Replace with your IP
-  //   }
-  // };
-
-  // const handleUserRegistration=async()=>{
-  //   const API_URL= `${getApiUrl()}/api/auth/signup`
-  //   try{
-  //     const response = await fetch(API_URL, {
-  //     method: 'POST',
-  //     headers: {
-  //       'Content-Type': 'application/json',
-  //     },
-  //     body: JSON.stringify({
-  //       username: userData.userName,
-  //       email: userData.email,
-  //       password: userData.password,
-  //     }),
-  //   });
-
-  //   const data = await response.json();
-
-  //   if (response.ok) {
-  //     console.log("Success:", data);
-  //     router.push('/screens/Home');
-  //   } else {
-  //     alert("Registration failed: " + data.message);
-  //   }
-
-  //   }catch(error){
-  //     console.log("error: ", error)
-  //     alert("Could not connect to the server.");
-  //   }
-  // }
+ 
 
   const onRegisterPressed=async()=>{
     const result = await handleUserRegistration(userData);
@@ -128,87 +54,46 @@ export default function RegisterScreen() {
 
   return (
     <View style={styles.container}>
-
-      <ImageBackground source={require('../../assets/enregistrement.png')} style={styles.bg} imageStyle={{ opacity: 0.05 }}>
-        {/* <ScrollView showsVerticalScrollIndicator={false}>
-          <Text style={styles.heading}>Création de Compte</Text>
-
-          <CustomInput 
-          icon="person-outline" 
-          placeholder="Nom complet" 
-          value={userData.userName}
-          onChangeText={(text) => handleInputChange('userName', text)}
-          />
-          <CustomInput icon="mail-outline" placeholder="Adresse e-mail" 
-           value={userData.email}
-          onChangeText={(text) => handleInputChange('email', text)}
-          />
-          <CustomInput icon="lock-closed-outline" placeholder="Mot de passe" isPassword 
-           value={userData.password}
-          onChangeText={(text) => handleInputChange('password', text)}
-          />
-          {!passwordsMatch &&  (
-            <Text style={styles.errorText}>
-              Les mots de passe ne correspondent pas
-            </Text>
-          )}
-          <CustomInput icon="checkmark-circle-outline" placeholder="Confirmer le mot de passe" isPassword 
-           value={userData.confirmPassword}
-          onChangeText={(text) => handleInputChange('confirmPassword', text)}/>
-
-          <TouchableOpacity style={styles.button} onPress={handleUserRegistration}>
-            <LinearGradient colors={['#D4AF37', '#AA8418']} style={styles.gradient}>
-              <Text style={styles.btnText}>CRÉER MON COMPTE</Text>
-            </LinearGradient> */}
+        
         <SafeAreaView style={styles.content}>
-          
-          {/* Header avec bouton retour */}
-          <TouchableOpacity onPress={() => router.back()} style={{ alignSelf: 'flex-start' }}>
-                <Ionicons name="arrow-back" size={24} color="#0a2d55" />
-          </TouchableOpacity>
 
-          <Text style={styles.brand}>CROIRE & OBÉIR</Text>
+        {/* Header avec bouton retour */}
+        <TouchableOpacity onPress={() => router.back()} style={{ alignSelf: 'flex-start', marginTop: 20 }}>
+          <Ionicons name="arrow-back" size={24} color="#0a2d55" />
+        </TouchableOpacity>
+
+        <View style={styles.logo}>
+          <Text style={styles.title}>CROIRE & OBÉIR</Text>
+          <View style={styles.line} />
+        </View>
 
           <ScrollView showsVerticalScrollIndicator={false}>
-            <Text style={styles.heading}>Création de Compte</Text>
+             <Text style={[typography.heading,{marginBottom: 30}]}>Création de Compte</Text>
               <CustomInput 
-              icon="person-outline" 
+              icon="person" 
               placeholder="Nom complet" 
               value={userData.userName}
               onChangeText={(text) => handleInputChange('userName', text)}
               />
-              <CustomInput icon="mail-outline" placeholder="Adresse e-mail" 
+              <CustomInput icon="mail" placeholder="Adresse e-mail" 
               value={userData.email}
               onChangeText={(text) => handleInputChange('email', text)}
               />
-              <CustomInput icon="lock-closed-outline" placeholder="Mot de passe" isPassword 
+              <CustomInput icon="lock-closed" placeholder="Mot de passe" isPassword 
               value={userData.password}
               onChangeText={(text) => handleInputChange('password', text)}
               />
               {!passwordsMatch &&  (
-                <Text>
+                <Text style={{ color: 'red', marginTop: 5, marginBottom: 10, fontSize: 13 ,fontFamily: fonts.serif}}>
                   Les mots de passe ne correspondent pas
                 </Text>
               )}
-              <CustomInput icon="checkmark-circle-outline" placeholder="Confirmer le mot de passe" isPassword 
+              <CustomInput icon="checkmark-circle" placeholder="Confirmer le mot de passe" isPassword 
               value={userData.confirmPassword}
               onChangeText={(text) => handleInputChange('confirmPassword', text)}/>
 
-
-
-            {/* <CustomInput icon="person-outline" placeholder="Nom complet" value={name} onChangeText={setName} />
-            <CustomInput icon="mail-outline" placeholder="Adresse e-mail" value={email} onChangeText={setEmail} />
-            <CustomInput icon="lock-closed-outline" placeholder="Mot de passe" isPassword value={password} onChangeText={setPassword} />
-            <CustomInput icon="checkmark-circle-outline" placeholder="Confirmer le mot de passe" isPassword value={confirmPassword} onChangeText={setConfirmPassword} /> */}
-
-            {/* <TouchableOpacity style={styles.button} onPress={handleRegister}>
-              <LinearGradient colors={['#0a2d55', '#103b92']} style={styles.gradient}>
-                <Text style={styles.btnText}>CRÉER MON COMPTE</Text>
-              </LinearGradient>
-            </TouchableOpacity> */}
-
             <TouchableOpacity style={styles.button} onPress={onRegisterPressed}>
-              <LinearGradient colors={['#D4AF37', '#AA8418']} style={styles.gradient}>
+              <LinearGradient colors={['#0a2d55', '#103b92']} style={styles.gradient}>
                 <Text style={styles.btnText}>CRÉER MON COMPTE</Text>
               </LinearGradient>
             </TouchableOpacity>
@@ -224,7 +109,6 @@ export default function RegisterScreen() {
 
           </ScrollView>
         </SafeAreaView>
-      </ImageBackground>
     </View>
   );
 }
@@ -234,11 +118,14 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#fff' },
   bg: { flex: 1 },
   content: { flex: 1, padding: 26, backgroundColor: '#fff' },
+  logo: { marginTop: 55, alignItems: 'center', marginBottom: 35 },
+  title: { fontFamily: fonts.serifBold, fontStyle: 'normal', fontSize: 24, fontWeight: 'bold', letterSpacing: 1, color: '#0a2d55' },
+  line: { width: 40, height: 3, backgroundColor: colors.marone, marginTop: 5 },
   brand: { textAlign: 'center', marginVertical: 20, fontFamily: 'serif', fontStyle: 'normal', color: '#0a2d55', fontWeight: 'bold', letterSpacing: 1 },
   heading: { fontFamily: 'serif', color: '#0a2d55', fontSize: 26, fontWeight: '800', marginBottom: 30 },
-  button: { height: 52, borderRadius: 18, overflow: 'hidden', marginTop: 30 },
+  button: { height: 52, borderRadius: 18, overflow: 'hidden', marginTop: 30,  },
   gradient: { flex: 1, justifyContent: 'center', alignItems: 'center' },
-  btnText: { color: '#fff', fontWeight: 'bold' },
-  link: { marginTop: 25, textAlign: 'center', color: '#666' },
-  bold: { color: '#1565c0', fontWeight: 'bold' },
+  btnText: { color: '#fff', fontWeight: 'bold', fontFamily: fonts.sansSemiBold, letterSpacing: 1 },
+  link: { marginTop: 25, textAlign: 'center', color: '#666', fontFamily: fonts.serif, fontSize: 14 },
+  bold: { color: '#1565c0', fontWeight: 'bold', fontFamily: fonts.serifBold, fontSize: 14 },
 });

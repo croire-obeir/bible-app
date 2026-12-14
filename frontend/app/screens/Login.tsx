@@ -6,12 +6,9 @@ import { Ionicons } from '@expo/vector-icons';
 import CustomInput from '../../components/CustomInput';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { handleUserSignIn, sendGoogleTokenToBackend } from '@/api/services/authServices';
-//Google login
-import * as Google from 'expo-auth-session/providers/google';
 import * as WebBrowser from 'expo-web-browser';
-import { makeRedirectUri } from 'expo-auth-session';
-
 import { GoogleSignin, statusCodes } from '@react-native-google-signin/google-signin';
+import { colors, fonts, typography, common } from '../../theme';
 
 // This is required to make sure the popup closes correctly on web
 WebBrowser.maybeCompleteAuthSession();
@@ -20,13 +17,13 @@ export default function LoginScreen() {
   const router = useRouter();
   const { returnTo } = useLocalSearchParams<{ returnTo?: string }>();
 
-  const handleBack = () => {
-    if (returnTo) {
-      router.replace(returnTo as never);
-    } else {
-      router.back();
-    }
-  };
+  // const handleBack = () => {
+  //   if (returnTo) {
+  //     router.replace(returnTo as never);
+  //   } else {
+  //     router.back();
+  //   }
+  // };
    // Initialize state as an object
   const [userLoginData, setUserLoginData] = useState({
     email: '',
@@ -125,29 +122,10 @@ const onGoggleLoginPressed=async(idToken:string)=>{
       });
     }, []);
 
-
-
-     // const [request, response, promptAsync] = Google.useAuthRequest({
-    // androidClientId: process.env.EXPO_PUBLIC_GOOGLE_OAUTH_ANDROID_ID,
-    // iosClientId: process.env.EXPO_PUBLIC_GOOGLE_OAUTH_IOS_ID,
-    // webClientId: process.env.EXPO_PUBLIC_GOOGLE_OAUTH_WEB_ID,
-    // responseType: "id_token",// change this later for prod and to implement refresh tokens
-    // redirectUri: makeRedirectUri({
-    //   scheme: 'croire-et-obeir', // Must match 'scheme' in your app.json   
-    //   // preferLocalhost: true,  
-    // }),
-    // });
-
-    // useEffect(() => {
-  //   if (response?.type === 'success') {
-  //    onGoggleLoginPressed(response.params.id_token)
-  //   }
-  // }, [response]);
-
     
     useEffect(() => {
       const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
-        handleBack();
+        // handleBack();
         return true;
       });
 
@@ -180,12 +158,12 @@ const onGoggleLoginPressed=async(idToken:string)=>{
     },[]);
 
   return (
-    <View style={styles.container}>
+    <View style={common.container}>
       <ImageBackground source={require('../../assets/enregistrement.png')} style={styles.bg} imageStyle={{ opacity: 0.05 }}>
         <SafeAreaView style={styles.content}>
-          <TouchableOpacity onPress={handleBack}>
+          {/* <TouchableOpacity onPress={handleBack}>
             <Text style={styles.backButton}>← Retour</Text>
-          </TouchableOpacity>
+          </TouchableOpacity> */}
 
           <View style={styles.logo}>
             <Text style={styles.title}>CROIRE & OBÉIR</Text>
@@ -193,13 +171,13 @@ const onGoggleLoginPressed=async(idToken:string)=>{
           </View>
 
           <View style={styles.card}>
-            <Text style={styles.heading}>Connexion</Text>
+            <Text style={[typography.heading,{marginBottom: 30}]}>Connexion</Text>
 
-            <CustomInput icon="mail-outline" placeholder="Adresse e-mail" 
+            <CustomInput icon="mail" placeholder="Adresse e-mail" 
             value={userLoginData.email}
             onChangeText={(text) => handleInputChange('email', text)}
             />
-            <CustomInput icon="lock-closed-outline" placeholder="Mot de passe" isPassword 
+            <CustomInput icon="lock-closed" placeholder="Mot de passe" isPassword 
             value={userLoginData.password}
             onChangeText={(text) => handleInputChange('password', text)}
             />
@@ -232,25 +210,24 @@ const onGoggleLoginPressed=async(idToken:string)=>{
 
 // ... (garder les mêmes styles que ton code original)
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#fff' },
   bg: { flex: 1 },
   content: { flex: 1, paddingHorizontal: 26, backgroundColor: '#fff' },
   backButton: { marginTop: 10, color: '#0a2d55', fontSize: 15, fontWeight: 'bold' },
-  logo: { marginTop: 35, alignItems: 'center', marginBottom: 35 },
-  title: { fontFamily: 'serif', fontStyle: 'normal', fontSize: 24, fontWeight: 'bold', letterSpacing: 1, color: '#0a2d55' },
-  line: { width: 40, height: 3, backgroundColor: '#AA8418', marginTop: 5 },
+  logo: { marginTop: 100, alignItems: 'center', marginBottom: 35 },
+  title: { fontFamily: fonts.serifBold, fontStyle: 'normal', fontSize: 24, fontWeight: 'bold', letterSpacing: 1, color: '#0a2d55' },
+  line: { width: 40, height: 3, backgroundColor: colors.marone, marginTop: 5 },
   card: { flex: 1 },
-  heading: { fontFamily: 'serif', fontSize: 28, fontWeight: '800', color: '#0a2d55', marginBottom: 30 },
+  heading: { fontFamily: fonts.serifBold, fontSize: 28, fontWeight: '800', color: '#0a2d55', marginBottom: 30 },
   forgot: { alignSelf: 'flex-end', marginBottom: 20 },
-  forgotText: { color: '#1565c0', fontSize: 13, textDecorationLine: 'underline' },
+  forgotText: { color: '#1565c0', fontSize: 13, textDecorationLine: 'underline', fontFamily: fonts.serif },
   button: { height: 52, borderRadius: 18, overflow: 'hidden', marginTop: 20 },
   gradient: { flex: 1, justifyContent: 'center', alignItems: 'center' },
-  btnText: { color: '#fff', fontWeight: 'bold', letterSpacing: 1 },
+  btnText: { color: '#fff', fontFamily: fonts.sansSemiBold, letterSpacing: 1 },
   googleButton: {
     height: 55, borderRadius: 15, backgroundColor: '#4285F4', marginTop: 15,
     flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 10,
   },
-  googleButtonText: { color: '#fff', fontWeight: 'bold', letterSpacing: 0.5 },
-  link: { marginTop: 25, textAlign: 'center', color: '#666' },
-  bold: { color: '#1565c0', fontWeight: 'bold' },
+  googleButtonText: { color: '#fff', fontWeight: 'bold', letterSpacing: 0.5, fontFamily: fonts.sansSemiBold },
+  link: { marginTop: 25, textAlign: 'center', color: '#666', fontFamily: fonts.serif, fontSize: 14 },
+  bold: { color: '#1565c0', fontFamily: fonts.serifBold, fontSize: 14 },
 });

@@ -199,13 +199,6 @@ export default function BibleScreen() {
           </ScrollView>
         )}
       
-    
-      {/* <AppDrawer 
-      visible={drawerVisible} 
-      onClose={() => setDrawerVisible(false)} 
-      selectedVersion={selectedVersion}
-      setSelectedVersion={handleVersionChange}
-      /> */}
     </View>
   );
 }

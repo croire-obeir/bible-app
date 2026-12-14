@@ -14,6 +14,8 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import CustomInput from '../../components/CustomInput';
 import { handleForgotPassword } from '../../api/services/userDataUpdateServices';
+import CustomHeader from '../../components/CustomHeader';
+import { common, colors, fonts, typography } from '../../theme';
 
 export default function ForgotPasswordScreen() {
   const router = useRouter();
@@ -42,23 +44,23 @@ export default function ForgotPasswordScreen() {
 
 
   return (
-    <View style={styles.container}>
-
-      <ImageBackground source={require('../../assets/enregistrement.png')} style={styles.bg} imageStyle={{ opacity: 0.05 }}>
-       
+    <View style={common.container}>  
         <SafeAreaView style={styles.content}>
           
           {/* Header avec bouton retour */}
-          <TouchableOpacity onPress={() => router.back()} style={{ alignSelf: 'flex-start' }}>
+          <TouchableOpacity onPress={() => router.push('/screens/Login')} style={{ alignSelf: 'flex-start', marginTop: 20 }}>
             <Ionicons name="arrow-back" size={24} color="#0a2d55" />
           </TouchableOpacity>
 
-          <Text style={styles.brand}>CROIRE & OBÉIR</Text>
+          <View style={styles.logo}>
+            <Text style={styles.title}>CROIRE & OBÉIR</Text>
+            <View style={styles.line} />
+          </View>
 
           <ScrollView showsVerticalScrollIndicator={false}>
-            <Text style={styles.heading}>Changement de mot de passe</Text>
-              
-               <CustomInput icon="mail-outline" placeholder="Adresse e-mail" 
+            
+               <Text style={[typography.heading,{marginBottom: 30}]}>Changement de mot de passe</Text>
+               <CustomInput icon="mail" placeholder="Adresse e-mail" 
                 value={userEmail.email}
                 onChangeText={(text) =>{ 
                   setUserEmail({...userEmail, email: text})
@@ -77,7 +79,7 @@ export default function ForgotPasswordScreen() {
 
           </ScrollView>
         </SafeAreaView>
-      </ImageBackground>
+      
     </View>
   );
 }
@@ -87,11 +89,14 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#fff' },
   bg: { flex: 1 },
   content: { flex: 1, padding: 26, backgroundColor: '#fff' },
+  logo: { marginTop: 55, alignItems: 'center', marginBottom: 35 },
+  title: { fontFamily: fonts.serifBold, fontStyle: 'normal', fontSize: 24, fontWeight: 'bold', letterSpacing: 1, color: '#0a2d55' },
+  line: { width: 40, height: 3, backgroundColor: colors.marone, marginTop: 5 },
   brand: { textAlign: 'center', marginVertical: 20, fontFamily: 'serif', fontStyle: 'normal', color: '#0a2d55', fontWeight: 'bold', letterSpacing: 1 },
   heading: { fontFamily: 'serif', color: '#0a2d55', fontSize: 26, fontWeight: '800', marginBottom: 30 },
   button: { height: 52, borderRadius: 18, overflow: 'hidden', marginTop: 30 },
   gradient: { flex: 1, justifyContent: 'center', alignItems: 'center' },
-  btnText: { color: '#fff', fontWeight: 'bold' },
+  btnText: { color: '#fff', fontWeight: 'bold', fontFamily: fonts.sansSemiBold, letterSpacing: 1 },
   link: { marginTop: 25, textAlign: 'center', color: '#666' },
   bold: { color: '#1565c0', fontWeight: 'bold' },
 });

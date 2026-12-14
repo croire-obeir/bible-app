@@ -16,11 +16,12 @@ import { useRouter } from 'expo-router';
 import { useFocusEffect } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
-import * as ImagePicker from 'expo-image-picker';
 import * as SecureStore from 'expo-secure-store';
 import { useTabBarScroll } from '../../../components/tab-bar-visibility';
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { handleNameEmailChange, handleDeleteAccount } from '../../../api/services/userDataUpdateServices';
+import { colors, fonts, typography, common } from '../../../theme';
+import CustomHeader from '../../../components/CustomHeader';
 
 const STORAGE_KEY = '@user_profile_data';
 
@@ -109,61 +110,37 @@ export default function ProfileScreen() {
   };
 
   const handleChangePassword = () => {
-    Alert.prompt(
-      "Changer le mot de passe",
-      "Entrez votre nouveau mot de passe :",
-      async (newPassword) => {
-        if (newPassword && newPassword.length >= 4) {
-          try {
-            const storedUsers = await AsyncStorage.getItem('@all_users');
-            let users = storedUsers ? JSON.parse(storedUsers) : [];
+    router.push('/screens/ForgotPassword');
+    // Alert.prompt(
+    //   "Changer le mot de passe",
+    //   "Entrez votre nouveau mot de passe :",
+    //   async (newPassword) => {
+    //     if (newPassword && newPassword.length >= 4) {
+    //       try {
+    //         const storedUsers = await AsyncStorage.getItem('@all_users');
+    //         let users = storedUsers ? JSON.parse(storedUsers) : [];
             
-            // Mise à jour dans la "base de données" globale
-            users = users.map((u: any) => 
-              u.email.toLowerCase() === userData.email.toLowerCase() 
-              ? { ...u, password: newPassword } 
-              : u
-            );
+    //         // Mise à jour dans la "base de données" globale
+    //         users = users.map((u: any) => 
+    //           u.email.toLowerCase() === userData.email.toLowerCase() 
+    //           ? { ...u, password: newPassword } 
+    //           : u
+    //         );
             
-            await AsyncStorage.setItem('@all_users', JSON.stringify(users));
-            Alert.alert("Succès", "Votre mot de passe a été mis à jour.");
-          } catch (e) {
-            Alert.alert("Erreur", "Impossible de mettre à jour le mot de passe.");
-          }
-        } else {
-          Alert.alert("Erreur", "Le mot de passe est trop court.");
-        }
-      },
-      "secure-text"
-    );
+    //         await AsyncStorage.setItem('@all_users', JSON.stringify(users));
+    //         Alert.alert("Succès", "Votre mot de passe a été mis à jour.");
+    //       } catch (e) {
+    //         Alert.alert("Erreur", "Impossible de mettre à jour le mot de passe.");
+    //       }
+    //     } else {
+    //       Alert.alert("Erreur", "Le mot de passe est trop court.");
+    //     }
+    //   },
+    //   "secure-text"
+    // );
   };
 
-  // const pickImage = async () => {
-  //   const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
-  //   if (status !== 'granted') {
-  //     Alert.alert("Permission refusée", "Accès galerie requis.");
-  //     return;
-  //   }
-
-  //   let result = await ImagePicker.launchImageLibraryAsync({
-  //     mediaTypes: ImagePicker.MediaTypeOptions.Images,
-  //     allowsEditing: true,
-  //     aspect: [1, 1],
-  //     quality: 1,
-  //   });
-
-  //   if (!result.canceled && result.assets && result.assets.length > 0) {
-  //     const newAvatar = result.assets[0].uri;
-  //     if (isEditing) {
-  //       setTempData({ ...tempData, avatar: newAvatar });
-  //     } else {
-  //       const newData = { ...userData, avatar: newAvatar };
-  //       setUserData(newData);
-  //       await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(newData));
-  //     }
-  //   }
-  // };
-
+  
   const saveChanges = async () => {
     const result = await handleNameEmailChange(userData.username, userData.email, userData.userId);
     if (result?.success) {
@@ -208,8 +185,8 @@ export default function ProfileScreen() {
   const menuItems = [
     { id: '2', title: 'Supprimer votre compte', icon: 'lock-closed-outline', onPress: handleDelete },
     { id: '3', title: 'Changer le mot de passe', icon: 'lock-closed-outline', onPress: handleChangePassword },
-    { id: '4', title: 'Gérer les préférences', icon: 'settings-outline', onPress: () => console.log('Prefs') },
-    { id: '5', title: 'Notifications', icon: 'notifications-outline', onPress: () => console.log('Notifs') },
+    // { id: '4', title: 'Gérer les préférences', icon: 'settings-outline', onPress: () => console.log('Prefs') },
+    // { id: '5', title: 'Notifications', icon: 'notifications-outline', onPress: () => console.log('Notifs') },
   ];
 
   const currentAvatar =  userData.avatar;
@@ -217,36 +194,34 @@ export default function ProfileScreen() {
   if (isLoading || !userData.email) {
     return (
       <View style={[styles.container, { justifyContent: 'center' }]}>
-        <ActivityIndicator size="large" color="#D4AF37" />
+        <ActivityIndicator size="large" color={colors.marone} />
       </View>
     );
   }
 
   return (
-    <View style={styles.container}>
-      <ImageBackground
-        source={require('../../../assets/enregistrement.png')}
-        style={styles.bg}
-        imageStyle={{ opacity: 0.05 }}
-      >
-        <SafeAreaView style={styles.header}>
-          <TouchableOpacity onPress={() => router.back()} style={styles.backButton}>
-            <Ionicons name="arrow-back" size={24} color="#0a2d55" />
-          </TouchableOpacity>
-          <Text style={styles.headerTitle}>Profil Utilisateur</Text>
-          <View style={styles.placeholder} />
-        </SafeAreaView>
+    <View style={common.container}>
+      <CustomHeader
+        left={{ icon: 'arrow-back', onPress: () => router.back() }} 
+        actions={[
+          { icon: 'person', label: 'Contact', },
+        ]}
+        />
 
         <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent} onScroll={handleTabBarScroll} scrollEventThrottle={16}>
+        <Text style={styles.pageTitle}>Votre Profil</Text>
+        <Text style={styles.intro}>
+          Gérez vos informations personnelles, vos préférences et la sécurité de votre compte.
+        </Text>
           
-          <LinearGradient colors={['#f4efe4', '#e7dcc6']} style={styles.profileCard}>
+          <LinearGradient colors={['#ad5354', colors.maroneTint]} style={styles.profileCard}>
             <View style={styles.avatarContainer}>
               <TouchableOpacity onPress={() => Alert.alert("Fonctionnalité à venir", "La modification de l'avatar sera disponible dans une future mise à jour.")}>
                 <View style={styles.avatar}>
                   {currentAvatar ? (
                     <Image source={{ uri: currentAvatar }} style={styles.avatarImage} />
                   ) : (
-                    <Ionicons name="person" size={60} color="#D4AF37" />
+                    <Ionicons name="person" size={60} color={colors.marone} />
                   )}
                 </View>
                 <View style={styles.editAvatarButton}>
@@ -275,7 +250,7 @@ export default function ProfileScreen() {
 
             <View style={styles.infoItem}>
               <View style={styles.infoContent}>
-                <Ionicons name="person-outline" size={20} color="#D4AF37" />
+                <Ionicons name="person" size={20} color={colors.marone} />
                 <View style={styles.infoText}>
                   <Text style={styles.infoLabel}>Nom complet</Text>
                   {isEditing ? (
@@ -293,7 +268,7 @@ export default function ProfileScreen() {
 
             <View style={styles.infoItem}>
               <View style={styles.infoContent}>
-                <Ionicons name="mail-outline" size={20} color="#D4AF37" />
+                <Ionicons name="mail" size={20} color={colors.marone} />
                 <View style={styles.infoText}>
                   <Text style={styles.infoLabel}>Email</Text>
                    {isEditing ? (
@@ -315,10 +290,10 @@ export default function ProfileScreen() {
             {menuItems.map((item) => (
               <TouchableOpacity key={item.id} style={styles.menuItem} onPress={item.onPress}>
                 <View style={styles.menuContent}>
-                  <Ionicons name={item.icon as any} size={20} color="#D4AF37" />
+                  <Ionicons name={item.icon as any} size={20} color={colors.marone} />
                   <Text style={styles.menuText}>{item.title}</Text>
                 </View>
-                <Ionicons name="chevron-forward" size={20} color="#1565c0" />
+                <Ionicons name="chevron-forward" size={20} color={colors.navy} />
               </TouchableOpacity>
             ))}
           </View>
@@ -338,7 +313,7 @@ export default function ProfileScreen() {
 
           <View style={styles.bottomPadding} />
         </ScrollView>
-      </ImageBackground>
+     
     </View>
   );
 }
@@ -346,39 +321,51 @@ export default function ProfileScreen() {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#fff' },
   bg: { flex: 1 },
-  header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 20, paddingVertical: 15, backgroundColor: '#f8f3e7' },
-  backButton: { padding: 5 },
-  headerTitle: { color: '#0a2d55', fontFamily: 'serif', fontStyle: 'normal', fontSize: 18, fontWeight: '700' },
-  placeholder: { width: 34 },
   scrollContent: { paddingHorizontal: 14, paddingTop: 16, paddingBottom: 100 },
   profileCard: { borderRadius: 18, padding: 25, alignItems: 'center', marginBottom: 20 },
   avatarContainer: { position: 'relative', marginBottom: 15 },
-  avatar: { width: 100, height: 100, borderRadius: 50, backgroundColor: '#fff', justifyContent: 'center', alignItems: 'center', borderWidth: 3, borderColor: '#D4AF37', overflow: 'hidden' },
+  avatar: { width: 100, height: 100, borderRadius: 50, backgroundColor: '#fff', justifyContent: 'center', alignItems: 'center', borderWidth: 3, borderColor: colors.marone, overflow: 'hidden' },
   avatarImage: { width: '100%', height: '100%' },
-  editAvatarButton: { position: 'absolute', bottom: 0, right: 0, width: 30, height: 30, borderRadius: 15, backgroundColor: '#D4AF37', justifyContent: 'center', alignItems: 'center' },
+  editAvatarButton: { position: 'absolute', bottom: 0, right: 0, width: 30, height: 30, borderRadius: 15, backgroundColor: colors.marone, justifyContent: 'center', alignItems: 'center' },
   userName: { fontSize: 22, fontWeight: '800', color: '#fff', marginBottom: 12 },
-  editProfileButton: { backgroundColor: '#D4AF37', paddingHorizontal: 24, paddingVertical: 10, borderRadius: 8 },
-  editProfileText: { color: '#0a2d55', fontWeight: '600' },
+  editProfileButton: { backgroundColor: colors.navy, paddingHorizontal: 24, paddingVertical: 10, borderRadius: 8 },
+  editProfileText: { color: '#fff', fontWeight: '600', fontFamily: fonts.sansSemiBold },
   actionButtonsRow: { flexDirection: 'row', gap: 10 },
   actionButton: { paddingHorizontal: 20, paddingVertical: 8, borderRadius: 8 },
   saveButton: { backgroundColor: '#27ae60' },
   cancelButton: { backgroundColor: '#e74c3c' },
-  actionButtonText: { color: '#fff', fontWeight: '600' },
+  actionButtonText: { color: '#fff', fontWeight: '600', fontFamily: fonts.sansSemiBold },
   section: { marginBottom: 20 },
-  sectionTitle: { fontSize: 14, fontWeight: '700', color: '#0a2d55', marginBottom: 12 },
-  infoItem: { flexDirection: 'row', backgroundColor: '#fff5df', padding: 16, borderRadius: 12, marginBottom: 10, borderLeftWidth: 0 },
+  sectionTitle: { fontSize: 14, fontWeight: '700', color: '#0a2d55', marginBottom: 12, fontFamily: fonts.sansSemiBold },
+  infoItem: { flexDirection: 'row', backgroundColor: '#fff', padding: 16, borderRadius: 12, marginBottom: 10, borderLeftWidth: 0 },
   infoContent: { flexDirection: 'row', alignItems: 'center', flex: 1 },
   infoText: { marginLeft: 15, flex: 1 },
-  infoLabel: { fontSize: 12, color: '#999' },
-  infoValue: { fontSize: 14, color: '#0a2d55', fontWeight: '600' },
-  inputField: { fontSize: 14, color: '#0a2d55', borderBottomWidth: 1, borderBottomColor: '#D4AF37' },
-  menuItem: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', backgroundColor: '#f4efe4', padding: 16, borderRadius: 12, marginBottom: 10 },
+  infoLabel: { fontSize: 12, color: '#999', fontFamily: fonts.sans },
+  infoValue: { fontSize: 14, color: '#0a2d55', fontWeight: '600', fontFamily: fonts.sansSemiBold },
+  inputField: { fontSize: 14, color: '#0a2d55', borderBottomWidth: 1, borderBottomColor: colors.marone, paddingVertical: 2, fontFamily: fonts.sansSemiBold },
+  menuItem: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', backgroundColor: colors.maroneTint2, padding: 16, borderRadius: 12, marginBottom: 10 },
   menuContent: { flexDirection: 'row', alignItems: 'center' },
-  menuText: { fontSize: 14, color: '#0a2d55', fontWeight: '600', marginLeft: 15 },
-  aboutItem: { backgroundColor: '#fff', padding: 14, borderRadius: 12, marginBottom: 10 },
-  aboutText: { fontSize: 14, color: '#1565c0' },
+  menuText: { fontSize: 14, color: '#0a2d55', fontWeight: '600', marginLeft: 15, fontFamily: fonts.sansSemiBold },
+  aboutItem: { backgroundColor: '#fff', padding: 14, borderRadius: 12, marginBottom: 10,  },
+  aboutText: { fontSize: 14, color: colors.navyMuted, fontFamily: fonts.sansSemiBold },
   logoutButton: { borderRadius: 12, overflow: 'hidden', marginTop: 10 },
   logoutGradient: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center', paddingVertical: 16, gap: 10 },
-  logoutText: { color: '#fff', fontSize: 16, fontWeight: '700' },
+  logoutText: { color: '#fff', fontSize: 16, fontWeight: '700', fontFamily: fonts.sansSemiBold },
   bottomPadding: { height: 20 },
+  pageTitle: {
+    textAlign: 'center',
+    fontFamily: fonts.serifBold,
+    fontSize: 28,
+    lineHeight: 34,
+    color: colors.navy,
+    marginBottom: 8,
+  },
+  intro: {
+    textAlign: 'center',
+    color: '#687080',
+    fontSize: 14,
+    lineHeight: 21,
+    marginBottom: 20,
+    fontFamily: fonts.serif,
+  },
 });
