@@ -76,7 +76,7 @@ export const common = StyleSheet.create({
   },
 
   bottomSpace: {
-    height: 10,
+    height: 100,
   },
 
   // ---------- Page heading block ----------

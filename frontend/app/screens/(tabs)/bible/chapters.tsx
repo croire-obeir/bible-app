@@ -217,7 +217,7 @@ export default function ChaptersScreen() {
             </View>
             ))}
           </View>
-          <View style={styles.bottomSpacer} />
+          
         </ScrollView>
       ) : (
         // Blank fallback display space shown for alternate chapters

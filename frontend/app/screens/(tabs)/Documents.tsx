@@ -591,7 +591,7 @@ export default function DocumentsScreen() {
           </View>
         ) : null}
 
-        <View style={styles.bottomPadding} />
+        
       </ScrollView>
     );
   };

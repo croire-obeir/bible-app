@@ -760,7 +760,7 @@ useEffect(() => {
             </Text>
           )}
 
-        <View style={styles.bottomPadding} />
+        
       </ScrollView>
     </View>
   );

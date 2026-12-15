@@ -777,7 +777,7 @@ export default function AudiosScreen() {
             </Text>
           )}
 
-        <View style={styles.bottomPadding} />
+        
       </ScrollView>
     </View>
   );

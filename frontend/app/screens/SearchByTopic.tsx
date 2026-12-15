@@ -225,7 +225,7 @@ export default function SearchByTopicScreen() {
             )}
           </View>
         )}
-        <View style={styles.bottomSpacer} />
+       
       </ScrollView>
 
       {/* Navigation inférieure

@@ -189,7 +189,7 @@ export default function ContactScreen() {
               </TouchableOpacity>
             </View>
 
-            <View style={styles.bottomPadding} />
+            
           </ScrollView>
         </KeyboardAvoidingView>
     </View>
