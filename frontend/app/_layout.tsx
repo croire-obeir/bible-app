@@ -22,7 +22,7 @@ import { Inter_400Regular, Inter_600SemiBold } from '@expo-google-fonts/inter';
 import * as SplashScreen from 'expo-splash-screen';
 
 const ONBOARDING_KEY = 'hasCompletedOnboarding';
-const STARTUP_ANIMATION_HTML = require('../assets/images/Croire & Obéir – Animation de démarrage (1).html');
+const STARTUP_ANIMATION_HTML = require('../assets/images/startup-animation.html');;
 
 function StartupAnimation() {
   const [animationUri, setAnimationUri] = useState<string | null>(null);
