@@ -1,13 +1,13 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, StyleSheet, ImageBackground, ScrollView, TouchableOpacity, ActivityIndicator } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity, ActivityIndicator } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import CustomHeader from '../../../../components/CustomHeader';
 import { useSQLiteContext } from 'expo-sqlite';
-import AppDrawer from '../../../../components/AppDrawer';
-import Header from '../../../../components/CustomHeader';
+import VersionDropdownMenu from '../../../../components/VersionDropdownMenu';
 import { useTabBarScroll } from '../../../../components/tab-bar-visibility';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import {colors, common, typography, spacing, radius} from '../../../../theme'
 
 const SELECTED_BIBLE_VERSION_KEY = '@croire_obeir/selected_bible_version';
 
@@ -116,15 +116,9 @@ export default function BibleScreen() {
   };
 
   return (
-    <View style={styles.container}>
-      <ImageBackground source={require('../../../../assets/enregistrement.png')} style={styles.bg} imageStyle={{ opacity: 0.05 }}>
-
-        <Header
-          leftIcon="globe-outline"
-          leftOnPress={() => setDrawerVisible(true)}
-          title={selectedVersion === 'LSG' ? 'LSG 1910' : selectedVersion === 'LA_SEMEUR' ? 'La Semeur' : selectedVersion}
-          rightIcon="search"
-          rightOnPress={() => router.push('/screens/SearchByTopic')}
+    <View style={common.container}>
+        <CustomHeader 
+        left={{ icon: 'arrow-back', onPress: () => router.push('/screens/(tabs)/Home') }}
         />
 
         {loading ? (
@@ -157,7 +151,7 @@ export default function BibleScreen() {
                 <Text style={[styles.toggleText, activeTestament === 'OT' && styles.activeToggleText]}>
                   Ancien Testament
                 </Text>
-                {activeTestament === 'OT' && <View style={styles.activeDot} />}
+               
               </TouchableOpacity>
 
               <TouchableOpacity
@@ -168,60 +162,43 @@ export default function BibleScreen() {
                 <Text style={[styles.toggleText, activeTestament === 'NT' && styles.activeToggleText]}>
                   Nouveau{'\n'}Testament
                 </Text>
-                {activeTestament === 'NT' && <View style={styles.activeDot} />}
+                
               </TouchableOpacity>
             </View>
 
-            <Text style={styles.collectionTitle}>
+            <Text style={typography.heading}>
               {activeTestament === 'OT' ? 'Le Pentateuque' : 'Le Nouveau Testament'}
             </Text>
-            <Text style={styles.collectionDescription}>
+            <Text style={[typography.textMedium, { marginBottom: 20, marginTop:10 }]}>
               {activeTestament === 'OT' 
                 ? 'Les cinq livres de Moïse, fondant la loi et l’histoire des origines du peuple de l’alliance.' 
                 : 'Les livres qui racontent la vie de Jésus et l’histoire de l’Église.'}
             </Text>
 
             {/* Books List */}
-            <View style={styles.booksContainer}>
-              {filteredBooks.map((book) => (
-                <TouchableOpacity
-                  key={book.id}
-                  style={styles.bookCard}
-                  onPress={() => handleBookPress(book.id, book.name, book.chapter_count)}
-                  activeOpacity={0.7}
-                >
-                  <View style={styles.bookHeaderRow}>
-                    <Ionicons name="book-outline" size={22} color="#b3aa99" />
-                    <Text style={styles.bookIndex}>LIVRE {book.id}</Text>
-                  </View>
+           <View style={styles.booksContainer}>
+                {filteredBooks.map((book) => (
+                  <TouchableOpacity
+                    key={book.id}
+                    style={common.listCard}
+                    onPress={() => handleBookPress(book.id, book.name, book.chapter_count)}
+                    activeOpacity={0.7}
+                  >
+                    <Text style={[typography.subheading, styles.bookName]}>{book.name}</Text>
 
-                  <Text style={styles.bookName}>{book.name}</Text>
-
-                  <View style={styles.bookFooterRow}>
-                    <Text style={styles.bookChapters}>
-                      {book.chapter_count} {book.chapter_count > 1 ? 'Chapitres' : 'Chapitre'}
-                    </Text>
-                    {book.id === 1 && (
-                      <View style={styles.bookArrow}>
-                        <Ionicons name="arrow-forward" size={18} color="#000" />
-                      </View>
-                    )}
-                  </View>
-                </TouchableOpacity>
-              ))}
-            </View>
+                    <View style={common.badge}>
+                      <Text style={typography.badge}>
+                        {book.chapter_count} {book.chapter_count > 1 ? 'chapitres' : 'chapitre'}
+                      </Text>
+                    </View>
+                  </TouchableOpacity>
+                ))}
+              </View>
 
             <View style={styles.bottomPadding} />
           </ScrollView>
         )}
       
-      </ImageBackground>
-      <AppDrawer 
-      visible={drawerVisible} 
-      onClose={() => setDrawerVisible(false)} 
-      selectedVersion={selectedVersion}
-      setSelectedVersion={handleVersionChange}
-      />
     </View>
   );
 }
@@ -263,20 +240,20 @@ const styles = StyleSheet.create({
     padding: 5,
     marginBottom: 24,
   },
+  
   toggleTab: {
-    flex: 1,
-    paddingVertical: 14,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: 25,
+  flex: 1,
+  alignItems: 'center',
+  justifyContent: 'center',
+  paddingVertical: 10,
+  borderRadius: radius.lg,
+  borderWidth: 1,
+  borderColor: 'transparent',        // reserves the border space so the tab doesn't jump when active
   },
+
   activeToggleTab: {
-    backgroundColor: '#fff',
-    elevation: 2,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.08,
-    shadowRadius: 4,
+  backgroundColor: colors.maroneTint,   // #7E0C0E1A, same as the badge
+  borderColor: colors.maroneBorder,     // #7E0C0E33
   },
   toggleText: {
     fontSize: 15,
@@ -285,16 +262,9 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   activeToggleText: {
-    color: '#0d254c',
-    fontWeight: '700',
+    color: colors.marone,
   },
-  activeDot: {
-    width: 5,
-    height: 5,
-    borderRadius: 2.5,
-    backgroundColor: '#a37e2c',
-    marginTop: 4,
-  },
+ 
 
   // Titles
   collectionTitle: { 
@@ -317,7 +287,7 @@ const styles = StyleSheet.create({
     gap: 16, 
   },
   bookCard: {
-    backgroundColor: '#f8f4e9',
+    backgroundColor: colors.white,
     borderRadius: 16,
     padding: 20,
     justifyContent: 'space-between',
@@ -329,7 +299,7 @@ const styles = StyleSheet.create({
     marginBottom: 6,
   },
   bookIndex: { 
-    color: '#8c6d23', 
+    color: colors.marone, 
     fontSize: 13, 
     fontWeight: '800', 
     letterSpacing: 0.8,
@@ -338,11 +308,8 @@ const styles = StyleSheet.create({
   
   
   bookName: {
-    fontFamily: 'serif',
-    fontSize: 32,
-    fontWeight: '500',
-    color: '#0a2d55',
-    marginBottom: 10,
+    flex: 1,          // lets long names wrap instead of pushing the pill out
+    marginRight: 12,
   },
   bookFooterRow: {
     flexDirection: 'row',
@@ -377,5 +344,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 40,
     lineHeight: 22,
   },
+
+   
   
 });

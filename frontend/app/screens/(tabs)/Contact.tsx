@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import {
   Alert,
-  ImageBackground,
   KeyboardAvoidingView,
   Linking,
   Platform,
@@ -13,9 +12,10 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
-import Header from '../../../components/CustomHeader';
-import CustomInput from '../../../components/CustomInput';
+import CustomHeader from '../../../components/CustomHeader';
 import { useTabBarScroll } from '../../../components/tab-bar-visibility';
+import { colors, common, fonts, typography } from '../../../theme';
+import { useRouter } from 'expo-router';
 
 const WHATSAPP_PHONE_NUMBER_1 = process.env.EXPO_PUBLIC_WHATSAPP_NUMBER_1?? '';
 const WHATSAPP_PHONE_NUMBER_2 = process.env.EXPO_PUBLIC_WHATSAPP_NUMBER_2?? '';
@@ -63,6 +63,7 @@ async function openWhatsApp(phoneNumber: string) {
 }
 
 export default function ContactScreen() {
+  const router = useRouter();
   const handleTabBarScroll = useTabBarScroll();
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
@@ -90,13 +91,13 @@ export default function ContactScreen() {
   };
 
   return (
-    <View style={styles.container}>
-      <ImageBackground
-        source={require('../../../assets/enregistrement.png')}
-        style={styles.bg}
-        imageStyle={{ opacity: 0.05 }}
-      >
-        <Header title="Contact" />
+    <View style={common.container}>
+       <CustomHeader
+            left={{ icon: 'arrow-back', onPress: () => router.back() }} 
+            actions={[
+              { icon: 'chatbubble-ellipses', label: 'Contact', },
+            ]}
+           />
 
         <KeyboardAvoidingView
           style={styles.flex}
@@ -164,7 +165,7 @@ export default function ContactScreen() {
             <View style={styles.card}>
               <View style={styles.cardHeader}>
                 <View style={styles.iconWrap}>
-                  <Ionicons name="mail-outline" size={22} color="#0a2d55" />
+                  <Ionicons name="mail-outline" size={22} color={colors.marone} />
                 </View>
                 <View style={styles.cardHeaderText}>
                   <Text style={styles.cardTitle}>Contactez-nous par e-mail</Text>
@@ -188,10 +189,9 @@ export default function ContactScreen() {
               </TouchableOpacity>
             </View>
 
-            <View style={styles.bottomPadding} />
+            
           </ScrollView>
         </KeyboardAvoidingView>
-      </ImageBackground>
     </View>
   );
 }
@@ -203,10 +203,10 @@ const styles = StyleSheet.create({
   scrollContent: { paddingHorizontal: 16, paddingTop: 16, paddingBottom: 160 },
   pageTitle: {
     textAlign: 'center',
-    fontFamily: Platform.select({ ios: 'Georgia', android: 'serif', default: 'serif' }),
+    fontFamily: fonts.serifBold,
     fontSize: 28,
     lineHeight: 34,
-    color: '#0a2d55',
+    color: colors.navy,
     marginBottom: 8,
   },
   intro: {
@@ -215,6 +215,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
     lineHeight: 21,
     marginBottom: 20,
+    fontFamily: fonts.serif,
   },
   card: {
     backgroundColor: '#fff',
@@ -240,15 +241,18 @@ const styles = StyleSheet.create({
     width: 48,
     height: 48,
     borderRadius: 24,
-    backgroundColor: '#e7edf7',
+    backgroundColor: colors.maroneTint2,
     justifyContent: 'center',
     alignItems: 'center',
+    borderWidth: 1,
+    borderColor: colors.maroneBorder2,
   },
   whatsappIconWrap: {
     backgroundColor: '#e8f8ee',
+    borderColor: '#c8e6d9',
   },
   cardTitle: {
-    fontFamily: Platform.select({ ios: 'Georgia', android: 'serif', default: 'serif' }),
+    fontFamily: fonts.sansSemiBold,
     fontSize: 18,
     lineHeight: 24,
     color: '#0a2d55',
@@ -259,6 +263,7 @@ const styles = StyleSheet.create({
     lineHeight: 19,
     color: '#687080',
     marginBottom: 4,
+    fontFamily: fonts.serif,
   },
   
   
@@ -278,7 +283,8 @@ const styles = StyleSheet.create({
   whatsappButton: {
     height: 52,
     borderRadius: 18,
-    backgroundColor: '#25D366',
+    // backgroundColor: '#25D366',
+    backgroundColor: colors.marone,
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
@@ -288,8 +294,9 @@ const styles = StyleSheet.create({
     color: '#fff',
     fontWeight: 'bold',
     letterSpacing: 0.3,
+    fontFamily: fonts.sansSemiBold,
   },
-  bottomPadding: { height: 20 },
+  bottomPadding: { height: 0 },
   whatsappButtons: {
     gap: 10,
   },

@@ -14,8 +14,12 @@ import { Asset } from 'expo-asset';
 import { WebView } from 'react-native-webview';
 
 import { restoreSession } from '../api/services/authServices';
-import {NotificationProvider} from '../components/notification-context';
+import AppProviders from '@/context/AppProviders';
 import { registerInstallation } from '../api/services/installationService';
+import { useFonts, Lora_400Regular, Lora_700Bold } from '@expo-google-fonts/lora';
+import { Inter_400Regular, Inter_600SemiBold } from '@expo-google-fonts/inter';
+
+import * as SplashScreen from 'expo-splash-screen';
 
 const ONBOARDING_KEY = 'hasCompletedOnboarding';
 const STARTUP_ANIMATION_HTML = require('../assets/images/Croire & Obéir – Animation de démarrage (1).html');
@@ -122,12 +126,28 @@ function StartupAuth() {
   return null;
 }
 
+SplashScreen.preventAutoHideAsync();
+
 export default function RootLayout() {
   const colorScheme = 'light';
 
   useEffect(() => {
     registerInstallation();
   }, []);
+
+
+  const [loaded] = useFonts({
+    Lora_400Regular,
+    Lora_700Bold,
+    Inter_400Regular,
+    Inter_600SemiBold,
+  });
+
+  useEffect(() => {
+    if (loaded) SplashScreen.hideAsync();
+  }, [loaded]);
+
+  if (!loaded) return null;
 
   return (
     <ThemeProvider
@@ -158,7 +178,7 @@ export default function RootLayout() {
           }}
           useSuspense
         >
-          <NotificationProvider>
+          <AppProviders>
             <StartupAuth />
 
             <Stack
@@ -180,7 +200,7 @@ export default function RootLayout() {
               <Stack.Screen name="screens/SearchByTopic" />
             </Stack>
             <StartupAnimation />
-          </NotificationProvider>
+          </AppProviders>
         </SQLiteProvider>
       </Suspense>
 

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, TextInput, TouchableOpacity, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { colors } from '../theme';
 
 // 1. Définition des types attendus (Props)
 type Props = {
@@ -33,11 +34,11 @@ export default function CustomInput({
 
   return (
     <View style={styles.container}>
-      <Ionicons name={icon} size={20} color="#AA8418" style={styles.icon} />
+      <Ionicons name={icon} size={20} color={colors.marone} style={styles.icon} />
       
       <TextInput
         placeholder={placeholder}
-        placeholderTextColor="#999"
+        placeholderTextColor="#a8a7a7"
         // Si ce n'est pas un champ mot de passe, secureTextEntry doit toujours être false
         secureTextEntry={isPassword ? secure : false} 
         style={styles.input}

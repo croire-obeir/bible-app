@@ -7,15 +7,13 @@ import {
   ScrollView,
   TouchableOpacity,
   Alert,
-  TextInput,
   ActivityIndicator,
   RefreshControl,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTabBarScroll } from '../../../components/tab-bar-visibility';
 import * as WebBrowser from 'expo-web-browser';
-import AppDrawer from '../../../components/AppDrawer';
-import Header from '../../../components/CustomHeader';
+import { useRouter } from 'expo-router';
 import {
   buildR2DocumentUrl,
   fetchDocumentManifest,
@@ -24,6 +22,9 @@ import {
   type ManifestCategory,
   type ManifestDocument,
 } from '../../../api/services/documentManifestServices';
+
+import { colors, common, fonts, typography } from '@/theme';
+import CustomHeader from '@/components/CustomHeader';
 
 
 
@@ -88,6 +89,8 @@ export default function DocumentsScreen() {
     useState(ALL_CATEGORIES_ID);
 
   const [folderPath, setFolderPath] = useState<string[]>([]);
+
+  const router = useRouter();
 
   const loadManifest = useCallback(async (isRefresh = false) => {
     setErrorMessage(null);
@@ -274,12 +277,21 @@ export default function DocumentsScreen() {
     setFolderPath((current) => current.slice(0, depth));
   }, []);
 
+
+  
+
+
   const renderContent = () => {
+    const filterItems = sortedCategories.map((category) => ({
+      id: category.id,
+      name: category.name.trim() || category.name,
+    }));
+
     if (isLoading) {
       return (
-        <View style={styles.centeredState}>
+        <View style={[styles.centeredState,typography.textSmall]}>
           <ActivityIndicator size="large" color="#0a2d55" />
-          <Text style={styles.stateText}>
+          <Text style={typography.textSmall}>
             Chargement des documents...
           </Text>
         </View>
@@ -288,7 +300,7 @@ export default function DocumentsScreen() {
 
     if (errorMessage) {
       return (
-        <View style={styles.centeredState}>
+        <View style={[styles.centeredState,typography.textSmall]}>
           <Ionicons
             name="cloud-offline-outline"
             size={42}
@@ -312,7 +324,7 @@ export default function DocumentsScreen() {
 
     if (!hasAnyDocuments) {
       return (
-        <View style={styles.centeredState}>
+        <View style={[styles.centeredState,typography.textSmall]}>
           <Ionicons
             name="documents-outline"
             size={42}
@@ -342,64 +354,68 @@ export default function DocumentsScreen() {
           />
         }
       >
-        <Text style={styles.pageTitle}>
+
+        {/* Page introduction */}
+        <View style={common.eyebrowRow}>
+          <View style={common.eyebrowLine} />
+          <Text style={common.eyebrow}>LISER & MÉDITER</Text>
+        </View>
+
+        <Text style={typography.heading}>
           Bibliothèque de{'\n'}Documents
         </Text>
 
-        <Text style={styles.intro}>
+        <Text style={typography.textMedium}>
           Explorez notre collection de ressources, études et ouvrages
           pour approfondir votre foi.
         </Text>
+
+        <View style={common.sectionHeading}>
+          <View>
+            <Text style={typography.subheading}>
+              Explorer par thème
+            </Text>
+            <Text style={typography.textSmall}>
+              Trouvez une voix qui vous inspire
+            </Text>
+          </View>
+
+          <View style={styles.headingIcon}>
+            <Ionicons
+              name="headset-outline"
+              size={18}
+              color="#A88632"
+            />
+          </View>
+        </View>
+        
 
         {/* Category filters with document counts */}
         <ScrollView
           horizontal
           showsHorizontalScrollIndicator={false}
-          contentContainerStyle={styles.filters}
+          contentContainerStyle={common.categoryList}
         >
-          <TouchableOpacity
-            style={[
-              styles.filter,
-              selectedCategoryId === ALL_CATEGORIES_ID &&
-              styles.activeFilter,
-            ]}
-            onPress={() => handleSelectCategory(ALL_CATEGORIES_ID)}
-            activeOpacity={0.85}
-          >
-            <Text
-              style={[
-                styles.filterText,
-                selectedCategoryId === ALL_CATEGORIES_ID &&
-                styles.activeFilterText,
-              ]}
-            >
-              Tout ({totalDocumentCount})
-            </Text>
-          </TouchableOpacity>
-
-          {sortedCategories.map((category) => {
-            const isActive = selectedCategoryId === category.id;
-            const categoryName =
-              category.name.trim() || category.name;
+          {filterItems.map((item) => {
+            const active = selectedCategoryId === item.id;
 
             return (
               <TouchableOpacity
-                key={category.id}
-                style={[
-                  styles.filter,
-                  isActive && styles.activeFilter,
-                ]}
-                onPress={() => handleSelectCategory(category.id)}
-                activeOpacity={0.85}
+                key={item.id}
+                onPress={() => handleSelectCategory(item.id)}
+                style={[common.categoryChip, active && common.categoryChipActive]}
+                activeOpacity={0.8}
               >
                 <Text
-                  style={[
-                    styles.filterText,
-                    isActive && styles.activeFilterText,
-                  ]}
+                  style={[common.categoryText, active && common.categoryTextActive]}
+                  numberOfLines={1}
                 >
-                  {categoryName} ({category.documents.length})
+                  {item.name}
                 </Text>
+
+                {active && (
+                  <Ionicons name="checkmark-circle" size={15} color={colors.goldLight} />
+                )}
               </TouchableOpacity>
             );
           })}
@@ -537,7 +553,7 @@ export default function DocumentsScreen() {
                 <Ionicons
                   name="document-text-outline"
                   size={22}
-                  color="#AA8418"
+                  color={colors.marone}
                 />
               </View>
 
@@ -546,7 +562,7 @@ export default function DocumentsScreen() {
                   {item.categoryName.toUpperCase()}
                 </Text>
 
-                <Text style={styles.itemTitle}>{item.title}</Text>
+                <Text style={typography.textMediumNavy}>{item.title}</Text>
 
                 {item.subcategory ? (
                   <Text style={styles.itemMeta} numberOfLines={2}>
@@ -575,26 +591,21 @@ export default function DocumentsScreen() {
           </View>
         ) : null}
 
-        <View style={styles.bottomPadding} />
+        
       </ScrollView>
     );
   };
 
   return (
-    <View style={styles.container}>
-      <ImageBackground
-        source={require('../../../assets/enregistrement.png')}
-        style={styles.bg}
-        imageStyle={{ opacity: 0.05 }}
-      >
-        <Header title="Documents" />
-        {renderContent()}
-      </ImageBackground>
-
-      <AppDrawer
-        visible={drawerVisible}
-        onClose={() => setDrawerVisible(false)}
+    <View style={common.container}>
+      <CustomHeader
+      left={{ icon: 'arrow-back', onPress: () => router.back() }} 
+      actions={[
+        { icon: 'folder-open', label: 'Documents', },
+      ]}
       />
+        {renderContent()}
+
     </View>
   );
 }
@@ -605,7 +616,7 @@ const styles = StyleSheet.create({
   bg: { flex: 1 },
   header: { height: 100, backgroundColor: '#c7ba9d', paddingHorizontal: 14, paddingTop: 20, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   headerTitle: { color: '#233A59', fontFamily: 'serif', fontStyle: 'normal', fontSize: 25, fontWeight: '700' },
-  scrollContent: { paddingHorizontal: 12, paddingTop: 13, paddingBottom: 160 },
+  scrollContent: { paddingHorizontal: 20, paddingTop: 20, paddingBottom: 130 },
   pageTitle: { textAlign: 'center', fontFamily: 'serif', fontSize: 30, lineHeight: 36, color: '#0a2d55', marginTop: 18, marginBottom: 10 },
   intro: { textAlign: 'center', color: '#687080', fontSize: 13, lineHeight: 19, marginBottom: 16 },
   searchBox: { height: 46, borderRadius: 23, backgroundColor: '#e9e9ea', flexDirection: 'row', alignItems: 'center', paddingHorizontal: 15, gap: 9 },
@@ -619,7 +630,7 @@ const styles = StyleSheet.create({
   left: { flexDirection: 'row', alignItems: 'flex-start', gap: 12, flex: 1, paddingRight: 8 },
   iconWrap: { width: 44, height: 44, borderRadius: 22, backgroundColor: '#e7edf7', justifyContent: 'center', alignItems: 'center' },
   textWrap: { flex: 1 },
-  category: { color: '#9c7a1a', fontSize: 10, fontWeight: '700', marginBottom: 5 },
+  category: { color: colors.marone, fontSize: 10, fontWeight: '700', marginBottom: 5 },
   itemTitle: { fontFamily: 'serif', fontSize: 17, lineHeight: 23, color: '#0a2d55' },
   itemMeta: { marginTop: 7, fontSize: 12, color: '#777', lineHeight: 18 },
   cardArrow: { width: 35, height: 35, borderRadius: 18, backgroundColor: '#f0f3f7', alignItems: 'center', justifyContent: 'center' },
@@ -629,8 +640,21 @@ const styles = StyleSheet.create({
   stateText: { fontSize: 13, color: '#687080', textAlign: 'center', lineHeight: 19 },
   retryButton: { marginTop: 8, backgroundColor: '#092d6b', borderRadius: 18, paddingHorizontal: 20, height: 36, justifyContent: 'center' },
   retryText: { color: '#fff', fontSize: 13, fontWeight: '600' },
-  backRow: { flexDirection: 'row', alignItems: 'center', gap: 4, marginBottom: 12 },
+  backRow: { flexDirection: 'row', alignItems: 'center', gap: 4, marginBottom: 18, marginTop:18 },
   backText: { color: '#0a2d55', fontSize: 13, fontWeight: '600' },
   backFolder: { flex: 1, color: '#8a99ad', fontSize: 12 },
   emptyList: { paddingVertical: 24, alignItems: 'center' },
+  headingIcon: { width: 36, height: 36, borderRadius: 12, backgroundColor: '#F1EBDD', alignItems: 'center', justifyContent: 'center' },
+  categoryCount: {
+  minWidth: 20,
+  height: 20,
+  borderRadius: 10,
+  paddingHorizontal: 6,
+  alignItems: 'center',
+  justifyContent: 'center',
+  backgroundColor: colors.navyTint,
+  },
+  categoryCountActive: {
+    backgroundColor: colors.goldLight,
+}, 
 });

@@ -12,7 +12,9 @@ import {
 import { Ionicons } from '@expo/vector-icons';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useRouter } from 'expo-router';
-import AppDrawer from '../../components/AppDrawer';
+import CustomInput from '../../components/CustomInput';
+import { colors, fonts, typography, common } from '../../theme';
+import CustomHeader from '@/components/CustomHeader';
 
 interface SuggestionResult {
   word: string;
@@ -101,23 +103,21 @@ export default function SearchByTopicScreen() {
   };
 
   return (
-    <View style={styles.container}>
+    <View style={common.container}>
       {/* En-tête principal */}
-      <View style={styles.appHeader}>
-        <TouchableOpacity onPress={() => setDrawerVisible(true)}>
-          <Ionicons name="menu" size={24} color="#0a2d55" />
-        </TouchableOpacity>
-        <Text style={styles.appTitle}>Croire & Obéir</Text>
-        <TouchableOpacity onPress={() => {}}>
-          <Ionicons name="search" size={22} color="#0a2d55" />
-        </TouchableOpacity>
-      </View>
+      <CustomHeader 
+      left={{ icon: 'arrow-back', onPress: () => router.back() }} 
+      />
 
       <ScrollView contentContainerStyle={styles.scrollContent} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
         {/* En-tête de la page */}
         <View style={styles.heroContent}>
-          <Text style={styles.pageTitle}>Explorer</Text>
-          <Text style={styles.intro}>Que cherchez-vous dans Sa Parole{`\n`}aujourd&apos;hui?</Text>
+          <Text style={typography.heading}>
+            Explorer
+          </Text>
+          <Text style={[typography.textMedium, { marginBottom: 20, marginTop: 10 }]}>
+            Que cherchez-vous dans Sa Parole{`\n`}aujourd&apos;hui?
+          </Text>
         </View>
 
         {/* Barre de recherche */}
@@ -155,7 +155,7 @@ export default function SearchByTopicScreen() {
           <View>
             {searchQuery.length === 0 && (
               <>
-                <Text style={styles.themeTitle}>Thèmes Sacrés</Text>
+                <Text style={[typography.subheading,{marginBottom: 20}]}>Thèmes Sacrés</Text>
                 
                 {/* Carte Amour */}
                 <TouchableOpacity style={styles.themeCard} activeOpacity={0.9} onPress={() => handleSelectSuggestion('amour')}>
@@ -192,9 +192,9 @@ export default function SearchByTopicScreen() {
                 style={styles.suggestionRow}
                 onPress={() => handleSelectSuggestion(item.word)}
               >
-                <Ionicons name="trending-up-outline" size={18} color="#8a99ad" style={styles.rowIcon} />
+                <Ionicons name="trending-up" size={18} color="#8a99ad" style={styles.rowIcon} />
                 <Text style={styles.suggestionText}>{item.word}</Text>
-                <Ionicons name="chevron-forward" size={16} color="#cbd5e1" />
+                <Ionicons name="chevron-forward" size={16} color={colors.marone} />
               </TouchableOpacity>
             ))}
           </View>
@@ -208,7 +208,7 @@ export default function SearchByTopicScreen() {
             {verses.map((verse) => (
               <View key={verse.canonical_id} style={styles.verseCard}>
                 <View style={styles.verseHeader}>
-                  <Ionicons name="book-outline" size={16} color="#D4AF37" />
+                  <Ionicons name="book-outline" size={16} color={colors.marone} />
                   <Text style={styles.verseRef}>
                     {verse.book_name} {verse.chapter}:{verse.verse_num}
                   </Text>
@@ -225,10 +225,10 @@ export default function SearchByTopicScreen() {
             )}
           </View>
         )}
-        <View style={styles.bottomSpacer} />
+       
       </ScrollView>
 
-      {/* Navigation inférieure */}
+      {/* Navigation inférieure
       <View style={styles.bottomNav}>
         <TouchableOpacity style={styles.navItem} onPress={() => router.replace('/screens/(tabs)/Home')}>
           <Ionicons name="book-outline" size={20} color="#0a2d55" />
@@ -246,10 +246,10 @@ export default function SearchByTopicScreen() {
         <TouchableOpacity style={styles.navItem} onPress={() => router.replace('/screens/(tabs)/Profile')}>
           <Ionicons name="person-outline" size={20} color="#8da0ba" />
           <Text style={styles.navText}>PROFILE</Text>
-        </TouchableOpacity>
-      </View>
+        </TouchableOpacity> 
+      </View>*/}
 
-      <AppDrawer visible={drawerVisible} onClose={() => setDrawerVisible(false)} />
+     
     </View>
   );
 }
@@ -259,21 +259,7 @@ const styles = StyleSheet.create({
     flex: 1, 
     backgroundColor: '#fff' 
   },
-  appHeader: { 
-    height: 60, 
-    backgroundColor: '#f8f2e7', 
-    paddingHorizontal: 20, 
-    flexDirection: 'row', 
-    justifyContent: 'space-between', 
-    alignItems: 'center' 
-  },
-  appTitle: { 
-    fontFamily: 'serif', 
-    fontStyle: 'normal',
-    fontSize: 22, 
-    fontWeight: '700',
-    color: '#0a2d55' 
-  },
+  
   heroContent: { 
     paddingHorizontal: 6, 
     paddingTop: 16, 
@@ -350,7 +336,7 @@ const styles = StyleSheet.create({
   },
   themeName: { 
     color: '#fff', 
-    fontFamily: 'serif', 
+    fontFamily: fonts.serif, 
     fontSize: 28, 
     fontWeight: '700',
     marginBottom: 10,
@@ -414,7 +400,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: 16,
     borderBottomWidth: 1,
-    borderBottomColor: '#f1f5f9',
+    borderBottomColor: '#8a99ad',
   },
   rowIcon: {
     marginRight: 14,
@@ -423,14 +409,15 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: 16,
     color: '#334155',
-    fontWeight: '500',
+    fontFamily: fonts.sansSemiBold,
   },
 
   resultSummary: {
-    fontSize: 14,
+    fontSize: 12,
     color: '#64748b',
     fontWeight: '600',
     marginBottom: 16,
+    fontFamily: fonts.serifBold,
   },
   verseCard: {
     backgroundColor: '#fff',
@@ -452,14 +439,16 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
   verseRef: {
-    fontSize: 15,
+    fontSize: 14,
     fontWeight: '700',
     color: '#0a2d55',
+    fontFamily: fonts.serifBold
   },
   verseText: {
-    fontSize: 15,
+    fontSize: 14,
     color: '#334155',
     lineHeight: 24,
+    fontFamily: fonts.serif
   },
 
   centeredState: {
@@ -471,7 +460,7 @@ const styles = StyleSheet.create({
     marginTop: 12,
     fontSize: 15,
     color: '#94a3b8',
-    fontWeight: '500',
+    fontFamily: fonts.serif,
     textAlign: 'center',
   },
 });

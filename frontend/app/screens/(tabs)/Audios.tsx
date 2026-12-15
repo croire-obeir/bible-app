@@ -14,13 +14,13 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import { useFocusEffect } from 'expo-router';
+import { useFocusEffect, useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import * as WebBrowser from 'expo-web-browser';
 import YoutubePlayer from 'react-native-youtube-iframe';
 import { useTabBarScroll } from '../../../components/tab-bar-visibility';
-import Header from '../../../components/CustomHeader';
+import CustomHeader from '../../../components/CustomHeader';
 import {
  fetchMediaClasses,
   fetchMediaPage,
@@ -29,7 +29,8 @@ import {
   getYouTubeUrl,
   MediaItem,
 } from '../../../api/services/mediaServices';
-import { useNotifications } from '../../../components/notification-context';
+import { useNotifications } from '@/context/NotificationContext';
+import { colors, common, fonts, typography } from '@/theme';
 
 const PAGE_SIZE = 10;
 
@@ -70,6 +71,8 @@ export default function AudiosScreen() {
   const [newAudios, setNewAudios] = useState<MediaItem[]>([]);
   const [newAudiosLoading, setNewAudiosLoading] = useState(false);
   const [newAudiosError, setNewAudiosError] = useState('');
+
+  const router = useRouter();
 
   // Only the selected video's card displays the active player.
   const [playingAudioId, setPlayingAudioId] = useState<string | null>(
@@ -132,15 +135,12 @@ export default function AudiosScreen() {
 
         if (!isActive) return;
 
-        console.log('New audios retrieved:', result.length);
-        console.log('Retrieved audios:', result);
-
         setNewAudios(result);
 
         // Finish loading before updating notification state.
         setNewAudiosLoading(false);
 
-        console.log('Marking audios as seen...');
+        
 
         try {
           await markMediaSeen('audios');
@@ -299,9 +299,15 @@ export default function AudiosScreen() {
     }, [])
   );
 
+
   return (
-    <View style={styles.container}>
-      <Header title="Enseignements Audio" />
+    <View style={common.container}>
+     <CustomHeader
+      left={{ icon: 'arrow-back', onPress: () => router.back() }} 
+      actions={[
+        { icon: 'headset', label: 'Audios', },
+      ]}
+     />
 
       <ScrollView
         ref={scrollViewRef}
@@ -311,16 +317,16 @@ export default function AudiosScreen() {
         scrollEventThrottle={16}
       >
         {/* Page introduction */}
-        <View style={styles.eyebrowRow}>
-          <View style={styles.eyebrowLine} />
-          <Text style={styles.eyebrow}>ÉCOUTER & MÉDITER</Text>
+        <View style={common.eyebrowRow}>
+          <View style={common.eyebrowLine} />
+          <Text style={common.eyebrow}>ÉCOUTER & MÉDITER</Text>
         </View>
 
-        <Text style={styles.pageTitle}>
+        <Text style={typography.heading}>
           Enseignements Audio
         </Text>
 
-        <Text style={styles.intro}>
+        <Text style={typography.textMedium}>
           Des paroles inspirantes et des enseignements bibliques à
           écouter où que vous soyez.
         </Text>
@@ -330,13 +336,13 @@ export default function AudiosScreen() {
         {(newAudiosLoading || newAudiosError || newAudios.length > 0) && (
           <View style={{ marginTop: 20 }}>
 
-            <View style={styles.sectionHeading}>
+            <View style={[typography.subheading, common.sectionHeading]}>
               <View>
-                <Text style={styles.sectionTitle}>
+                <Text style={typography.subheading}>
                   Nouveautés
                 </Text>
 
-                <Text style={styles.sectionCaption}>
+                <Text style={typography.textSmall}>
                   {newAudiosLoading
                     ? 'Chargement des nouveaux audios…'
                     : `${newAudios.length} nouveaux ${newAudios.length > 1 ? 'enseignements' : 'enseignement'
@@ -356,7 +362,7 @@ export default function AudiosScreen() {
             {newAudiosLoading && (
               <View style={styles.inlineLoading}>
                 <ActivityIndicator color="#A88632" />
-                <Text style={styles.mutedText}>
+                <Text style={typography.textSmall}>
                   Chargement des nouveautés…
                 </Text>
               </View>
@@ -375,7 +381,7 @@ export default function AudiosScreen() {
               return (
                 <View
                   key={audio.youtube_video_id}
-                  style={styles.inlineMediaCard}
+                  style={common.inlineMediaCard}
                 >
                   <View style={styles.inlinePlayerWrap}>
                     {isActive ? (
@@ -383,7 +389,7 @@ export default function AudiosScreen() {
                         height={220}
                         videoId={audio.youtube_video_id}
                         play={true}
-                        onChangeState={(state) => {
+                        onChangeState={(state:string) => {
                           if (state === 'ended') {
                             setPlayingAudioId(null);
                           }
@@ -417,22 +423,6 @@ export default function AudiosScreen() {
                                 color="#12294B"
                               />
                             </View>
-
-                            <View style={styles.inlinePlayerBottom}>
-                              <Text
-                                style={styles.inlinePlayerCategory}
-                                numberOfLines={1}
-                              >
-                                {audio.classification}
-                              </Text>
-
-                              <Text
-                                style={styles.inlinePlayerTitle}
-                                numberOfLines={2}
-                              >
-                                {audio.title}
-                              </Text>
-                            </View>
                           </LinearGradient>
                         </ImageBackground>
                       </TouchableOpacity>
@@ -441,11 +431,11 @@ export default function AudiosScreen() {
 
                   <View style={styles.inlineMediaInfo}>
                     <View style={styles.inlineMediaText}>
-                      <Text style={styles.mediaTitle} numberOfLines={2}>
+                      <Text style={typography.textMediumNavy} numberOfLines={2}>
                         {audio.title}
                       </Text>
 
-                      <Text style={styles.mediaMeta}>
+                      <Text style={[typography.textSmall, {marginTop:5}]}>
                         {audio.classification}
                         {formatPublishedDate(audio.published_at)
                           ? ` · ${formatPublishedDate(audio.published_at)}`
@@ -464,7 +454,7 @@ export default function AudiosScreen() {
                       />
 
                       <Text style={styles.inlineCommentsText}>
-                        commenter sur YouTube
+                        commenter sur YouTubee
                       </Text>
 
                       <Ionicons
@@ -483,12 +473,12 @@ export default function AudiosScreen() {
 
         
         {/* Category heading */}
-        <View style={styles.sectionHeading}>
+        <View style={common.sectionHeading}>
           <View>
-            <Text style={styles.sectionTitle}>
+            <Text style={typography.subheading}>
               Explorer par thème
             </Text>
-            <Text style={styles.sectionCaption}>
+            <Text style={typography.textSmall}>
               Trouvez une voix qui vous inspire
             </Text>
           </View>
@@ -506,7 +496,7 @@ export default function AudiosScreen() {
         {classesLoading ? (
           <View style={styles.inlineLoading}>
             <ActivityIndicator color="#A88632" />
-            <Text style={styles.mutedText}>
+            <Text style={typography.textSmall}>
               Chargement des thèmes…
             </Text>
           </View>
@@ -529,7 +519,7 @@ export default function AudiosScreen() {
           <ScrollView
             horizontal
             showsHorizontalScrollIndicator={false}
-            contentContainerStyle={styles.categoryList}
+            contentContainerStyle={common.categoryList}
           >
             {classes.map((item) => {
               const active = item === selectedClass;
@@ -539,15 +529,15 @@ export default function AudiosScreen() {
                   key={item}
                   onPress={() => setSelectedClass(item)}
                   style={[
-                    styles.categoryChip,
-                    active && styles.categoryChipActive,
+                    common.categoryChip,
+                    active && common.categoryChipActive,
                   ]}
                   activeOpacity={0.8}
                 >
                   <Text
                     style={[
-                      styles.categoryText,
-                      active && styles.categoryTextActive,
+                      common.categoryText,
+                      active && common.categoryTextActive,
                     ]}
                     numberOfLines={1}
                   >
@@ -570,11 +560,11 @@ export default function AudiosScreen() {
         {/* Collection heading */}
         <View style={styles.sectionHeadingList}>
           <View>
-            <Text style={styles.sectionTitle}>
-              {selectedClass || 'La collection'}
+            <Text style={typography.subheading}>
+              {selectedClass || 'La collection'} 
             </Text>
 
-            <Text style={styles.sectionCaption}>
+            <Text style={typography.textSmall}>
               {loading
                 ? 'Mise à jour de la collection…'
                 : `${audios.length} ${
@@ -598,7 +588,7 @@ export default function AudiosScreen() {
         {loading && (
           <View style={styles.loadingPanel}>
             <ActivityIndicator size="large" color="#A88632" />
-            <Text style={styles.mutedText}>
+            <Text style={typography.textSmall}>
               Nous préparons votre sélection…
             </Text>
           </View>
@@ -640,7 +630,7 @@ export default function AudiosScreen() {
             </View>
           )}
 
-        {/* Video cards with inline playback */}
+        {/* Audio cards with inline playback */}
         {!loading &&
           audios.map((audio) => {
             const isActive =
@@ -649,7 +639,7 @@ export default function AudiosScreen() {
             return (
               <View
                 key={audio.youtube_video_id}
-                style={styles.inlineMediaCard}
+                style={common.inlineMediaCard}
               >
                 {/* Thumbnail or embedded player */}
                 <View style={styles.inlinePlayerWrap}>
@@ -658,7 +648,7 @@ export default function AudiosScreen() {
                       height={220}
                       videoId={audio.youtube_video_id}
                       play={true}
-                      onChangeState={(state) => {
+                      onChangeState={(state:string) => {
                         if (state === 'ended') {
                           setPlayingAudioId(null);
                         }
@@ -694,22 +684,6 @@ export default function AudiosScreen() {
                               color="#12294B"
                             />
                           </View>
-
-                          <View style={styles.inlinePlayerBottom}>
-                            <Text
-                              style={styles.inlinePlayerCategory}
-                              numberOfLines={1}
-                            >
-                              {audio.classification}
-                            </Text>
-
-                            <Text
-                              style={styles.inlinePlayerTitle}
-                              numberOfLines={2}
-                            >
-                              {audio.title}
-                            </Text>
-                          </View>
                         </LinearGradient>
                       </ImageBackground>
                     </TouchableOpacity>
@@ -720,14 +694,14 @@ export default function AudiosScreen() {
                 <View style={styles.inlineMediaInfo}>
                   <View style={styles.inlineMediaText}>
                     <Text
-                      style={styles.mediaTitle}
+                      style={typography.textMediumNavy}
                       numberOfLines={2}
                     >
                       {audio.title}
                     </Text>
 
                     <Text
-                      style={styles.mediaMeta}
+                      style={[typography.textSmall, {marginTop:5}]}
                       numberOfLines={2}
                     >
                       {audio.classification}
@@ -803,65 +777,33 @@ export default function AudiosScreen() {
             </Text>
           )}
 
-        <View style={styles.bottomPadding} />
+        
       </ScrollView>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#F8F7F3' },
   scrollContent: { paddingHorizontal: 20, paddingTop: 20, paddingBottom: 130 },
-  eyebrowRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 4 },
-  eyebrowLine: { width: 22, height: 2, backgroundColor: '#B18A32' },
-  eyebrow: { color: '#A17C2C', fontSize: 10, letterSpacing: 2, fontWeight: '800' },
-  pageTitle: { color: '#102B50', fontFamily: 'serif', fontSize: 31, fontWeight: '700', marginTop: 9 },
-  intro: { color: '#697587', fontSize: 14, lineHeight: 21, marginTop: 7, marginBottom: 18 },
-  sectionHeading: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 25, marginBottom: 12 },
+  
   sectionHeadingList: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 26, marginBottom: 13 },
-  sectionTitle: { color: '#102B50', fontSize: 18, fontWeight: '700' },
-  sectionCaption: { color: '#929AA6', fontSize: 12, marginTop: 3 },
-  headingIcon: { width: 36, height: 36, borderRadius: 12, backgroundColor: '#F1EBDD', alignItems: 'center', justifyContent: 'center' },
-  categoryList: { gap: 8, paddingBottom: 3 },
-  categoryChip: { minHeight: 38, maxWidth: 240, paddingHorizontal: 14, borderRadius: 20, flexDirection: 'row', alignItems: 'center', gap: 7, backgroundColor: '#fff', borderWidth: 1, borderColor: '#E9E7E0' },
-  categoryChipActive: { backgroundColor: '#102B50', borderColor: '#102B50' },
-  categoryText: { color: '#657184', fontSize: 12, fontWeight: '600' },
-  categoryTextActive: { color: '#fff' },
+  headingIcon: { width: 36, height: 36, borderRadius: 12, backgroundColor: '#F1EBDD', alignItems: 'center', justifyContent: 'center' }, 
   inlineLoading: { minHeight: 52, flexDirection: 'row', alignItems: 'center', gap: 10 },
-  mutedText: { color: '#8A94A3', fontSize: 13 },
+  
   loadingPanel: { minHeight: 150, alignItems: 'center', justifyContent: 'center', gap: 12 },
   notice: { padding: 15, backgroundColor: '#FFF8E7', borderColor: '#F0DDAA', borderWidth: 1, borderRadius: 14, gap: 8, marginTop: 10 },
-  noticeText: { color: '#725C2D', fontSize: 13, lineHeight: 19 },
+  noticeText: { color: '#725C2D', fontSize: 12, lineHeight: 19, fontFamily:fonts.serif },
   retryText: { color: '#102B50', fontWeight: '800', fontSize: 13 },
   emptyState: { alignItems: 'center', backgroundColor: '#fff', borderRadius: 18, padding: 24, borderWidth: 1, borderColor: '#ECEAE4' },
   emptyIcon: { width: 48, height: 48, borderRadius: 16, backgroundColor: '#F5F0E3', alignItems: 'center', justifyContent: 'center', marginBottom: 10 },
   emptyTitle: { color: '#102B50', fontWeight: '700', fontSize: 15 },
   emptyText: { color: '#8993A1', fontSize: 12, lineHeight: 18, textAlign: 'center', marginTop: 5 },
-  mediaCard: { minHeight: 88, flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: '#fff', borderWidth: 1, borderColor: '#ECEAE4', borderRadius: 16, padding: 10, marginBottom: 9 },
-  thumbnailWrap: { width: 90, height: 64, borderRadius: 11, overflow: 'hidden', backgroundColor: '#E7E9EC', alignItems: 'center', justifyContent: 'center' },
-  thumbnail: { width: '100%', height: '100%' },
-  thumbnailPlay: { position: 'absolute', width: 27, height: 27, borderRadius: 14, backgroundColor: 'rgba(16,43,80,0.9)', alignItems: 'center', justifyContent: 'center' },
-  mediaInfo: { flex: 1 },
-  mediaTitle: { color: '#193452', fontWeight: '700', fontSize: 13, lineHeight: 18 },
-  mediaMeta: { color: '#929AA6', fontSize: 10, marginTop: 5 },
+  
   loadMoreButton: { minHeight: 48, marginTop: 7, borderRadius: 14, backgroundColor: '#102B50', flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 9 },
-  loadMoreText: { color: '#fff', fontSize: 13, fontWeight: '700' },
+  loadMoreText: { color: '#fff', fontSize: 13, fontFamily:fonts.sansSemiBold },
   endNote: { color: '#9BA3AE', fontSize: 11, textAlign: 'center', marginTop: 14 },
   bottomPadding: { height: 20 },
-  inlineMediaCard: {
-  marginHorizontal: 16,
-  marginBottom: 20,
-  backgroundColor: '#FFFFFF',
-  borderRadius: 16,
-  overflow: 'hidden',
-  borderWidth: StyleSheet.hairlineWidth,
-  borderColor: '#E4E7EC',
-  shadowColor: '#12294B',
-  shadowOffset: { width: 0, height: 3 },
-  shadowOpacity: 0.07,
-  shadowRadius: 8,
-  elevation: 2,
-},
+  
 
 inlinePlayerWrap: {
   width: '100%',
@@ -898,27 +840,7 @@ inlinePlayButton: {
   borderColor: '#FFFFFF',
 },
 
-inlinePlayerBottom: {
-  position: 'absolute',
-  left: 16,
-  right: 16,
-  bottom: 14,
-},
 
-inlinePlayerCategory: {
-  color: '#F6D984',
-  fontSize: 11,
-  fontWeight: '700',
-  textTransform: 'uppercase',
-  marginBottom: 5,
-},
-
-inlinePlayerTitle: {
-  color: '#FFFFFF',
-  fontSize: 17,
-  fontWeight: '700',
-  lineHeight: 23,
-},
 
 inlineMediaInfo: {
   padding: 14,
@@ -934,7 +856,7 @@ inlineCommentsButton: {
   alignItems: 'center',
   justifyContent: 'center',
   gap: 8,
-  backgroundColor: '#C62828',
+  backgroundColor: colors.marone,
   paddingVertical: 13,
   paddingHorizontal: 12,
   borderRadius: 10,
@@ -943,8 +865,8 @@ inlineCommentsButton: {
 
 inlineCommentsText: {
   color: '#FFFFFF',
-  fontWeight: '600',
   fontSize: 13,
   flexShrink: 1,
+  fontFamily:fonts.sansSemiBold
 },
 });
