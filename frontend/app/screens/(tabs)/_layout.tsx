@@ -55,7 +55,7 @@ export default function TabsLayout() {
         <Tabs.Screen
           name="Home"
           options={{
-            title: 'HOME',
+            title: 'ACCUEIL',
             tabBarIcon: ({ color, size, focused }) => <TabIcon name="home" color={color} size={size} focused={focused} />,
           }}
         />
