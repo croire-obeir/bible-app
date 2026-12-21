@@ -1,4 +1,4 @@
-import  { useRef, useState, useEffect } from 'react';
+import  { useRef} from 'react';
 import {
   View,
   Text,
@@ -13,6 +13,7 @@ import { useRouter } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import {fonts} from '../../theme'
 
 const { width, height } = Dimensions.get('window');
 
@@ -62,6 +63,9 @@ export default function OnboardingScreen() {
         console.error('Error saving onboarding status:', error);
       }
     };
+
+    
+
 
 
 
@@ -133,18 +137,53 @@ export default function OnboardingScreen() {
 
                 <View style={styles.actionContainer}>
                   {item.isLast ? (
-                    <TouchableOpacity style={styles.mainButton} onPress={handleStart} activeOpacity={0.9}>
-                      <LinearGradient
-                        colors={['#D4AF37', '#AA8418']} // Couleur Or/Premium
-                        style={styles.gradientButton}
+                    <>
+                      <TouchableOpacity
+                        style={styles.mainButton}
+                        onPress={handleStart}
+                        activeOpacity={0.9}
                       >
-                        <Text style={styles.buttonText}>COMMENCER L&apos;AVENTURE</Text>
-                      </LinearGradient>
-                    </TouchableOpacity>
+                        <LinearGradient
+                          colors={['#D4AF37', '#AA8418']}
+                          style={styles.gradientButton}
+                        >
+                          <Text style={styles.buttonText}>
+                            COMMENCER L&apos;AVENTURE
+                          </Text>
+                        </LinearGradient>
+                      </TouchableOpacity>
+
+                      {/* <Text style={styles.privacyText}>
+                        En continuant, consultez notre{' '}
+                        <Text
+                          style={styles.privacyLink}
+                          onPress={() => router.push('/screens/AccountChoice')}
+                        >
+                          Politique de confidentialité
+                        </Text>.
+                      </Text> */}
+                      <View style={styles.privacyContainer}>
+  <Text style={styles.privacyText}>
+    En continuant, consultez notre{' '}
+  </Text>
+
+  <TouchableOpacity
+    onPress={() => router.push('/screens/Privacy')}
+    activeOpacity={0.7}
+  >
+    <Text style={styles.privacyLink}>
+      Politique de confidentialité
+    </Text>
+  </TouchableOpacity>
+
+  <Text style={styles.privacyText}>.</Text>
+</View>
+                    </>
                   ) : (
-                    <TouchableOpacity 
-                        style={styles.nextButton} 
-                        onPress={() => handleNext(index)}
+                    <TouchableOpacity
+                      style={styles.nextButton}
+                      onPress={() => handleNext(index)}
+                      activeOpacity={0.8}
                     >
                       <Ionicons name="arrow-forward" size={24} color="white" />
                     </TouchableOpacity>
@@ -175,11 +214,11 @@ const styles = StyleSheet.create({
   headerTitle: {
     color: '#D4AF37', // Or
     fontSize: 14,
-    fontWeight: '800',
     letterSpacing: 4,
     textShadowColor: 'rgba(0, 0, 0, 0.5)',
     textShadowOffset: { width: 0, height: 2 },
     textShadowRadius: 4,
+    fontFamily: fonts.serifBold, // Utilisation de la police semi-grasse
   },
   headerLine: {
     width: 30,
@@ -212,6 +251,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     lineHeight: 42,
     marginBottom: 15,
+    fontFamily: fonts.sansSemiBold, // Utilisation de la police semi-grasse
   },
   description: {
     color: '#ccc',
@@ -219,6 +259,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     lineHeight: 24,
     fontWeight: '400',
+    fontFamily: fonts.serif, // Utilisation de la police régulière
   },
   actionContainer: {
     marginTop: 40,
@@ -251,6 +292,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: 'bold',
     letterSpacing: 1,
+    fontFamily: fonts.serif, // Utilisation de la police semi-grasse
   },
   paginationContainer: {
     position: 'absolute',
@@ -264,4 +306,25 @@ const styles = StyleSheet.create({
     backgroundColor: '#D4AF37',
     marginHorizontal: 4,
   },
+
+  privacyContainer: {
+  flexDirection: 'row',
+  flexWrap: 'wrap',
+  justifyContent: 'center',
+  alignItems: 'center',
+  marginTop: 24,
+},
+
+privacyText: {
+  color: '#FFFFFF',
+  fontSize: 11,
+  opacity: 0.8,
+},
+
+privacyLink: {
+  color: '#D4AF37',
+  fontSize: 11,
+  fontWeight: '600',
+  textDecorationLine: 'underline',
+},
 });

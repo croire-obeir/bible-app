@@ -49,35 +49,52 @@ export default function ProfileScreen() {
 
   // --- Chargement des données au montage ---
 
+ 
+
   useFocusEffect(
-    useCallback(() => {
-      let active = true;
-      setIsLoading(true);
+  useCallback(() => {
+    let active = true;
 
-      const loadProfileData = async () => {
-        try {
-          const storedData = await AsyncStorage.getItem('userprofile');
-          if (!active) return;
+    const loadProfileData = async () => {
+      try {
+        setIsLoading(true);
 
-          if (!storedData) {
-            router.replace('/screens/Login?returnTo=/screens/Home');
-            return;
-          }
+        const storedData = await AsyncStorage.getItem('userprofile');
 
-          setUserData(JSON.parse(storedData));
-        } catch (error) {
-          console.error("Erreur chargement profil", error);
-        } finally {
-          if (active) setIsLoading(false);
+        if (!active) return;
+
+        if (!storedData) {
+          router.replace('/screens/GuestProfile');
+          return;
         }
-      };
 
-      loadProfileData();
-      return () => {
-        active = false;
-      };
-    }, [router])
-  );
+        const parsedData = JSON.parse(storedData);
+
+        if (!parsedData?.email) {
+          router.replace('/screens/GuestProfile');
+          return;
+        }
+
+        setUserData(parsedData);
+
+      } catch (error) {
+        console.error('Erreur chargement profil:', error);
+        router.replace('/screens/GuestProfile');
+
+      } finally {
+        if (active) {
+          setIsLoading(false);
+        }
+      }
+    };
+
+    loadProfileData();
+
+    return () => {
+      active = false;
+    };
+  }, [router])
+);
 
   // --- Fonctions de gestion ---
 
@@ -301,7 +318,12 @@ export default function ProfileScreen() {
           <View style={styles.section}>
             <Text style={styles.sectionTitle}>À propos</Text>
             <TouchableOpacity style={styles.aboutItem}><Text style={styles.aboutText}>Version 1.0.0</Text></TouchableOpacity>
-            <TouchableOpacity style={styles.aboutItem}><Text style={styles.aboutText}>Conditions d’utilisation</Text></TouchableOpacity>
+            <TouchableOpacity style={styles.aboutItem} onPress={() => router.push('/screens/Terms')}>
+              <Text style={styles.aboutText}>Conditions d’utilisation</Text>
+            </TouchableOpacity>
+            <TouchableOpacity style={styles.aboutItem} onPress={() => router.push('/screens/Privacy')}>
+              <Text style={styles.aboutText}>Politique de confidentialité</Text>
+            </TouchableOpacity>
           </View>
 
           <TouchableOpacity style={styles.logoutButton} onPress={handleLogout}>

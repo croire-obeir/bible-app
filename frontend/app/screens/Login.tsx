@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { View, Text, TouchableOpacity, ImageBackground, SafeAreaView, StyleSheet, Alert, Platform, BackHandler } from 'react-native';
+import { View, Text, TouchableOpacity, ImageBackground, SafeAreaView, StyleSheet, Alert, } from 'react-native';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
@@ -15,7 +15,7 @@ WebBrowser.maybeCompleteAuthSession();
 
 export default function LoginScreen() {
   const router = useRouter();
-  const { returnTo } = useLocalSearchParams<{ returnTo?: string }>();
+  // const { returnTo } = useLocalSearchParams<{ returnTo?: string }>();
 
   // const handleBack = () => {
   //   if (returnTo) {
@@ -123,14 +123,14 @@ const onGoggleLoginPressed=async(idToken:string)=>{
     }, []);
 
     
-    useEffect(() => {
-      const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
-        // handleBack();
-        return true;
-      });
+    // useEffect(() => {
+    //   const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
+    //     // handleBack();
+    //     return true;
+    //   });
 
-      return () => subscription.remove();
-    }, [returnTo]);
+    //   return () => subscription.remove();
+    // }, [returnTo]);
 
     useEffect(() => {
       const checkExistingUser = async () => {

@@ -101,16 +101,19 @@ export default function TabsLayout() {
             tabBarIcon: ({ color, size, focused }) => <TabIcon name="person" color={color} size={size} focused={focused} />,
             tabBarButton: (props) => {
               const { onPress, delayLongPress: _delayLongPress, disabled, ...rest } = props;
+
               return (
                 <TouchableOpacity
                   {...(rest as TouchableOpacityProps)}
                   disabled={disabled ?? undefined}
                   onPress={async (event) => {
                     const storedData = await AsyncStorage.getItem('userprofile');
+
                     if (!storedData) {
-                      router.push('/screens/Login?returnTo=/screens/Home');
+                      router.push('/screens/GuestProfile');
                       return;
                     }
+
                     onPress?.(event as never);
                   }}
                 />
