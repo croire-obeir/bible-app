@@ -7,7 +7,7 @@ import { useSQLiteContext } from 'expo-sqlite';
 import VersionDropdownMenu from '../../../../components/VersionDropdownMenu';
 import { useTabBarScroll } from '../../../../components/tab-bar-visibility';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import {colors, common, typography, spacing, radius} from '../../../../theme'
+import {colors, common, typography,  radius} from '../../../../theme'
 
 const SELECTED_BIBLE_VERSION_KEY = '@croire_obeir/selected_bible_version';
 

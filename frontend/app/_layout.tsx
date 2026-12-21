@@ -198,6 +198,9 @@ export default function RootLayout() {
 
               <Stack.Screen name="screens/VersionSelect" />
               <Stack.Screen name="screens/SearchByTopic" />
+              <Stack.Screen name="screens/Privacy" />
+              <Stack.Screen name="screens/Terms" />
+              <Stack.Screen name="screens/GuestProfile" />
             </Stack>
             <StartupAnimation />
           </AppProviders>
