@@ -63,6 +63,9 @@ visitez http://localhost:8080/  pour accéder à l'interface graphique de MySQL
 docker exec -it bible_api npx knex migrate:make create_daily_verses --knexfile src/config/knexfile.js --env development ///
 docker exec -it bible_api npx knex migrate:latest --knexfile src/config/knexfile.js --env development
 
+### Nouvelle migration
+npx knex migrate:make [migration_name] --knexfile src/config/knexfile.js
+
 
 
 
